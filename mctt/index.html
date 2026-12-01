@@ -37,6 +37,40 @@ svg text{stroke:none}
 :root[data-mode="dark"] .us-map rect[fill="#e9e4de"]{fill:var(--soft-line)}
 :root[data-mode="dark"] .donut circle[stroke="#ece7e2"]{stroke:var(--line)}
 @media print{.appearance{display:none}:root[data-mode]{color-scheme:light;--paper:#fff;--card:#fff;--ink:#28232d;--muted:#59515f;--line:#d5ced9;--accent:#824014;--soft:#f5f2ee;--soft-line:#d5ced9;--eyebrow:#824014;--axis:#4f4855;--map-label:#120d16;--map-count:#1d1722}:root[data-mode="dark"] .us-map rect{fill:#f4d0b4}:root[data-mode="dark"] .us-map rect[fill="#e9e4de"]{fill:#e9e4de}}
+</style>
+<style>
+.expand-tools{display:flex;justify-content:flex-end;margin-bottom:8px}
+.podium .expand-tools{flex:initial;background:none;border:0;border-radius:0;padding:0}
+.expand-button,.reader-close{min-width:44px;min-height:44px;border:1px solid var(--muted);border-radius:8px;padding:8px 12px;background:var(--card);color:var(--ink);font:700 12px/1.4 system-ui,sans-serif;cursor:pointer}
+.expand-button:hover,.reader-close:hover{background:var(--soft)}
+.expand-button:focus-visible,.reader-close:focus-visible,.reader-scroll:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+body.reading-card{overflow:hidden}
+.card-reader{width:min(1440px,96vw);max-width:none;max-height:94vh;max-height:94dvh;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 20px 80px #0006}
+.card-reader[open]{display:flex;flex-direction:column}
+.card-reader::backdrop{background:#000a}
+.reader-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.reader-header h2{font-size:20px;margin:0}
+.reader-close{flex-shrink:0;font-size:15px}
+.reader-body{overflow:auto;overscroll-behavior:contain;padding:20px;min-height:0}
+.reader-hint{margin:0 0 16px;color:var(--muted);font-size:15px}
+.expanded-card{box-shadow:none;border:0;border-radius:0;padding:0;min-height:0;font-size:18px}
+.expanded-card h3{font-size:24px}
+.expanded-card .cardhead{flex-wrap:wrap}
+.expanded-card small,.expanded-card label,.expanded-card p,.expanded-card b,.expanded-card .legend,.expanded-card .podium strong,.expanded-card .quality-item{font-size:18px}
+.expanded-card.kpi strong,.expanded-card.insight strong{font-size:44px}
+.expanded-card .podium{flex-wrap:wrap}
+.expanded-card .podium div{min-width:180px}
+.expanded-card .podium span,.expanded-card.podium-tile span{font-size:28px;color:var(--accent)}
+.expanded-card.podium-tile strong,.expanded-card.podium-tile small,.expanded-card.podium-tile span{display:block}
+.expanded-card .table-wrap{max-height:none}
+.expanded-card table{font-size:18px}
+.expanded-card th{font-size:15px}
+.expanded-card th,.expanded-card td{padding:12px}
+.expanded-card .callout{font-size:18px}
+.reader-scroll{overflow:auto;padding:12px 8px;max-width:100%;margin:12px 0}
+.reader-scroll svg{display:block;max-width:none;max-height:none;margin:auto}
+@media(max-width:620px){.reader-header{padding:10px}.reader-header h2{font-size:18px}.reader-body{padding:14px}.card-reader{width:98vw}.expanded-card.card{padding:0}.expanded-card .podium{flex-direction:column}}
+@media print{.expand-tools,.card-reader{display:none!important}body.reading-card{overflow:visible}}
 </style></head><body>
 <div class="appearance" role="group" aria-label="Dashboard appearance">
 <label for="theme-choice">Color theme</label>
@@ -87,6 +121,93 @@ svg text{stroke:none}
 <section id="quality"><div class="sect-head"><div><div class="eyebrow">Read the fine print</div><h2>Data quality and interpretation</h2></div><p>These caveats are part of the analysis, not a judgment about individual participants.</p></div><div class="quality"><div class="quality-item"><b>! &nbsp;Missing time is not a no-show</b><p>368 entries are listed as “No finish time recorded.” Participation status is unknown; do not call these DNS.</p></div><div class="quality-item"><b>! &nbsp;Bib reconciliation</b><p>Roster bib 1117 is absent while results include bib 1117. Roster bib 2323 and result bib 1117 have matching first and last names; this single alias is used for aggregate join metrics.</p></div><div class="quality-item"><b>! &nbsp;Likely placeholder ages</b><p>3 records use birthdate 1926-01-01 (age 100), likely placeholders; avoid treating age 100 as a confirmed oldest participant.</p></div><div class="quality-item"><b>! &nbsp;Age/category checks</b><p>1 age-zero entrant is categorized as a Trotter. 2 entrants age 6 or under are Trotters rather than Tots; listed-price difference is $36.00.</p></div><div class="quality-item"><b>! &nbsp;Shirt size blanks</b><p>2 Long Sleeve Cotton selections have no size; the matrix counts these as Unspecified.</p></div><div class="quality-item"><b>! &nbsp;Unused export fields</b><p>Checked In and Province are blank for all 1,324 rows; neither field can support a check-in or province insight.</p></div><div class="quality-item"><b>! &nbsp;Geographic cleanup</b><p>City spelling normalized (“Merdian” to Meridian). One Burley entry uses ZIP 83328, associated with Filer; geographic buckets use city/state, not inferred ZIP locations.</p></div><div class="quality-item"><b>! &nbsp;Discount ambiguity</b><p>54 rows have discounts totaling $62.80. The 20¢–30¢ adjustments are unlabeled; their cause is not inferred.</p></div></div></section>
 <div class="method"><b>Methodology & privacy.</b> Registration source: participant-download export (1,324 rows). Results source: reconciled public results v5 (956 timed rows) plus 368 entries in the no-finish-time-recorded file. One exact-name bib alias (roster 2323 to published 1117) is used for aggregate registration-to-result metrics. No registration names, emails, phones, full addresses, or birthdates are included; podium names are the only person-level names shown, as already published. Revenue is list price less exported discounts, not settlement data. Times are MST (America/Boise). Divisions: Kids 0-10 (any gender); Men/Women 11-19, 20-29, 30-39, 40-49, and 50+.</div>
 </main><footer>Mini-Cassia Turkey Trot · 2026 · Summary of the participant export and reconciled results · All times MST</footer>
+<dialog id="card-reader" class="card-reader" aria-labelledby="reader-title" aria-describedby="reader-hint">
+<div class="reader-header"><h2 id="reader-title">Expanded card</h2><button class="reader-close" type="button" autofocus>Close</button></div>
+<div class="reader-body"><p id="reader-hint" class="reader-hint">Expanded reading view. Scroll wide charts and tables sideways to see every detail. Press Escape or Close to return.</p><div id="reader-content"></div></div>
+</dialog>
+<script>
+(() => {
+  const reader = document.getElementById('card-reader');
+  const content = document.getElementById('reader-content');
+  const title = document.getElementById('reader-title');
+  let opener;
+
+  function expandCard(card, button, name) {
+    const copy = card.cloneNode(true);
+    copy.querySelectorAll('.expand-tools').forEach(tools => tools.remove());
+    copy.removeAttribute('id');
+    copy.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
+    copy.classList.add('expanded-card');
+    if (card.parentElement.classList.contains('podium')) copy.classList.add('podium-tile');
+    copy.querySelectorAll('svg').forEach(svg => {
+      const scroll = document.createElement('div');
+      scroll.className = 'reader-scroll';
+      scroll.tabIndex = 0;
+      scroll.setAttribute('role', 'region');
+      scroll.setAttribute('aria-label', `${svg.getAttribute('aria-label') || name}: scrollable enlarged chart`);
+      svg.style.width = `${Math.max(360, svg.viewBox.baseVal.width * 1.6)}px`;
+      svg.before(scroll);
+      scroll.append(svg);
+    });
+    copy.querySelectorAll('.table-wrap').forEach(table => {
+      table.tabIndex = 0;
+      table.setAttribute('role', 'region');
+      table.setAttribute('aria-label', `${name}: scrollable table`);
+    });
+    title.textContent = name;
+    content.replaceChildren(copy);
+    opener = button;
+    button.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('reading-card');
+    reader.showModal();
+    reader.querySelector('.reader-body').scrollTop = 0;
+  }
+
+  document.querySelectorAll('article.card,.kpi,.insight,.quality-item,.podium > div').forEach(card => {
+    const name = card.querySelector('h3,label,b,strong')?.textContent.trim() || 'Dashboard card';
+    const tools = document.createElement('div');
+    tools.className = 'expand-tools';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'expand-button';
+    button.textContent = 'Expand';
+    button.setAttribute('aria-label', `Expand ${name}`);
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-controls', 'card-reader');
+    button.setAttribute('aria-expanded', 'false');
+    button.addEventListener('click', () => expandCard(card, button, name));
+    tools.append(button);
+    card.prepend(tools);
+  });
+  reader.querySelector('.reader-close').addEventListener('click', () => reader.close());
+  reader.addEventListener('keydown', event => {
+    if (event.key !== 'Tab') return;
+    const targets = reader.querySelectorAll('button,[tabindex="0"]');
+    const first = targets[0];
+    const last = targets[targets.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+  reader.addEventListener('click', event => {
+    if (event.target === reader) {
+      const bounds = reader.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) reader.close();
+    }
+  });
+  reader.addEventListener('close', () => {
+    document.body.classList.remove('reading-card');
+    content.replaceChildren();
+    opener.setAttribute('aria-expanded', 'false');
+    opener.focus({ preventScroll: true });
+  });
+})();
+</script>
 <script>
 (() => {
   const root = document.documentElement;
