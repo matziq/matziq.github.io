@@ -9,8 +9,8 @@
   <meta name="description" content="An unlisted, interactive browser adaptation of the NM-CYD-C5 Open Plane Radar.">
   <title>NM-CYD-C5 | Browser Radar</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./radar.css?v=2">
-  <script type="module" src="./radar.mjs?v=2"></script>
+  <link rel="stylesheet" href="./radar.css?v=3">
+  <script type="module" src="./radar.mjs?v=3"></script>
 </head>
 <body>
   <main>
@@ -31,6 +31,20 @@
           <div class="radar-screen">
             <canvas id="radar" width="960" height="720" aria-label="Interactive north-up radar. Select flights with the accessible traffic list below; all display controls also have buttons beside the display."></canvas>
             <button type="button" id="cycle-layout" aria-label="Controls layout. Switch to Radar." title="Current layout: Controls. Switch to Radar.">Controls</button>
+            <section id="radar-card" aria-labelledby="radar-card-call" hidden>
+              <p id="radar-card-trip"></p>
+              <h3 id="radar-card-call" aria-live="polite"></h3>
+              <p id="radar-card-operator"></p>
+              <dl>
+                <dt>Reg.</dt><dd id="radar-card-registration"></dd>
+                <dt>Aircraft</dt><dd id="radar-card-aircraft"></dd>
+                <dt>Altitude</dt><dd id="radar-card-altitude"></dd>
+                <dt>Speed</dt><dd id="radar-card-speed"></dd>
+                <dt>Range / brg.</dt><dd id="radar-card-position"></dd>
+              </dl>
+              <button type="button" id="radar-card-details">Details &rarr;</button>
+              <p class="radar-card-hint">Empty sky or Esc to close</p>
+            </section>
           </div>
           <div class="device-label"><span>OPEN PLANE RADAR</span><span class="device-led">WEB ADAPTATION</span></div>
         </div>
@@ -83,7 +97,7 @@
     </div>
     <section class="traffic-card" aria-labelledby="traffic-title">
       <div class="section-top"><div><p class="eyebrow">NEAREST FIRST</p><h2 id="traffic-title">Traffic in view <span id="traffic-count">0</span></h2></div><button type="button" id="flight-details" disabled>Flight details &rarr;</button></div>
-      <p class="hint">Click a radar target or select a flight below. The nearest matching aircraft is focused automatically when a selection leaves the view.</p>
+      <p class="hint">In Radar view, click a plane or select a flight below to show its card. Click another plane to switch; click empty sky or press Escape to close. The card closes when that flight leaves the range or filters. Panel and Controls focus the nearest matching aircraft automatically.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th scope="col">Flight / select</th><th scope="col">Aircraft</th><th scope="col">Trip estimate</th><th scope="col">Altitude</th><th scope="col">Speed</th><th scope="col">Distance</th></tr></thead>

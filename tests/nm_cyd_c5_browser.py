@@ -49,6 +49,100 @@ def check_aircraft_silhouettes(page, records):
         assert all(value for key, value in result.items() if key != "heading"), result
 
 
+def click_radar(page, x, y):
+    canvas = page.locator("#radar")
+    canvas.scroll_into_view_if_needed()
+    box = canvas.bounding_box()
+    page.mouse.click(box["x"] + x / 320 * box["width"], box["y"] + y / 240 * box["height"])
+
+
+def check_radar_cards(page, screenshots):
+    page.locator("button[data-layout='0']").click()
+    card = page.locator("#radar-card")
+    assert card.is_hidden()
+    assert page.locator("#traffic button[aria-pressed='true']").count() == 0
+    points = page.evaluate("""async () => {
+      const { sampleTraffic, screenPosition, LAYOUTS } = await import('./radar-core.mjs');
+      return Object.fromEntries(sampleTraffic(0).map(ac => [ac.call, screenPosition(ac, 50, LAYOUTS[0])]));
+    }""")
+    for flight in ["AAL9001", "UAL9003"]:
+        point = points[flight]
+        click_radar(page, point["x"], point["y"])
+        assert card.is_visible()
+        assert page.locator("#radar-card-call").inner_text() == flight
+        assert page.get_by_role("button", name=f"Select flight {flight}", exact=True).get_attribute("aria-pressed") == "true"
+        plane_box = page.locator("#radar").bounding_box()
+        card_box = card.bounding_box()
+        plane_x = plane_box["x"] + point["x"] / 320 * plane_box["width"]
+        radius = 9 / 320 * plane_box["width"]
+        assert card_box["x"] + card_box["width"] < plane_x - radius or card_box["x"] > plane_x + radius
+        layout_box = page.locator("#cycle-layout").bounding_box()
+        assert card_box["y"] > layout_box["y"] + layout_box["height"]
+    assert "UNITED" in card.inner_text()
+    assert "DEMO-3" in card.inner_text()
+    assert "B739 / BOEING" in card.inner_text()
+    assert "39,000 ft" in card.inner_text()
+    assert "480 kt" in card.inner_text()
+    assert "NM /" in card.inner_text() and "EST XC" in card.inner_text()
+    page.locator("#radar-card-call").click()
+    assert card.is_visible()
+    page.locator("#radar-card-details").click()
+    assert page.locator("#details").is_visible()
+    assert page.locator("#detail-title").inner_text() == "UAL9003"
+    page.keyboard.press("Escape")
+    assert page.locator("#details").is_hidden()
+    assert card.is_visible()
+    if screenshots:
+        page.locator("#radar-card-call").click()
+        page.locator(".device").screenshot(path=str(screenshots / "radar-flight-card.png"))
+    click_radar(page, 10, 235)
+    assert card.is_hidden()
+    assert page.locator("#traffic button[aria-pressed='true']").count() == 0
+    click_radar(page, points["AAL9001"]["x"], points["AAL9001"]["y"])
+    assert card.is_visible()
+    page.keyboard.press("Escape")
+    assert card.is_hidden()
+    assert page.locator("#traffic button[aria-pressed='true']").count() == 0
+    click_radar(page, points["UAL9003"]["x"], points["UAL9003"]["y"])
+    page.locator("#pause").click()
+    before = page.locator("#radar").evaluate("(element) => element.toDataURL()")
+    page.wait_for_timeout(2200)
+    assert page.locator("#radar").evaluate("(element) => element.toDataURL()") != before
+    assert page.locator("#radar-card-call").inner_text() == "UAL9003"
+    page.locator("#pause").click()
+    page.locator("#next-make").click()
+    assert card.is_hidden()
+    assert page.locator("#traffic button[aria-pressed='true']").count() == 0
+    page.locator("#all-makes").click()
+    page.get_by_role("button", name="Select flight UAL9003", exact=True).click()
+    for _ in range(3):
+        page.locator("#range-down").click()
+    assert card.is_hidden()
+    for _ in range(3):
+        page.locator("#range-up").click()
+    assert card.is_hidden()
+    page.get_by_role("button", name="Select flight AAL9001", exact=True).click()
+    page.locator("#cycle-layout").click()
+    assert card.is_hidden()
+    assert page.locator("#radar").get_attribute("data-layout") == "1"
+    assert not page.locator("#flight-details").is_disabled()
+    page.locator("button[data-layout='0']").click()
+    assert card.is_hidden()
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.get_by_role("button", name="Select flight AAL9001", exact=True).click()
+    assert card.is_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    if screenshots:
+        page.locator(".device").screenshot(path=str(screenshots / "radar-flight-card-mobile.png"))
+    page.locator("#radar-card-details").click()
+    assert page.locator("#detail-title").inner_text() == "AAL9001"
+    page.keyboard.press("Escape")
+    page.keyboard.press("Escape")
+    assert card.is_hidden()
+    page.set_viewport_size({"width": 1440, "height": 1100})
+    page.locator("button[data-layout='2']").click()
+
+
 def main(url=None, screenshots=None):
     server = None
     if url is None:
@@ -96,6 +190,7 @@ def main(url=None, screenshots=None):
                     page.keyboard.press("Enter")
                     assert page.locator("#cycle-layout").inner_text() == next_name
                     assert page.evaluate("window.lastRadarText") == next_name
+                check_radar_cards(page, screenshots)
                 for button, output, expected in [
                     ("#next-make", "#make-value", ["AIRBUS", "BOEING", "EMBRAER", "BOMBARDIER", "OTHER", "AIRBUS"]),
                     ("#next-airline", "#airline-value", ["AMERICAN", "DELTA", "UNITED", "SOUTHWEST", "ALASKA", "JETBLUE", "FRONTIER", "HAWAIIAN", "ALLEGIANT", "SUN COUNTRY", "OTHER", "AMERICAN"])
@@ -180,7 +275,12 @@ def main(url=None, screenshots=None):
                 page.locator("#flight-details").click()
                 assert "True heading (fallback)" in page.locator("#detail-fields").inner_text()
                 page.keyboard.press("Escape")
+                page.locator("button[data-layout='0']").click()
+                page.get_by_role("button", name="Select flight <b>TEST1", exact=True).click()
+                assert page.locator("#radar-card-call").inner_text() == "<b>TEST1"
+                assert page.locator("#radar-card b").count() == 0
                 page.select_option("#data-mode", "sample")
+                assert page.locator("#radar-card").is_hidden()
                 assert page.locator("#traffic tr").count() > 1
                 assert "<b>TEST1" not in page.locator("#traffic").inner_text()
                 context.close()
@@ -204,6 +304,13 @@ def main(url=None, screenshots=None):
                 page.wait_for_function("document.querySelector('#source-badge').textContent === 'LIVE'")
                 page.locator("button[data-layout='0']").click()
                 check_aircraft_silhouettes(page, records)
+                point = page.evaluate("""async item => {
+                  const { normalize, screenPosition, LAYOUTS } = await import('./radar-core.mjs');
+                  return screenPosition(normalize(item), 50, LAYOUTS[0]);
+                }""", records[0])
+                click_radar(page, point["x"] + 17, point["y"])
+                assert page.locator("#radar-card-call").inner_text() == "TST0"
+                assert page.locator("#radar-card").is_visible()
                 for index in range(6):
                     page.get_by_role("button", name=f"Select flight {records[index]['flight']}", exact=True).click()
                     page.locator("#flight-details").click()
@@ -212,7 +319,7 @@ def main(url=None, screenshots=None):
                         assert "Not reported" in page.locator("#detail-fields").inner_text()
                     page.keyboard.press("Escape")
                 context.close()
-                print("Edge passed: named Radar/Panel/Controls cycle by pointer and keyboard; aircraft nose, fuselage, wings, separated tailplane at 0/45/90/180/270 degrees in all traffic colors; unknown heading; existing radar interactions and mobile fit.")
+                print("Edge passed: Radar cards select/switch, remain opposite the aircraft, retain selection during sample updates, open Details, dismiss on empty sky/Escape or filtering/range loss, and work on mobile; 18 px target hit area; Panel/Controls behavior, named layouts, aircraft headings, and existing interactions preserved.")
             finally:
                 browser.close()
     finally:

@@ -13,7 +13,7 @@ const aircraftGlyph = new Path2D(
   "L-3.2 6.5 L-3.2 5.3 L-0.9 4.1 L-1.2 0.7 L-7 2.8 L-7 1 " +
   "L-1.2 -2 L-1.2 -5.3 Q-1.1 -7.5 0 -7.5 Z"
 );
-const state = { layout: 2, range: 50, trip: "All", make: 0, airline: 0, selected: "", metric: false, mode: "auto", paused: matchMedia("(prefers-reduced-motion: reduce)").matches };
+const state = { layout: 2, range: 50, trip: "All", make: 0, airline: 0, selected: "", radarCard: false, metric: false, mode: "auto", paused: matchMedia("(prefers-reduced-motion: reduce)").matches };
 const providers = [
   { name: "adsb.fi", url: "https://opendata.adsb.fi/api/v3/lat/33.4484/lon/-112.0740/dist/100", interval: 30000 },
   { name: "adsb.lol", url: "https://api.adsb.lol/v2/lat/33.4484/lon/-112.0740/dist/100", interval: 180000 },
@@ -33,7 +33,10 @@ const setText = (element, value) => { if (element.textContent !== value) element
 function update() {
   const age = source === "live" ? Math.max(0, (Date.now() - receivedAt) / 1000) : 0;
   visible = filteredTraffic(aircraft, state, age);
-  focused = selectedFlight(visible, state.selected);
+  if (state.layout === 0) {
+    focused = state.radarCard ? visible.find(ac => ac.hex === state.selected) || null : null;
+    if (!focused) state.radarCard = false;
+  } else focused = selectedFlight(visible, state.selected);
   state.selected = focused?.hex || "";
   canvas.dataset.layout = String(state.layout);
   canvas.dataset.source = source;
@@ -72,9 +75,31 @@ function update() {
   setText($("traffic-count"), `${visible.length} / ${aircraft.length}`);
   $("flight-details").disabled = !focused;
   $("empty").hidden = visible.length > 0;
+  renderRadarCard();
   renderTable();
   draw();
   if ($("details").open) renderDetails();
+}
+
+function renderRadarCard() {
+  const card = $("radar-card");
+  card.hidden = state.layout !== 0 || !state.radarCard || !focused;
+  if (card.hidden) return;
+  const ac = focused;
+  card.dataset.side = screenPosition(ac, state.range, LAYOUTS[0]).x >= 160 ? "left" : "right";
+  setText($("radar-card-call"), ac.call);
+  const operator = ac.airline > 0 && ac.airline < 11 ? AIRLINES[ac.airline]
+    : ac.owner || (ac.airline === 11 ? "OTHER AIRLINE" : "Operator not reported");
+  setText($("radar-card-operator"), operator);
+  $("radar-card-operator").title = operator;
+  setText($("radar-card-registration"), ac.registration || "Unknown");
+  setText($("radar-card-aircraft"), `${ac.type || "--"} / ${MAKES[ac.make]}`);
+  setText($("radar-card-altitude"), altitude(ac));
+  setText($("radar-card-speed"), speed(ac));
+  setText($("radar-card-position"), `${distance(ac)} / ${number(ac.bearing)} deg`);
+  setText($("radar-card-trip"), TRIP_LABELS[ac.kind]);
+  $("radar-card-trip").style.color = colors[ac.kind];
+  $("radar-card-details").setAttribute("aria-label", `Details for ${ac.call}`);
 }
 
 function renderTable() {
@@ -91,7 +116,7 @@ function renderTable() {
       const button = document.createElement("button");
       button.type = "button";
       button.dataset.hex = ac.hex;
-      button.addEventListener("click", () => { state.selected = ac.hex; update(); });
+      button.addEventListener("click", () => selectFlight(ac.hex));
       row.cells[0].append(button);
       rows.set(ac.hex, row);
     }
@@ -249,9 +274,24 @@ function renderDetails() {
 function changeRange(value) { state.range = Math.min(100, Math.max(5, value)); update(); }
 function cycleMake() { state.make = nextSpecific(state.make, MAKES.length); update(); }
 function cycleAirline() { state.airline = nextSpecific(state.airline, AIRLINES.length); update(); }
-function cycleLayout() { state.layout = (state.layout + 1) % 3; update(); }
+function setLayout(layout) {
+  if (state.layout !== layout) state.radarCard = false;
+  state.layout = layout;
+  update();
+}
+function cycleLayout() { setLayout((state.layout + 1) % 3); }
+function selectFlight(hex) {
+  state.selected = hex;
+  state.radarCard = state.layout === 0;
+  update();
+}
+function clearRadarSelection() {
+  state.selected = "";
+  state.radarCard = false;
+  update();
+}
 $("cycle-layout").addEventListener("click", cycleLayout);
-document.querySelectorAll("button[data-layout]").forEach(button => button.addEventListener("click", () => { state.layout = Number(button.dataset.layout); update(); }));
+document.querySelectorAll("button[data-layout]").forEach(button => button.addEventListener("click", () => setLayout(Number(button.dataset.layout))));
 document.querySelectorAll("[data-trip]").forEach(button => button.addEventListener("click", () => { state.trip = button.dataset.trip; update(); }));
 $("range-down").addEventListener("click", () => changeRange(state.range - 5));
 $("range-up").addEventListener("click", () => changeRange(state.range + 5));
@@ -263,7 +303,14 @@ $("next-airline").addEventListener("click", cycleAirline);
 $("metric").addEventListener("change", event => { state.metric = event.target.checked; update(); });
 $("pause").addEventListener("click", () => { state.paused = !state.paused; update(); });
 $("flight-details").addEventListener("click", openDetails);
+$("radar-card-details").addEventListener("click", openDetails);
 $("close-details").addEventListener("click", () => $("details").close());
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && state.layout === 0 && !$("details").open) {
+    event.preventDefault();
+    clearRadarSelection();
+  }
+});
 document.querySelectorAll("[data-detail]").forEach(button => button.addEventListener("click", () => { detailTab = button.dataset.detail; renderDetails(); }));
 canvas.addEventListener("click", event => {
   const rect = canvas.getBoundingClientRect();
@@ -288,7 +335,8 @@ canvas.addEventListener("click", event => {
   } else if (state.layout === 1 && x >= 202 && y >= 24) { openDetails(); return; }
   const targets = visible.map(ac => ({ ac, point: screenPosition(ac, state.range, LAYOUTS[state.layout]) }))
     .map(item => ({ ...item, distance: Math.hypot(x - item.point.x, y - item.point.y) })).sort((a, b) => a.distance - b.distance);
-  if (targets[0]?.distance <= 14) { state.selected = targets[0].ac.hex; update(); }
+  if (targets[0]?.distance <= (state.layout === 0 ? 18 : 14)) selectFlight(targets[0].ac.hex);
+  else if (state.layout === 0) clearRadarSelection();
 });
 
 function useSample(message) {
