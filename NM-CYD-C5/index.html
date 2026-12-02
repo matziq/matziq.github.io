@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="An unlisted, interactive browser adaptation of the NM-CYD-C5 Open Plane Radar.">
+  <title>NM-CYD-C5 | Browser Radar</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./radar.css">
+  <script type="module" src="./radar.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <a class="wordmark" href="./" aria-label="NM-CYD-C5 radar home"><img src="./favicon.svg" alt="" width="40" height="40"><span>OPEN PLANE RADAR<small>NM-CYD-C5 / BROWSER EDITION</small></span></a>
+      <span class="version">Based on firmware 0.6</span>
+    </header>
+    <section class="intro">
+      <p class="eyebrow">PHOENIX AIRSPACE / NORTH UP</p>
+      <h1>A little radar.<br><span>A whole sky to explore.</span></h1>
+      <p>Try the device's radar experience in your browser. Select an aircraft, change the view, and explore the filters. This is a web adaptation, <strong>not an ESP32 ROM emulator.</strong></p>
+    </section>
+    <div class="workspace">
+      <section class="display-card" aria-labelledby="display-title">
+        <div class="section-top"><h2 id="display-title">Radar display</h2><span id="source-badge" class="badge">SAMPLE</span></div>
+        <div class="device">
+          <div class="device-label"><span>NM-CYD-C5</span><span>320 &times; 240</span></div>
+          <canvas id="radar" width="960" height="720" aria-label="Interactive north-up radar. Select flights with the accessible traffic list below; all display controls also have buttons beside the display."></canvas>
+          <div class="device-label"><span>OPEN PLANE RADAR</span><span class="device-led">WEB ADAPTATION</span></div>
+        </div>
+        <div class="display-caption"><span><i class="legend local"></i>Estimated local</span><span><i class="legend xc"></i>Estimated XC</span><span><i class="legend unknown"></i>Trip unknown</span><span><i class="legend selected"></i>Selected</span></div>
+        <p id="status" role="status">Starting with fictional sample traffic. Checking direct live data access...</p>
+        <p id="data-detail" class="muted">Fixed center: Phoenix, AZ &middot; 33.4484, -112.0740</p>
+      </section>
+      <aside class="control-card" aria-label="Radar controls">
+        <div class="section-top"><h2>Flight console</h2><span class="eyebrow">TOUCH OR CLICK</span></div>
+        <fieldset>
+          <legend>01 / Display layout</legend>
+          <div class="segmented" id="layouts">
+            <button type="button" data-layout="0" aria-pressed="false">Radar</button>
+            <button type="button" data-layout="1" aria-pressed="false">Panel</button>
+            <button type="button" data-layout="2" aria-pressed="true">Controls</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>02 / Range &amp; traffic</legend>
+          <div class="range-control"><button type="button" id="range-down" aria-label="Decrease range by 5 nautical miles">&minus;</button><output id="range-value">50 NM</output><button type="button" id="range-up" aria-label="Increase range by 5 nautical miles">+</button></div>
+          <label class="sr-only" for="range">Radar range in nautical miles</label>
+          <input type="range" id="range" min="5" max="100" step="5" value="50">
+          <div class="segmented" id="trips">
+            <button type="button" data-trip="All" aria-pressed="true">All traffic</button>
+            <button type="button" data-trip="Local" aria-pressed="false">Est. local</button>
+            <button type="button" data-trip="XC" aria-pressed="false">Est. XC</button>
+          </div>
+          <p class="hint" id="trip-description">Includes unknown trips. Estimates only; no route or flight-plan data.</p>
+        </fieldset>
+        <fieldset>
+          <legend>03 / Aircraft filters</legend>
+          <div class="filter-label"><span>Make</span><output id="make-value">ALL</output></div>
+          <div class="filter-buttons"><button type="button" id="all-makes" aria-pressed="true">All makes</button><button type="button" id="next-make">Make &gt;</button></div>
+          <div class="filter-label"><span>Airline</span><output id="airline-value">ALL</output></div>
+          <div class="filter-buttons"><button type="button" id="all-airlines" aria-pressed="true">All airlines</button><button type="button" id="next-airline">Airline &gt;</button></div>
+          <p class="hint">Next cycles through specific entries, including Other. Use All to clear each filter.</p>
+        </fieldset>
+        <fieldset>
+          <legend>04 / Data &amp; playback</legend>
+          <label class="sr-only" for="data-mode">Data source mode</label>
+          <select id="data-mode">
+            <option value="auto">Auto: live with sample fallback</option>
+            <option value="live">Live only: no sample fallback</option>
+            <option value="sample">Sample: fictional animated traffic</option>
+          </select>
+          <div class="filter-buttons"><button type="button" id="refresh">Check live data</button><button type="button" id="pause" aria-pressed="false">Pause sample</button></div>
+          <label class="check"><input type="checkbox" id="metric"> Metric flight details <span>(range stays NM)</span></label>
+        </fieldset>
+      </aside>
+    </div>
+    <section class="traffic-card" aria-labelledby="traffic-title">
+      <div class="section-top"><div><p class="eyebrow">NEAREST FIRST</p><h2 id="traffic-title">Traffic in view <span id="traffic-count">0</span></h2></div><button type="button" id="flight-details" disabled>Flight details &rarr;</button></div>
+      <p class="hint">Click a radar target or select a flight below. The nearest matching aircraft is focused automatically when a selection leaves the view.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Flight / select</th><th scope="col">Aircraft</th><th scope="col">Trip estimate</th><th scope="col">Altitude</th><th scope="col">Speed</th><th scope="col">Distance</th></tr></thead>
+          <tbody id="traffic"></tbody>
+        </table>
+      </div>
+      <p id="empty" hidden>No matching aircraft. Increase the range or clear the make, airline, or trip filter.</p>
+    </section>
+    <details class="about">
+      <summary>About this browser version, filter order, and data limits</summary>
+      <div class="about-grid">
+        <section><h2>What is real?</h2><p>The controls, radar geometry, selection, classification thresholds, make/airline mapping, and heading fallback follow firmware 0.6. Live mode requests public Phoenix ADS-B data directly from the firmware's providers. CORS, network policy, rate limits, or provider outages may prevent access.</p><p>Auto then explicitly switches to <strong>fictional sample traffic</strong>. Sample aircraft move along synthetic paths; identifiers do not identify actual flights. Live and sample data are never mixed. Live positions are not extrapolated. Unknown heading is drawn as a question mark rather than invented.</p></section>
+        <section><h2>What is simulated?</h2><p>This JavaScript display is not the compiled firmware, device ROM, or the Tkinter desktop emulator. It does not emulate ESP32 execution, SPI timing, Wi-Fi setup, GPS, flash, NVS, touch calibration, or OTA updates. No device connection, upload, API key, or proxy is used. Controls are kept in memory and reset on reload.</p><p>Center is fixed at public Phoenix coordinates. Live requests cover 100 NM; the 5&ndash;100 NM display range filters locally. Successful feeds refresh every 30 seconds, except adsb.lol every 3 minutes. Failed attempts retry after 3 minutes. Position reports older than 60 seconds are excluded.</p></section>
+        <section><h2>Firmware filter order</h2><p><strong>Make:</strong> Airbus, Boeing, Embraer, Bombardier, Other.</p><p><strong>Airline:</strong> American, Delta, United, Southwest, Alaska, JetBlue, Frontier, Hawaiian, Allegiant, Sun Country, Other.</p><p>Envoy/Piedmont/PSA map to American; Endeavor to Delta; Horizon to Alaska. SkyWest, Republic, Spirit, cargo, and other airline-style callsigns map to Other. Non-airline callsigns appear only under All airlines. Make is inferred from type code, not verified manufacturer metadata.</p><p>Heading priority: track, true heading, magnetic heading, then unknown. Local/XC is a multi-signal estimate, not the actual route.</p></section>
+        <section><h2>Public by link, not private</h2><p>This page has an initial-HTML <code>noindex</code> directive and is not linked from the site's menus or indexes. It is still public: anyone with its URL can open or share it, and noncompliant crawlers may ignore directives. The source repository is public.</p><p>For exploration only. <strong>Not for navigation, separation, or safety-critical decisions.</strong></p><p><a href="https://github.com/matziq/matziq.github.io/tree/main/NM-CYD-C5">Browser source</a> &middot; <a href="https://github.com/matziq/esp32-c5-wroom-1u/tree/ca0e5a695c92b0a059589ce54073131f7545ec97">Firmware 0.6 source</a> &middot; <a href="./LICENSE.txt">MIT license</a></p></section>
+      </div>
+    </details>
+    <footer>Data providers: <a href="https://adsb.fi">adsb.fi</a> (personal, noncommercial), <a href="https://adsb.lol">adsb.lol</a> (ODbL 1.0), <a href="https://airplanes.live">airplanes.live</a>. Availability and coverage vary. No telemetry or analytics.</footer>
+    <noscript><p class="notice">JavaScript is required for the interactive radar. This page is a browser adaptation, not a device firmware download.</p></noscript>
+  </main>
+  <dialog id="details">
+    <div class="section-top"><div><p class="eyebrow" id="detail-source">FLIGHT DETAILS</p><h2 id="detail-title">Flight</h2></div><button type="button" id="close-details" aria-label="Close flight details">Close &times;</button></div>
+    <div class="segmented" id="detail-tabs"><button type="button" data-detail="flight" aria-pressed="true">Flight</button><button type="button" data-detail="identity" aria-pressed="false">Identity</button></div>
+    <dl id="detail-fields"></dl>
+    <p class="hint">Trip class and airline brand are estimates from reported fields. Origin and destination are not provided.</p>
+  </dialog>
+</body>
+</html>
