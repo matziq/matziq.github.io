@@ -6,6 +6,13 @@ import {
 const $ = id => document.getElementById(id);
 const canvas = $("radar"), ctx = canvas.getContext("2d");
 const colors = { Local: "#62e6c6", XC: "#6db9f5", Unknown: "#cfb5f7" };
+const layoutNames = ["Radar", "Panel", "Controls"];
+const aircraftGlyph = new Path2D(
+  "M0 -7.5 Q1.1 -7.5 1.2 -5.3 L1.2 -2 L7 1 L7 2.8 L1.2 0.7 " +
+  "L0.9 4.1 L3.2 5.3 L3.2 6.5 L0.7 5.9 L0 7 L-0.7 5.9 " +
+  "L-3.2 6.5 L-3.2 5.3 L-0.9 4.1 L-1.2 0.7 L-7 2.8 L-7 1 " +
+  "L-1.2 -2 L-1.2 -5.3 Q-1.1 -7.5 0 -7.5 Z"
+);
 const state = { layout: 2, range: 50, trip: "All", make: 0, airline: 0, selected: "", metric: false, mode: "auto", paused: matchMedia("(prefers-reduced-motion: reduce)").matches };
 const providers = [
   { name: "adsb.fi", url: "https://opendata.adsb.fi/api/v3/lat/33.4484/lon/-112.0740/dist/100", interval: 30000 },
@@ -30,6 +37,9 @@ function update() {
   state.selected = focused?.hex || "";
   canvas.dataset.layout = String(state.layout);
   canvas.dataset.source = source;
+  setText($("cycle-layout"), layoutNames[state.layout]);
+  $("cycle-layout").setAttribute("aria-label", `${layoutNames[state.layout]} layout. Switch to ${layoutNames[(state.layout + 1) % 3]}.`);
+  $("cycle-layout").title = `Current layout: ${layoutNames[state.layout]}. Switch to ${layoutNames[(state.layout + 1) % 3]}.`;
   setText($("range-value"), `${state.range} NM`);
   $("range").value = String(state.range);
   $("range-down").disabled = state.range <= 5;
@@ -160,9 +170,7 @@ function draw() {
       ctx.font = "bold 9px Consolas, monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("?", 0, 0);
     } else {
       ctx.rotate(ac.heading * Math.PI / 180);
-      ctx.beginPath(); ctx.moveTo(0, -6); ctx.lineTo(1.6, -1.5); ctx.lineTo(5, 2.5);
-      ctx.lineTo(1.2, 1); ctx.lineTo(1, 4); ctx.lineTo(-1, 4); ctx.lineTo(-1.2, 1);
-      ctx.lineTo(-5, 2.5); ctx.lineTo(-1.6, -1.5); ctx.closePath(); ctx.fill();
+      ctx.fill(aircraftGlyph);
     }
     ctx.restore();
     if (ac.hex === state.selected) {
@@ -202,7 +210,7 @@ function draw() {
     button(135, 218, 64, 22, "    +");
     text(`${visible.length} AIRCRAFT`, 207, 225, "#62e6c6");
   }
-  button(266, 1, 53, 21, `MODE ${state.layout + 1}/3`);
+  button(266, 1, 53, 21, layoutNames[state.layout]);
 }
 
 function openDetails() {
@@ -241,6 +249,8 @@ function renderDetails() {
 function changeRange(value) { state.range = Math.min(100, Math.max(5, value)); update(); }
 function cycleMake() { state.make = nextSpecific(state.make, MAKES.length); update(); }
 function cycleAirline() { state.airline = nextSpecific(state.airline, AIRLINES.length); update(); }
+function cycleLayout() { state.layout = (state.layout + 1) % 3; update(); }
+$("cycle-layout").addEventListener("click", cycleLayout);
 document.querySelectorAll("button[data-layout]").forEach(button => button.addEventListener("click", () => { state.layout = Number(button.dataset.layout); update(); }));
 document.querySelectorAll("[data-trip]").forEach(button => button.addEventListener("click", () => { state.trip = button.dataset.trip; update(); }));
 $("range-down").addEventListener("click", () => changeRange(state.range - 5));
@@ -258,7 +268,7 @@ document.querySelectorAll("[data-detail]").forEach(button => button.addEventList
 canvas.addEventListener("click", event => {
   const rect = canvas.getBoundingClientRect();
   const x = (event.clientX - rect.left) / rect.width * 320, y = (event.clientY - rect.top) / rect.height * 240;
-  if (x >= 266 && y <= 22) { state.layout = (state.layout + 1) % 3; update(); return; }
+  if (x >= 266 && y <= 22) { cycleLayout(); return; }
   if (state.layout === 2) {
     if (y >= 27 && y < 51) {
       if (x < 80) state.trip = TRIPS[(TRIPS.indexOf(state.trip) + 1) % 3];

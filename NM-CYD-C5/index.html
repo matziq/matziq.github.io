@@ -9,8 +9,8 @@
   <meta name="description" content="An unlisted, interactive browser adaptation of the NM-CYD-C5 Open Plane Radar.">
   <title>NM-CYD-C5 | Browser Radar</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./radar.css">
-  <script type="module" src="./radar.mjs"></script>
+  <link rel="stylesheet" href="./radar.css?v=2">
+  <script type="module" src="./radar.mjs?v=2"></script>
 </head>
 <body>
   <main>
@@ -28,7 +28,10 @@
         <div class="section-top"><h2 id="display-title">Radar display</h2><span id="source-badge" class="badge">SAMPLE</span></div>
         <div class="device">
           <div class="device-label"><span>NM-CYD-C5</span><span>320 &times; 240</span></div>
-          <canvas id="radar" width="960" height="720" aria-label="Interactive north-up radar. Select flights with the accessible traffic list below; all display controls also have buttons beside the display."></canvas>
+          <div class="radar-screen">
+            <canvas id="radar" width="960" height="720" aria-label="Interactive north-up radar. Select flights with the accessible traffic list below; all display controls also have buttons beside the display."></canvas>
+            <button type="button" id="cycle-layout" aria-label="Controls layout. Switch to Radar." title="Current layout: Controls. Switch to Radar.">Controls</button>
+          </div>
           <div class="device-label"><span>OPEN PLANE RADAR</span><span class="device-led">WEB ADAPTATION</span></div>
         </div>
         <div class="display-caption"><span><i class="legend local"></i>Estimated local</span><span><i class="legend xc"></i>Estimated XC</span><span><i class="legend unknown"></i>Trip unknown</span><span><i class="legend selected"></i>Selected</span></div>
