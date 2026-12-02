@@ -23,7 +23,7 @@ let source = "sample", providerName = "", aircraft = sampleTraffic(0), visible =
 let sampleSeconds = 0, lastTick = performance.now(), receivedAt = 0, nextCheck = 0;
 let loading = false, requestEpoch = 0, controller = null, detailTab = "flight";
 let statusMessage = "Fictional sample traffic. Checking direct live data access...";
-const providerReady = new Map(), rows = new Map();
+const providerReady = new Map();
 const number = (value, digits = 0) => value === null ? "Unknown" : value.toLocaleString("en-US", { maximumFractionDigits: digits, minimumFractionDigits: digits });
 const altitude = ac => ac.altitude === null ? "Unknown" : `${number(ac.altitude * (state.metric ? .3048 : 1))} ${state.metric ? "m" : "ft"}`;
 const speed = ac => ac.speed === null ? "Unknown" : `${number(ac.speed * (state.metric ? 1.852 : 1))} ${state.metric ? "km/h" : "kt"}`;
@@ -40,6 +40,8 @@ function update() {
   state.selected = focused?.hex || "";
   canvas.dataset.layout = String(state.layout);
   canvas.dataset.source = source;
+  canvas.setAttribute("aria-label", `North-up radar, ${visible.length} aircraft in view. Arrow keys select an aircraft; Enter opens details; Escape clears Radar selection.`);
+  setText($("selected-flight"), focused ? `Selected ${focused.call}. ${TRIP_LABELS[focused.kind]}.` : "No aircraft selected.");
   setText($("cycle-layout"), layoutNames[state.layout]);
   $("cycle-layout").setAttribute("aria-label", `${layoutNames[state.layout]} layout. Switch to ${layoutNames[(state.layout + 1) % 3]}.`);
   $("cycle-layout").title = `Current layout: ${layoutNames[state.layout]}. Switch to ${layoutNames[(state.layout + 1) % 3]}.`;
@@ -72,11 +74,7 @@ function update() {
   const wait = Math.max(0, Math.ceil((nextCheck - Date.now()) / 1000));
   $("refresh").disabled = state.mode === "sample" || loading || wait > 0;
   setText($("refresh"), loading ? "Checking..." : wait && state.mode !== "sample" ? `Check in ${wait}s` : "Check live data");
-  setText($("traffic-count"), `${visible.length} / ${aircraft.length}`);
-  $("flight-details").disabled = !focused;
-  $("empty").hidden = visible.length > 0;
   renderRadarCard();
-  renderTable();
   draw();
   if ($("details").open) renderDetails();
 }
@@ -100,35 +98,6 @@ function renderRadarCard() {
   setText($("radar-card-trip"), TRIP_LABELS[ac.kind]);
   $("radar-card-trip").style.color = colors[ac.kind];
   $("radar-card-details").setAttribute("aria-label", `Details for ${ac.call}`);
-}
-
-function renderTable() {
-  const keep = new Set(visible.map(ac => ac.hex));
-  for (const [hex, row] of rows) {
-    if (!keep.has(hex)) { row.remove(); rows.delete(hex); }
-  }
-  const activeHex = document.activeElement?.dataset.hex;
-  visible.forEach((ac, index) => {
-    let row = rows.get(ac.hex);
-    if (!row) {
-      row = document.createElement("tr");
-      for (let i = 0; i < 6; i++) row.append(document.createElement("td"));
-      const button = document.createElement("button");
-      button.type = "button";
-      button.dataset.hex = ac.hex;
-      button.addEventListener("click", () => selectFlight(ac.hex));
-      row.cells[0].append(button);
-      rows.set(ac.hex, row);
-    }
-    const button = row.cells[0].firstChild;
-    setText(button, ac.call);
-    button.setAttribute("aria-label", `Select flight ${ac.call}`);
-    button.setAttribute("aria-pressed", String(ac.hex === state.selected));
-    row.classList.toggle("selected-row", ac.hex === state.selected);
-    [ac.type, TRIP_LABELS[ac.kind], altitude(ac), speed(ac), distance(ac)].forEach((value, i) => setText(row.cells[i + 1], value));
-    if ($("traffic").children[index] !== row) $("traffic").insertBefore(row, $("traffic").children[index] || null);
-  });
-  if (activeHex && document.activeElement?.dataset.hex !== activeHex) rows.get(activeHex)?.querySelector("button").focus({ preventScroll: true });
 }
 
 function text(value, x, y, color = "#e5efee", size = 6, maxWidth = 320 - x) {
@@ -302,7 +271,6 @@ $("next-make").addEventListener("click", cycleMake);
 $("next-airline").addEventListener("click", cycleAirline);
 $("metric").addEventListener("change", event => { state.metric = event.target.checked; update(); });
 $("pause").addEventListener("click", () => { state.paused = !state.paused; update(); });
-$("flight-details").addEventListener("click", openDetails);
 $("radar-card-details").addEventListener("click", openDetails);
 $("close-details").addEventListener("click", () => $("details").close());
 document.addEventListener("keydown", event => {
@@ -312,6 +280,19 @@ document.addEventListener("keydown", event => {
   }
 });
 document.querySelectorAll("[data-detail]").forEach(button => button.addEventListener("click", () => { detailTab = button.dataset.detail; renderDetails(); }));
+canvas.addEventListener("keydown", event => {
+  if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) {
+    event.preventDefault();
+    if (!visible.length) return;
+    const step = event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 1;
+    const current = visible.findIndex(ac => ac.hex === state.selected);
+    const next = current < 0 ? (step > 0 ? 0 : visible.length - 1) : (current + step + visible.length) % visible.length;
+    selectFlight(visible[next].hex);
+  } else if (event.key === "Enter") {
+    event.preventDefault();
+    openDetails();
+  }
+});
 canvas.addEventListener("click", event => {
   const rect = canvas.getBoundingClientRect();
   const x = (event.clientX - rect.left) / rect.width * 320, y = (event.clientY - rect.top) / rect.height * 240;

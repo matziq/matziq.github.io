@@ -9,27 +9,24 @@
   <meta name="description" content="An unlisted, interactive browser adaptation of the NM-CYD-C5 Open Plane Radar.">
   <title>NM-CYD-C5 | Browser Radar</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./radar.css?v=3">
-  <script type="module" src="./radar.mjs?v=3"></script>
+  <link rel="stylesheet" href="./radar.css?v=4">
+  <script type="module" src="./radar.mjs?v=4"></script>
 </head>
 <body>
   <main>
+    <h1 class="sr-only">NM-CYD-C5 browser radar</h1>
     <header class="masthead">
       <a class="wordmark" href="./" aria-label="NM-CYD-C5 radar home"><img src="./favicon.svg" alt="" width="40" height="40"><span>OPEN PLANE RADAR<small>NM-CYD-C5 / BROWSER EDITION</small></span></a>
       <span class="version">Based on firmware 0.6</span>
     </header>
-    <section class="intro">
-      <p class="eyebrow">PHOENIX AIRSPACE / NORTH UP</p>
-      <h1>A little radar.<br><span>A whole sky to explore.</span></h1>
-      <p>Try the device's radar experience in your browser. Select an aircraft, change the view, and explore the filters. This is a web adaptation, <strong>not an ESP32 ROM emulator.</strong></p>
-    </section>
     <div class="workspace">
       <section class="display-card" aria-labelledby="display-title">
         <div class="section-top"><h2 id="display-title">Radar display</h2><span id="source-badge" class="badge">SAMPLE</span></div>
         <div class="device">
           <div class="device-label"><span>NM-CYD-C5</span><span>320 &times; 240</span></div>
           <div class="radar-screen">
-            <canvas id="radar" width="960" height="720" aria-label="Interactive north-up radar. Select flights with the accessible traffic list below; all display controls also have buttons beside the display."></canvas>
+            <canvas id="radar" width="960" height="720" tabindex="0" role="application" aria-label="Interactive north-up radar. Arrow keys select an aircraft; Enter opens details; Escape clears Radar selection." aria-describedby="selected-flight"></canvas>
+            <output id="selected-flight" class="sr-only" aria-live="polite">No aircraft selected.</output>
             <button type="button" id="cycle-layout" aria-label="Controls layout. Switch to Radar." title="Current layout: Controls. Switch to Radar.">Controls</button>
             <section id="radar-card" aria-labelledby="radar-card-call" hidden>
               <p id="radar-card-trip"></p>
@@ -95,19 +92,9 @@
         </fieldset>
       </aside>
     </div>
-    <section class="traffic-card" aria-labelledby="traffic-title">
-      <div class="section-top"><div><p class="eyebrow">NEAREST FIRST</p><h2 id="traffic-title">Traffic in view <span id="traffic-count">0</span></h2></div><button type="button" id="flight-details" disabled>Flight details &rarr;</button></div>
-      <p class="hint">In Radar view, click a plane or select a flight below to show its card. Click another plane to switch; click empty sky or press Escape to close. The card closes when that flight leaves the range or filters. Panel and Controls focus the nearest matching aircraft automatically.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">Flight / select</th><th scope="col">Aircraft</th><th scope="col">Trip estimate</th><th scope="col">Altitude</th><th scope="col">Speed</th><th scope="col">Distance</th></tr></thead>
-          <tbody id="traffic"></tbody>
-        </table>
-      </div>
-      <p id="empty" hidden>No matching aircraft. Increase the range or clear the make, airline, or trip filter.</p>
-    </section>
     <details class="about">
       <summary>About this browser version, filter order, and data limits</summary>
+      <p class="hint">Click the display's buttons or aircraft. For keyboard control, focus the display and use the arrow keys to select aircraft, Enter for details, and Escape to clear a Radar selection. Clicking empty sky also dismisses the Radar flight card.</p>
       <div class="about-grid">
         <section><h2>What is real?</h2><p>The controls, radar geometry, selection, classification thresholds, make/airline mapping, and heading fallback follow firmware 0.6. Live mode requests public Phoenix ADS-B data directly from the firmware's providers. CORS, network policy, rate limits, or provider outages may prevent access.</p><p>Auto then explicitly switches to <strong>fictional sample traffic</strong>. Sample aircraft move along synthetic paths; identifiers do not identify actual flights. Live and sample data are never mixed. Live positions are not extrapolated. Unknown heading is drawn as a question mark rather than invented.</p></section>
         <section><h2>What is simulated?</h2><p>This JavaScript display is not the compiled firmware, device ROM, or the Tkinter desktop emulator. It does not emulate ESP32 execution, SPI timing, Wi-Fi setup, GPS, flash, NVS, touch calibration, or OTA updates. No device connection, upload, API key, or proxy is used. Controls are kept in memory and reset on reload.</p><p>Center is fixed at public Phoenix coordinates. Live requests cover 100 NM; the 5&ndash;100 NM display range filters locally. Successful feeds refresh every 30 seconds, except adsb.lol every 3 minutes. Failed attempts retry after 3 minutes. Position reports older than 60 seconds are excluded.</p></section>
@@ -115,7 +102,7 @@
         <section><h2>Public by link, not private</h2><p>This page has an initial-HTML <code>noindex</code> directive and is not linked from the site's menus or indexes. It is still public: anyone with its URL can open or share it, and noncompliant crawlers may ignore directives. The source repository is public.</p><p>For exploration only. <strong>Not for navigation, separation, or safety-critical decisions.</strong></p><p><a href="https://github.com/matziq/matziq.github.io/tree/main/NM-CYD-C5">Browser source</a> &middot; <a href="https://github.com/matziq/esp32-c5-wroom-1u/tree/ca0e5a695c92b0a059589ce54073131f7545ec97">Firmware 0.6 source</a> &middot; <a href="./LICENSE.txt">MIT license</a></p></section>
       </div>
     </details>
-    <footer>Data providers: <a href="https://adsb.fi">adsb.fi</a> (personal, noncommercial), <a href="https://adsb.lol">adsb.lol</a> (ODbL 1.0), <a href="https://airplanes.live">airplanes.live</a>. Availability and coverage vary. No telemetry or analytics.</footer>
+    <footer>Browser adaptation, not device firmware. Sample traffic is fictional.<br>Data: <a href="https://adsb.fi">adsb.fi</a> (personal, noncommercial), <a href="https://adsb.lol">adsb.lol</a> (ODbL 1.0), <a href="https://airplanes.live">airplanes.live</a>. No telemetry or analytics.</footer>
     <noscript><p class="notice">JavaScript is required for the interactive radar. This page is a browser adaptation, not a device firmware download.</p></noscript>
   </main>
   <dialog id="details">
