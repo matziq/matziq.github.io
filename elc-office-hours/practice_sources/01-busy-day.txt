@@ -1,0 +1,10 @@
+Launch-readiness packet | December 2, 2026 | as of 9:00 a.m. Mountain Standard Time (MST)
+P100 | Team note, December 1: You are a project team member. You own the advisor-count reply and may coordinate open questions. Priorities: accurate training materials, ready advisor sessions, then routine updates. You cannot approve product claims, purchases, or changes to other people's commitments.
+E101 | Training email, December 2, 8:05 a.m. MST, addressed to you: "Please confirm the advisor count by 11:00 a.m. MST today so we can prepare practice kits." The packet does not contain the count.
+E102 | Same email thread, December 2, 8:40 a.m. MST: "Correction: the count is due at noon MST today, not 11:00 a.m." No reply from you is recorded.
+M103 | Launch meeting notes, December 1: You were asked to coordinate with Retail Education on whether two advisor-training slots can swap. Send the question by December 3, 2026. Retail Education has not agreed; no date for its answer is recorded.
+C104 | Operations calendar note, December 2: Sample-kit dock appointment is December 3 at 3:00 p.m. MST. Operations owns routing. This is an appointment, not a request for you to approve or deliver anything.
+T105 | Creative status, December 2, 8:30 a.m. MST: Refill tester photos may be late; the creative team is checking. No release is blocked and no delivery date is confirmed.
+E106 | Retail operations email, December 2, 8:45 a.m. MST, you are copied: "FYI: the display-card archive is updated." No request.
+N107 | Project checklist, December 1: "Refresh the advisor quick-reference sheet." No owner, due date, or acceptance is recorded.
+After you receive this source, reply only: "Got it. I'll use this as the source."

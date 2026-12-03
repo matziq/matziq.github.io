@@ -1,0 +1,9 @@
+Prestige sampling reset | preparation packet | as of December 2, 2026
+AG401 | Agenda excerpt, December 2: Discuss whether to request replacement tester trays for the pilot and choose who will reconcile the tray counts. These are decisions sought, not decisions already made.
+MN402 | Approved notes, November 24: Retail Education accepted delivery of handling instructions by December 4, 2026. Operations agreed to count intact trays; no named reconciliation lead or due date is recorded.
+PR403 | Pre-read: field inventory v2, December 1: 118 trays available, including eight with condition unknown. No tray-level list is attached.
+EM404 | Warehouse email, December 2: "We have 110 trays marked usable." It does not identify whether the eight condition-unknown trays explain the difference from PR403.
+PR405 | Source index, December 2: Supplier quote is referenced but absent from this packet. A November 30 sketch suggested ordering 25 trays; that sketch was not approved.
+EM406 | Review lead email, December 2: "Do not treat the discrepancy as approval to order. Bring the approved notes and both current count records."
+DN407 | Unsigned summary, December 2: "Handling instructions due December 7." No accepted date change or revised approved notes are supplied.
+After you receive this source, reply only: "Got it. I'll use this as the source."

@@ -1,0 +1,9 @@
+Launch-readiness process options | review packet | December 2, 2026
+G300 | Goal: reduce missed handoff steps between advisor training and retail operations. This packet supports a recommendation, not permission to buy, install, or launch anything.
+G301 | Hard gates for this exercise: estimated pilot cost no more than $15,000; can stop within 14 days; no new account permissions. Exact limits qualify. Any unknown gate is unconfirmed, not a pass.
+W302 | Use only these weights: handoff completeness 50%, ease of use 30%, reversibility 20%. Supplied scores are judgments from 1 (low) to 5 (high); higher is better. They are not measured outcomes.
+O303 | A: shared readiness checklist | $6,000 estimate | can stop in 1 day | no new account permissions | scores 4,4,5 in W302 order. Benefit: one visible handoff record. Risk: people may skip updates. Two store teams said a trial "helped"; no before/after count was collected. Field-team usability confirmation is still needed.
+O304 | B: recurring cross-team readiness huddle | $2,500 estimate | can stop in 1 day | no new account permissions | scores 3,3,5. Benefit: questions get discussed together. Risk: shift schedules may limit attendance. Attendance has not been tested.
+O305 | C: external readiness dashboard | $18,000 estimate | 60-day cancellation notice | requires new account permissions | scores 5,4,1. Benefit: proposed automated reminders. Risk: setup and access review. No access review or supplier contract has been completed.
+N306 | December 1 informal note: "The dashboard would cut missed steps by 50%." No measured results or source were supplied. None of the three cost estimates is a signed quote.
+After you receive this source, reply only: "Got it. I'll use this as the source."
