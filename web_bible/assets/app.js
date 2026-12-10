@@ -17,7 +17,54 @@
     readerBody: document.getElementById("reader-body"),
     searchForm: document.getElementById("search-form"),
     searchInput: document.getElementById("search-input"),
+    copyLink: document.getElementById("copy-link"),
+    shareStatus: document.getElementById("share-status"),
   };
+  const ROUTE_PARAMS = ["book", "chapter", "verse", "q"];
+  let shareUrl = location.href;
+  let statusTimer = 0;
+
+  function buildUrl(route) {
+    const params = new URLSearchParams(location.search);
+    ROUTE_PARAMS.forEach((k) => params.delete(k));
+    Object.entries(route).forEach(([k, v]) => {
+      if (v) params.set(k, String(v));
+    });
+    const qs = params.toString();
+    return `${location.origin}${location.pathname}${qs ? `?${qs}` : ""}`;
+  }
+
+  function announce(message) {
+    els.shareStatus.textContent = message;
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(() => { els.shareStatus.textContent = ""; }, 4000);
+  }
+
+  async function copyText(text, label) {
+    try {
+      await navigator.clipboard.writeText(text);
+      announce(`Link to ${label} copied.`);
+    } catch (e) {
+      const probe = document.createElement("input");
+      probe.value = text;
+      probe.setAttribute("aria-hidden", "true");
+      probe.style.position = "fixed";
+      probe.style.opacity = "0";
+      document.body.appendChild(probe);
+      probe.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { /* ignore */ }
+      probe.remove();
+      announce(ok ? `Link to ${label} copied.` : `Copy this link: ${text}`);
+    }
+  }
+
+  function setShare(route, label) {
+    shareUrl = buildUrl(route);
+    els.copyLink.dataset.label = label;
+    els.copyLink.setAttribute("aria-label", `Copy link to ${label}`);
+    history.replaceState(null, "", shareUrl);
+  }
 
   let current = { slug: "genesis", chapter: 1, highlightVerse: null };
 
@@ -87,8 +134,10 @@
 
   async function renderChapter(slug, chapterNum, highlightVerse) {
     const data = await loadBook(slug);
-    const verses = data.chapters[chapterNum - 1] || [];
     const m = manifestBySlug.get(slug);
+    chapterNum = Math.min(Math.max(Math.floor(chapterNum) || 1, 1), m.chapterCount);
+    const verses = data.chapters[chapterNum - 1] || [];
+    if (!(highlightVerse >= 1 && highlightVerse <= verses.length)) highlightVerse = null;
 
     els.toolbarTitle.textContent = `${m.name} ${chapterNum}`;
     els.bookSelect.value = slug;
@@ -103,7 +152,7 @@
       .map((text, idx) => {
         const vn = idx + 1;
         const isHighlight = highlightVerse && vn === highlightVerse;
-        return `<span class="verse${isHighlight ? " highlight" : ""}" id="v${vn}"><sup class="v">${vn}</sup>${escapeHtml(text)} </span>`;
+        return `<span class="verse${isHighlight ? " highlight" : ""}" id="v${vn}"><sup class="v"><a class="verse-link" href="${escapeHtml(buildUrl({ book: slug, chapter: chapterNum, verse: vn }))}" data-verse="${vn}" aria-label="Copy link to ${escapeHtml(m.name)} ${chapterNum}:${vn}" title="Copy link to this verse">${vn}</a></sup>${escapeHtml(text)} </span>`;
       })
       .join("");
 
@@ -112,19 +161,32 @@
       <a href="https://github.com/TehShrike/world-english-bible" target="_blank" rel="noopener">TehShrike/world-english-bible</a>,
       original text from <a href="https://ebible.org/web/" target="_blank" rel="noopener">ebible.org</a>.</p>`;
 
+    els.readerBody.querySelectorAll(".verse-link").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        const vn = Number(link.dataset.verse);
+        els.readerBody.querySelectorAll(".verse.highlight").forEach((v) => v.classList.remove("highlight"));
+        document.getElementById(`v${vn}`).classList.add("highlight");
+        setShare({ book: slug, chapter: chapterNum, verse: vn }, `${m.name} ${chapterNum}:${vn}`);
+        current.highlightVerse = vn;
+        copyText(shareUrl, `${m.name} ${chapterNum}:${vn}`);
+      });
+    });
+
     if (highlightVerse) {
       const target = document.getElementById(`v${highlightVerse}`);
-      if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (target) target.scrollIntoView({ behavior: "auto", block: "center" });
     } else {
       els.readerBody.scrollIntoView({ behavior: "instant", block: "start" });
     }
 
     current = { slug, chapter: chapterNum, highlightVerse };
     localStorage.setItem("web-bible-last", JSON.stringify({ slug, chapter: chapterNum }));
-    const params = new URLSearchParams();
-    params.set("book", slug);
-    params.set("chapter", String(chapterNum));
-    history.replaceState(null, "", `?${params.toString()}`);
+    document.title = `${m.name} ${chapterNum}${highlightVerse ? `:${highlightVerse}` : ""} — World English Bible`;
+    setShare(
+      { book: slug, chapter: chapterNum, verse: highlightVerse },
+      highlightVerse ? `${m.name} ${chapterNum}:${highlightVerse}` : `${m.name} ${chapterNum}`
+    );
   }
 
   function navigate(slug, chapterNum, highlightVerse) {
@@ -207,9 +269,7 @@
       });
     });
 
-    const params = new URLSearchParams();
-    params.set("q", query);
-    history.replaceState(null, "", `?${params.toString()}`);
+    setShare({ q: query }, `search results for "${query}"`);
   }
 
   function init() {
@@ -221,9 +281,11 @@
       runSearch(els.searchInput.value);
     });
 
+    els.copyLink.addEventListener("click", () => copyText(shareUrl, els.copyLink.dataset.label || "this page"));
     populateBookSelect();
 
     const params = new URLSearchParams(location.search);
+    const hashVerse = /^#v(\d+)$/.exec(location.hash);
     const q = params.get("q");
     if (q) {
       els.searchInput.value = q;
@@ -233,7 +295,7 @@
 
     const bookParam = params.get("book");
     const chapterParam = Number(params.get("chapter"));
-    const verseParam = Number(params.get("verse")) || null;
+    const verseParam = Number(params.get("verse")) || (hashVerse ? Number(hashVerse[1]) : null);
     if (bookParam && manifestBySlug.has(bookParam)) {
       navigate(bookParam, chapterParam || 1, verseParam);
       return;

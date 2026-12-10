@@ -100,6 +100,32 @@
     }
     .book-link:hover { border-color: var(--cp-accent); transform: translateY(-1px); }
     .book-link .arrow { color: var(--cp-accent); font-size: 16px; }
+    .book-grid li { position: relative; scroll-margin-top: 24px; border-radius: 10px; }
+    .book-grid li .book-link { padding-right: 76px; }
+    .book-grid li .arrow { margin-left: auto; }
+    .share-btn {
+      border: 1px solid var(--cp-border);
+      border-radius: 8px;
+      background: var(--cp-surface-soft);
+      color: var(--cp-text);
+      font: inherit;
+      font-size: 12px;
+      min-height: 28px;
+      padding: 2px 8px;
+      cursor: pointer;
+    }
+    .share-btn:hover { border-color: var(--cp-accent); }
+    .share-btn:focus-visible { outline: 3px solid var(--cp-link); outline-offset: 2px; }
+    .book-grid li .share-btn { position: absolute; top: 50%; right: 34px; transform: translateY(-50%); }
+    .section-heading h2 { scroll-margin-top: 24px; }
+    .section-heading h2 .share-btn { margin-left: 10px; vertical-align: middle; font-weight: 400; }
+    li:target, h2:target { outline: 2px solid var(--cp-accent); outline-offset: 4px; }
+    .share-status {
+      position: fixed; right: 16px; bottom: 16px; z-index: 20; max-width: min(420px, calc(100vw - 32px));
+      margin: 0; padding: 10px 14px; border: 1px solid var(--cp-border); border-radius: 10px;
+      background: var(--cp-bg-elevated); color: var(--cp-text); box-shadow: var(--cp-shadow); overflow-wrap: anywhere;
+    }
+    .share-status:empty { display: none; }
   </style>
 </head>
 <body>
@@ -120,7 +146,7 @@
     <p class="source-note">Text hosted by <a href="https://www.biblegateway.com/versions/New-Revised-Standard-Version-Updated-Edition-NRSVue-Bible/#booklist" target="_blank" rel="noopener">Bible Gateway</a>. The NRSVue is &copy; National Council of the Churches of Christ in the USA; this page links out to the licensed text rather than reproducing it.</p>
 
     <div class="section-heading">
-      <div><p class="eyebrow">39 books</p><h2>Old Testament</h2></div>
+      <div><p class="eyebrow">39 books</p><h2 id="old-testament">Old Testament</h2></div>
       <p>The Hebrew Scriptures, from Genesis through Malachi.</p>
     </div>
     <ul class="resource-list book-grid">
@@ -166,7 +192,7 @@
     </ul>
 
     <div class="section-heading">
-      <div><p class="eyebrow">27 books</p><h2>New Testament</h2></div>
+      <div><p class="eyebrow">27 books</p><h2 id="new-testament">New Testament</h2></div>
       <p>The Gospels through Revelation.</p>
     </div>
     <ul class="resource-list book-grid">
@@ -199,6 +225,58 @@
       <li><a class="book-link" href="https://www.biblegateway.com/passage/?search=Revelation+1&amp;version=NRSVUE" target="_blank" rel="noopener">Revelation<span class="arrow" aria-hidden="true">&rarr;</span></a></li>
     </ul>
   </main>
+  <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
   <footer><a href="https://evidenceoftruth.online/bible_resources/">&larr; Bible Resources</a><span>NRSV Bible</span></footer>
+  <script>
+    (() => {
+      const status = document.getElementById("share-status");
+      let timer = 0;
+      const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const urlFor = (id) => `${location.origin}${location.pathname}${location.search}#${id}`;
+      async function copy(id, label) {
+        const url = urlFor(id);
+        let ok = true;
+        try { await navigator.clipboard.writeText(url); }
+        catch (e) {
+          const probe = document.createElement("input");
+          probe.value = url;
+          probe.style.cssText = "position:fixed;opacity:0";
+          document.body.appendChild(probe);
+          probe.select();
+          try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+          probe.remove();
+        }
+        history.replaceState(null, "", `#${id}`);
+        status.textContent = ok ? `Link to ${label} copied.` : `Copy this link: ${url}`;
+        clearTimeout(timer);
+        timer = setTimeout(() => { status.textContent = ""; }, 4000);
+        const target = document.getElementById(id);
+        if (target) target.scrollIntoView({ block: "center" });
+      }
+      function button(id, label) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "share-btn";
+        b.textContent = "Copy link";
+        b.setAttribute("aria-label", `Copy link to ${label}`);
+        b.addEventListener("click", () => copy(id, label));
+        return b;
+      }
+      document.querySelectorAll(".section-heading h2").forEach((h) => h.appendChild(button(h.id, h.firstChild.textContent)));
+      document.querySelectorAll(".book-grid li").forEach((li) => {
+        const link = li.querySelector(".book-link");
+        const name = link.firstChild.textContent.trim();
+        li.id = slug(name);
+        li.appendChild(button(li.id, name));
+      });
+      const place = () => {
+        const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target) target.scrollIntoView({ block: "center" });
+      };
+      place();
+      window.addEventListener("load", place);
+      window.addEventListener("hashchange", place);
+    })();
+  </script>
 </body>
 </html>
