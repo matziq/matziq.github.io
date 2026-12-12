@@ -1,8 +1,15 @@
 {
   "source": "https://www.rockstargames.com/VI",
   "newswire": "https://www.rockstargames.com/newswire",
-  "fetchedAt": "2026-12-11T14:59:21+00:00",
+  "fetchedAt": "2026-12-12T09:29:36+00:00",
   "items": [
+    {
+      "title": "Grand Theft Auto VI: Original Score by Justice Out Now",
+      "url": "https://www.rockstargames.com/newswire/article/178oa87k22o9k5",
+      "date": "December 11, 2026",
+      "isoDate": "2026-12-11",
+      "image": "https://www.rockstargames.com/VI/_next/static/media/178oa87k22o9k5.0ybiy-vhgu.ck.jpg?akim=1&imdensity=1&imwidth=640"
+    },
     {
       "title": "Shop New Additions to the Grand Theft Auto VI Collection at the Rockstar Store",
       "url": "https://www.rockstargames.com/newswire/article/759127o57o8148",
@@ -16,13 +23,6 @@
       "date": "November 23, 2026",
       "isoDate": "2026-11-23",
       "image": "https://www.rockstargames.com/VI/_next/static/media/178ok8411a55o5.0bzs42.6~szfb.jpg?akim=1&imdensity=1&imwidth=640"
-    },
-    {
-      "title": "Grand Theft Auto VI Now Available",
-      "url": "https://www.rockstargames.com/newswire/article/39akk424a9oo53",
-      "date": "November 19, 2026",
-      "isoDate": "2026-11-19",
-      "image": "https://www.rockstargames.com/VI/_next/static/media/39akk424a9oo53.0sses._-mhxod.jpg?akim=1&imdensity=1&imwidth=640"
     }
   ]
 }
