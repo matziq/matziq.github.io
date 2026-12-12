@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<title>Amazon Returns — Last 60 Days</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#667085;--line:#e4e8f0;--brand:#232f3e;--accent:#ff9900;--green:#0f7b4f;--greenbg:#e6f6ee;--amber:#9a5b00;--amberbg:#fff3dc;--blue:#1d4ed8;--bluebg:#eaf1ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+header{background:linear-gradient(135deg,#232f3e,#37475a);color:#fff;padding:22px 28px 26px}
+header h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.2px}
+header h1 span{color:var(--accent)}
+header p{margin:6px 0 0;color:#cfd8e3;font-size:13px}
+main{max-width:1500px;margin:-14px auto 40px;padding:0 20px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 2px 6px rgba(16,24,40,.05)}
+.kpi .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:600}
+.kpi .v{font-size:26px;font-weight:700;margin-top:4px}
+.kpi.alert .v{color:var(--amber)} .kpi.good .v{color:var(--green)}
+.strip{margin-top:10px;font-size:13px;color:var(--muted)}
+.strip b{color:var(--ink)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 12px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;cursor:pointer;font-size:13px;color:var(--ink)}
+.pill.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.pill .n{opacity:.7;margin-left:4px}
+input[type=search]{flex:1;min-width:200px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#fff}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:13px;color:var(--ink)}
+.btn:hover:not(:disabled){border-color:#b8c1d1}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn.blue{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn.sm{padding:5px 9px;font-size:12px}
+label.tog{display:flex;gap:6px;align-items:center;font-size:13px;cursor:pointer}
+.wrap{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 2px 6px rgba(16,24,40,.05)}
+table{width:100%;border-collapse:collapse}
+th{background:#f8f9fc;text-align:left;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:hover{color:var(--ink)}
+th .arr{font-size:10px;margin-left:3px}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr.done{background:#fafbfc;color:#98a2b3}
+tr.done .item,tr.done .amt{text-decoration:line-through}
+tr.done a{color:#98a2b3}
+.cb{width:19px;height:19px;cursor:pointer;accent-color:var(--green)}
+.cb-print{accent-color:var(--blue)}
+th.ck,td.ck{text-align:center;width:76px;padding-left:6px;padding-right:6px}
+tr.printed:not(.done) .ck-print{background:#eef4ff}
+.item{font-weight:600;line-height:1.35}
+.sub{font-size:12px;color:var(--muted);margin-top:3px}
+a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.b-ref{background:var(--greenbg);color:var(--green)}
+.b-need{background:var(--amberbg);color:var(--amber)}
+.b-none{background:#eef0f4;color:#667085}
+.amt{font-weight:600;white-space:nowrap}
+.est{font-size:11px;color:var(--amber);font-weight:600}
+.lnk{font-size:12px;white-space:nowrap;display:block;margin-bottom:3px}
+.date{white-space:nowrap}
+.auth{min-width:190px}
+.auth .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.auth .fname{font-size:12px;margin-top:4px;word-break:break-all}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.panel{background:#fff8e8;border:1px solid #f2d9a0;border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:13px}
+.panel select{margin-left:6px;padding:4px;font-size:12px;max-width:340px}
+.panel .u{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.savestat{font-size:12px;color:var(--muted);padding:4px 9px;border-radius:999px;background:#eef0f4;white-space:nowrap}
+.savestat.ok{background:var(--greenbg);color:var(--green);font-weight:600}
+.savestat.warn{background:var(--amberbg);color:var(--amber)}
+.note{margin-top:18px;font-size:12px;color:var(--muted);line-height:1.6}
+.note ul{margin:6px 0 0 18px;padding:0}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#172033;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center;z-index:50}
+.toast.show{opacity:1}
+#printLayer{display:none}
+@media print{
+  body.printing > *:not(#printLayer){display:none !important}
+  body.printing{background:#fff}
+  body.printing #printLayer{display:flex !important;align-items:flex-start;justify-content:center;width:100%}
+  body.printing #printLayer img{max-width:100%;max-height:100vh;object-fit:contain}
+}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+ table,thead,tbody,tr,td,th{display:block}
+ thead{display:none}
+ tr{border-bottom:1px solid var(--line);padding:8px 4px}
+ td{border:none;padding:4px 12px}
+ td[data-l]::before{content:attr(data-l) ": ";font-size:11px;color:var(--muted);text-transform:uppercase;margin-right:4px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Amazon <span>Returns</span> — Last 60 Days</h1>
+  <p>Returns only · Oct 13 – Dec 12, 2026 · Times in America/Phoenix (MST) · Auth/QR files live in this folder (<code>D:\AI_Output\amazon_returns</code>) · Tick <b>Printed</b> when the authorization is printed · tick <b>Refunded</b> to mark a return done (Printed is ticked automatically) · returns ticked <b>Refunded</b> are left off the next run</p>
+</header>
+<main>
+  <section class="kpis">
+    <div class="kpi"><div class="l">Total Returns (60 days)</div><div class="v" id="k-total">0</div></div>
+    <div class="kpi alert"><div class="l">Open / Not Complete</div><div class="v" id="k-open">0</div></div>
+    <div class="kpi good"><div class="l">Refunded (by Amazon)</div><div class="v" id="k-ref">0</div></div>
+    <div class="kpi good"><div class="l">Total Refunded</div><div class="v" id="k-amt">$0.00</div></div>
+    <div class="kpi"><div class="l">Marked Complete (Refunded ticked)</div><div class="v" id="k-done">0</div></div>
+  </section>
+  <div class="strip" id="strip"></div>
+
+  <div class="toolbar">
+    <div class="pills" id="pills">
+      <button class="pill active" data-f="all">All</button>
+      <button class="pill" data-f="needs">Needs Action / Not Refunded</button>
+      <button class="pill" data-f="noauth">Needs Auth/QR saved</button>
+      <button class="pill" data-f="refunded">Refunded (by Amazon)</button>
+      <button class="pill" data-f="completed">Completed (Refunded ticked)</button>
+    </div>
+    <input type="search" id="q" placeholder="Search item, order #, status, notes…">
+    <label class="tog"><input type="checkbox" id="hideDone"> Hide completed</label>
+    <button class="btn blue" id="sync" title="Re-scan D:\AI_Output\amazon_returns for auth/QR files (choose the folder and allow editing so checkboxes auto-save to completed-returns.json)">Sync Folder</button>
+    <button class="btn" id="saveState" title="Download completed-returns.json — save it into D:\AI_Output\amazon_returns (only needed if auto-save is not connected)">Save state file</button>
+    <span class="savestat" id="saveStat" title="Status of completed-returns.json in D:\AI_Output\amazon_returns"></span>
+    <button class="btn primary" id="checkRef" title="Tick the Refunded box (marks done) for every return whose Amazon email status is Refunded">Check all Refunded → Done</button>
+    <button class="btn" id="copyDone">Copy Completed</button>
+    <button class="btn" id="reset">Clear checkboxes</button>
+    <input type="file" id="folderInput" webkitdirectory multiple hidden>
+  </div>
+
+  <div class="panel" id="unassigned" hidden></div>
+
+  <div class="wrap">
+    <table>
+      <thead><tr>
+        <th class="ck" title="Authorization / QR code printed (does not mark done)">Printed</th>
+        <th class="ck" title="Refunded — marks the return done">Refunded<br><span style="font-weight:400;text-transform:none;letter-spacing:0">(= Done)</span></th>
+        <th>Item &amp; Order ID</th>
+        <th class="sortable" data-s="date">Return / Latest Date <span class="arr"></span></th>
+        <th class="sortable" data-s="status">Status <span class="arr"></span></th>
+        <th class="sortable" data-s="amount">Refund Amount &amp; Method <span class="arr"></span></th>
+        <th class="sortable" data-s="auth">Auth / QR <span class="arr"></span></th>
+        <th>Deadline / Notes</th>
+        <th>Links</th>
+      </tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden>No returns match this view.</div>
+  </div>
+
+  <div class="note">
+    Data comes from Amazon return and refund emails in Gmail (inbox, archive, and Trash) for the last 60 days as of Sat, Dec 12, 2026, America/Phoenix time. Each row is one return request. Amounts marked “est.” are the estimated refund from the return request email; all others are the amount stated in the refund email. Drop-off deadlines are shown only as stated in Amazon’s email. Checkboxes and folder assignments are saved in this browser only (localStorage).
+    <br><b>Auth / QR:</b> a return’s step is complete when its Amazon “Return Summary Card” (or label) file is in <code>D:\AI_Output\amazon_returns</code>. <b>Download Auth / QR</b> opens Amazon’s own page for that return (it needs your Amazon sign-in, so a local page cannot fetch it directly) — save the file into this folder, then press <b>Sync Folder</b>. Amazon names the card by its own return number (e.g. <code>352682800759.JPEG</code>); any filename works — unrecognised files appear in the yellow box so you can assign them to a return. <b>Print Auth</b> prints the saved file.
+    <br><b>Not counted as returns:</b>
+    <ul id="excl"></ul>
+    <div id="completedNote" style="margin-top:6px"></div>
+  </div>
+</main>
+<div id="printLayer"></div>
+<div class="toast" id="toast"></div>
+<script id="data" type="application/json">{"generated": "2026-12-12 America/Phoenix", "window": "Oct 13 – Dec 12, 2026 (return/refund activity)", "returns": [{"key": "zwjd-pillow", "item": "ZWJD Dusty Blue Pillow Covers 20x20 Set...", "orderId": "113-6580308-1082603", "qty": 1, "reason": "Changed Mind", "initiated": "2026-10-05T14:30", "initiatedLabel": "Mon, Oct 5, 2:30 PM", "latest": "2026-10-16T18:21", "latestLabel": "Fri, Oct 16, 6:21 PM", "status": "Refunded", "amount": 23.93, "method": "Amazon account balance", "estimated": false, "deadline": "Thu, Nov 5", "deadlineNote": "Drop off by", "threadId": "1a14772c9a93e5cd", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a14772c9a93e5cd", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-6580308-1082603", "notes": "Return requested Oct 5; dropped off Oct 16; advance refund issued.", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=b73fa551-c1c7-4a44-922e-8913bd43e3d0&rmaId=D2YFYZHtRRMA&orderId=113-6580308-1082603&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a10dfc83835181e", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a10dfc83835181e", "rma": "D2YFYZHtRRMA", "rmaCard": null, "file": null, "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-10-05T21:33:34Z", "suggestedName": "113-6580308-1082603-zwjd-pillow-return-auth.jpg"}}, {"key": "miulee-velvet", "item": "MIULEE Velvet Throw Pillow Covers 20x20...", "orderId": "113-6580308-1082603", "qty": 1, "reason": "Not as Expected", "initiated": "2026-10-05T14:32", "initiatedLabel": "Mon, Oct 5, 2:32 PM", "latest": "2026-10-16T18:27", "latestLabel": "Fri, Oct 16, 6:27 PM", "status": "Refunded", "amount": 15.9, "method": "Amazon account balance", "estimated": false, "deadline": "Thu, Nov 5", "deadlineNote": "Drop off by", "threadId": "1a14778e7f72cbad", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a14778e7f72cbad", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-6580308-1082603", "notes": "Return requested Oct 5; dropped off Oct 16; advance refund issued.", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=c15b074c-5504-4b6a-b53d-8046067445d9&rmaId=DWYtYSHTRRMA&orderId=113-6580308-1082603&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a10dfb579447b88", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a10dfb579447b88", "rma": "DWYtYSHTRRMA", "rmaCard": null, "file": null, "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-10-05T21:32:17Z", "suggestedName": "113-6580308-1082603-miulee-velvet-return-auth.jpg"}}, {"key": "amhoo-pillow", "item": "AmHoo Pack of 2 Throw Pillow Covers 3D...", "orderId": "113-6580308-1082603", "qty": 1, "reason": "Not as Expected", "initiated": "2026-10-05T14:30", "initiatedLabel": "Mon, Oct 5, 2:30 PM", "latest": "2026-10-16T18:29", "latestLabel": "Fri, Oct 16, 6:29 PM", "status": "Refunded", "amount": 34.81, "method": "Amazon account balance", "estimated": false, "deadline": "Thu, Nov 5", "deadlineNote": "Drop off by", "threadId": "1a1477aab70c423f", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a1477aab70c423f", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-6580308-1082603", "notes": "Return requested Oct 5; dropped off Oct 16; advance refund issued.", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=14887f66-e737-4561-813d-4aaebf49e800&rmaId=DFYdYLH3RRMA&orderId=113-6580308-1082603&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a10df95bbdd0a9c", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a10df95bbdd0a9c", "rma": "DFYdYLH3RRMA", "rmaCard": null, "file": null, "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-10-05T21:30:07Z", "suggestedName": "113-6580308-1082603-amhoo-pillow-return-auth.jpg"}}, {"key": "madizz", "item": "MADIZZ Pack of 2 Thick Plush Faux Wool...", "orderId": "113-2522439-5762627", "qty": 1, "reason": "Not as Expected", "initiated": "2026-10-16T07:01", "initiatedLabel": "Fri, Oct 16, 7:01 AM", "latest": "2026-10-16T18:30", "latestLabel": "Fri, Oct 16, 6:30 PM", "status": "Refunded", "amount": 34.81, "method": "Amazon account balance", "estimated": false, "deadline": "Sat, Nov 7", "deadlineNote": "Drop off by", "threadId": "1a1477b76c4fe803", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a1477b76c4fe803", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-2522439-5762627", "notes": "Dropped off Oct 16; advance refund issued.", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=ede3e9ad-7524-4141-a53c-4b3076dc9ccd&rmaId=DH7gzkHpRRMA&orderId=113-2522439-5762627&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a14504ab3d5f6c1", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a14504ab3d5f6c1", "rma": "DH7gzkHpRRMA", "rmaCard": null, "file": null, "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-10-16T14:01:35Z", "suggestedName": "113-2522439-5762627-madizz-return-auth.jpg"}}, {"key": "nini", "item": "NiNi ALL Navy Blue Velvet Throw Pillow...", "orderId": "113-2522439-5762627", "qty": 1, "reason": "Not as Expected", "initiated": "2026-10-16T07:05", "initiatedLabel": "Fri, Oct 16, 7:05 AM", "latest": "2026-10-16T19:25", "latestLabel": "Fri, Oct 16, 7:25 PM", "status": "Refunded", "amount": 21.75, "method": "Original payment method", "estimated": false, "deadline": "Fri, Nov 6", "deadlineNote": "Drop off by", "threadId": "1a147ad91d47fc4f", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a147ad91d47fc4f", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-2522439-5762627", "notes": "Dropoff confirmed; refund to original payment method (typically within 7 days).", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=074b53f6-9617-43f6-a9d6-8993576f94a2&rmaId=Dp7YznH5RRMA&orderId=113-2522439-5762627&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a1450805223e1d5", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a1450805223e1d5", "rma": "Dp7YznH5RRMA", "rmaCard": null, "file": null, "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-10-16T14:05:15Z", "suggestedName": "113-2522439-5762627-nini-return-auth.jpg"}}, {"key": "decoruhome", "item": "decorUhome Fall Faux Fur Throw Pillow...", "orderId": "113-2522439-5762627", "qty": 1, "reason": "Not as Expected", "initiated": "2026-10-16T07:07", "initiatedLabel": "Fri, Oct 16, 7:07 AM", "latest": "2026-10-16T18:23", "latestLabel": "Fri, Oct 16, 6:23 PM", "status": "Refunded", "amount": 29.37, "method": "Amazon account balance", "estimated": false, "deadline": "Fri, Nov 6", "deadlineNote": "Drop off by", "threadId": "1a14774d8f1e326c", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a14774d8f1e326c", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-2522439-5762627", "notes": "Dropped off Oct 16; advance refund issued.", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=dc0308c4-1eed-41bf-8ff3-ea045f828ba9&rmaId=DK7hzbHZRRMA&orderId=113-2522439-5762627&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a14509e3d022949", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a14509e3d022949", "rma": "DK7hzbHZRRMA", "rmaCard": null, "file": null, "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-10-16T14:07:18Z", "suggestedName": "113-2522439-5762627-decoruhome-return-auth.jpg"}}, {"key": "evergrace", "item": "EverGrace Faux Chinchilla Fur Lumbar...", "orderId": "113-6580308-1082603", "qty": 1, "reason": "Not as Expected", "initiated": "2026-10-16T07:11", "initiatedLabel": "Fri, Oct 16, 7:11 AM", "latest": "2026-10-16T18:25", "latestLabel": "Fri, Oct 16, 6:25 PM", "status": "Refunded", "amount": 32.63, "method": "Amazon account balance", "estimated": false, "deadline": "Thu, Nov 5", "deadlineNote": "Drop off by", "threadId": "1a147767bfe85a83", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a147767bfe85a83", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-6580308-1082603", "notes": "Two return requests were created (Staples at 7:11 AM, UPS Store at 7:13 AM); the drop-off and refund match the UPS Store request (RMA DZ1qz6HbRRMA).", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=11fa16f8-4f95-4e50-8594-5e3378da2ef9&rmaId=DZ1qz6HbRRMA&orderId=113-6580308-1082603&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a1450f38b00fc70", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a1450db02ec793a", "rma": "DZ1qz6HbRRMA", "rmaCard": null, "file": null, "method": "QR code at The UPS Store (no box, no label)", "note": "Two requests exist; the UPS Store QR request (the one that was dropped off and refunded) is used.", "requestDate": "2026-10-16T14:13:07Z", "suggestedName": "113-6580308-1082603-evergrace-return-auth.jpg"}}, {"key": "sidefeel", "item": "Sidefeel Womens Wide Leg Jeans High...", "orderId": "113-4262068-6073869", "qty": 1, "reason": "Too Small", "initiated": "2026-10-16T07:15", "initiatedLabel": "Fri, Oct 16, 7:15 AM", "latest": "2026-10-16T18:31", "latestLabel": "Fri, Oct 16, 6:31 PM", "status": "Refunded", "amount": 40.25, "method": "Amazon account balance", "estimated": false, "deadline": "Mon, Oct 26", "deadlineNote": "Drop off by", "threadId": "1a1477c7cd8ecfb7", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a1477c7cd8ecfb7", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-4262068-6073869", "notes": "Dropped off Oct 16; advance refund issued.", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=3c33b0c7-9c28-4849-94ae-96e701c15c47&rmaId=Dk1jzKH4RRMA&orderId=113-4262068-6073869&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a1451131e98b1e7", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a1451131e98b1e7", "rma": "Dk1jzKH4RRMA", "rmaCard": null, "file": null, "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-10-16T14:15:16Z", "suggestedName": "113-4262068-6073869-sidefeel-return-auth.jpg"}}, {"key": "miulee-fall", "item": "MIULEE Fall Pillow Covers Pumpkin Fall...", "orderId": "113-2522439-5762627", "qty": 1, "reason": "Not as Expected", "initiated": "2026-10-16T07:17", "initiatedLabel": "Fri, Oct 16, 7:17 AM", "latest": "2026-10-16T20:28", "latestLabel": "Fri, Oct 16, 8:28 PM", "status": "Refunded", "amount": 25.01, "method": "Amazon account balance", "estimated": false, "deadline": "Fri, Nov 6", "deadlineNote": "Drop off by", "threadId": "1a147e79f8774853", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a147e79f8774853", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-2522439-5762627", "notes": "Dropped off Oct 16; advance refund issued.", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=53c44619-0c10-4a14-a86a-b8067b63c58f&rmaId=Dj1TzcHwRRMA&orderId=113-2522439-5762627&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a14513050d3da93", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a14513050d3da93", "rma": "Dj1TzcHwRRMA", "rmaCard": null, "file": null, "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-10-16T14:17:16Z", "suggestedName": "113-2522439-5762627-miulee-fall-return-auth.jpg"}}, {"key": "clokta", "item": "CLOKTA Walking Cane for Men and Women,...", "orderId": "113-0713996-2770613", "qty": 1, "reason": "Changed Mind", "initiated": "2026-10-16T07:20", "initiatedLabel": "Fri, Oct 16, 7:20 AM", "latest": "2026-10-16T18:24", "latestLabel": "Fri, Oct 16, 6:24 PM", "status": "Refunded", "amount": 20.54, "method": "Amazon account balance", "estimated": false, "deadline": "Mon, Nov 2", "deadlineNote": "Drop off by", "threadId": "1a147759a5f9d52e", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a147759a5f9d52e", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-0713996-2770613", "notes": "Refund is $22.64 less a $2.10 promo discount deduction.", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=b0c57947-e69e-471c-9ba0-a4106a9f817f&rmaId=DZ1yzQHFRRMA&orderId=113-0713996-2770613&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a145160796b1ad4", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a145160796b1ad4", "rma": "DZ1yzQHFRRMA", "rmaCard": null, "file": null, "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-10-16T14:20:33Z", "suggestedName": "113-0713996-2770613-return-auth.jpg"}}, {"key": "earnda", "item": "Earnda Women Leather Belt for Jeans...", "orderId": "113-4262068-6073869", "qty": 1, "reason": "Too Small", "initiated": "2026-10-16T07:22", "initiatedLabel": "Fri, Oct 16, 7:22 AM", "latest": "2026-10-16T18:26", "latestLabel": "Fri, Oct 16, 6:26 PM", "status": "Refunded", "amount": 9.78, "method": "Amazon account balance", "estimated": false, "deadline": "Mon, Oct 26", "deadlineNote": "Drop off by", "threadId": "1a14777d3335ed7b", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a14777d3335ed7b", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-4262068-6073869", "notes": "Refund is $10.78 less a $1.00 promo discount deduction.", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=124f2a02-3b16-4ac4-baa9-2dcc158514a7&rmaId=Dt1rzGHzRRMA&orderId=113-4262068-6073869&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a1451816ca043e4", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a1451816ca043e4", "rma": "Dt1rzGHzRRMA", "rmaCard": null, "file": null, "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-10-16T14:22:48Z", "suggestedName": "113-4262068-6073869-earnda-return-auth.jpg"}}, {"key": "football-birthday", "item": "Sports Football Field Birthday Party...", "orderId": "113-6828846-9579449", "qty": 1, "reason": "Changed Mind", "initiated": "2026-11-01T16:03", "initiatedLabel": "Sun, Nov 1, 4:03 PM", "latest": "2026-11-03T18:03", "latestLabel": "Tue, Nov 3, 6:03 PM", "status": "Refunded", "amount": 34.82, "method": "Amazon account balance", "estimated": false, "deadline": "Tue, Nov 24", "deadlineNote": "Drop off by", "threadId": "1a1a414ceb489274", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a1a414ceb489274", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-6828846-9579449", "notes": "Dropped off Nov 3; advance refund issued.", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=9992b3bc-8c41-4648-9708-b5876ba96d74&rmaId=D4MdMxHLRRMA&orderId=113-6828846-9579449&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a1995ad984b0cd7", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a1995ad984b0cd7", "rma": "D4MdMxHLRRMA", "rmaCard": null, "file": null, "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-11-01T23:03:49Z", "suggestedName": "113-6828846-9579449-return-auth.jpg"}}, {"key": "gatherfun", "item": "Gatherfun Football Shaped Foil Balloons,...", "orderId": "113-4456673-8916242", "qty": 2, "reason": "Changed Mind", "initiated": "2026-11-01T16:05", "initiatedLabel": "Sun, Nov 1, 4:05 PM", "latest": "2026-11-03T17:32", "latestLabel": "Tue, Nov 3, 5:32 PM", "status": "Refunded", "amount": 19.54, "method": "Amazon account (advance refund)", "estimated": false, "deadline": "Thu, Nov 26", "deadlineNote": "Drop off by", "threadId": "1a1a3f87f67dc9b1", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a1a3f87f67dc9b1", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-4456673-8916242", "notes": "Qty 2. Dropped off Nov 3; advance refund issued.", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/label/fb853a42-1c68-42fd-af75-9f7045cd85e1?rmaId=D2MnMrHrRRMA&ref_=E_SonarReturnSummary_dwnld_rsc", "buttonLabel": "Download QR code", "requestEmailId": "1a1995beb1c2e389", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a1995beb1c2e389", "rma": "D2MnMrHrRRMA", "rmaCard": null, "file": null, "method": "QR code (Amazon label page)", "note": null, "requestDate": "2026-11-01T23:05:00Z", "suggestedName": "113-4456673-8916242-gatherfun-return-auth.jpg"}}, {"key": "totafam", "item": "TOTAFAM 10 Pcs Star Balloons Explosion...", "orderId": "113-4456673-8916242", "qty": 1, "reason": "Changed Mind", "initiated": "2026-11-01T16:10", "initiatedLabel": "Sun, Nov 1, 4:10 PM", "latest": "2026-11-03T18:03", "latestLabel": "Tue, Nov 3, 6:03 PM", "status": "Refunded", "amount": 8.65, "method": "Amazon account balance", "estimated": false, "deadline": "Thu, Nov 26", "deadlineNote": "Drop off by", "threadId": "1a1a414d42330bf7", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a1a414d42330bf7", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-4456673-8916242", "notes": "Dropped off Nov 3; advance refund issued.", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=9bf59d3a-4b21-4bd8-9d29-c6c94fd61e27&rmaId=DxM8MhHdRRMA&orderId=113-4456673-8916242&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a19960e57164988", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a19960e57164988", "rma": "DxM8MhHdRRMA", "rmaCard": null, "file": null, "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-11-01T23:10:25Z", "suggestedName": "113-4456673-8916242-totafam-return-auth.jpg"}}, {"key": "battle-oxygen", "item": "Battle Oxygen Lip Protector Mouthguard...", "orderId": "113-5681223-8245806", "qty": 1, "reason": "Changed Mind", "initiated": "2026-11-01T16:11", "initiatedLabel": "Sun, Nov 1, 4:11 PM", "latest": "2026-11-03T18:03", "latestLabel": "Tue, Nov 3, 6:03 PM", "status": "Refunded", "amount": 13.86, "method": "Amazon account balance", "estimated": false, "deadline": "Mon, Nov 9", "deadlineNote": "Drop off by", "threadId": "1a1a414d3f5ba63c", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a1a414d3f5ba63c", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-5681223-8245806", "notes": "Dropped off Nov 3; advance refund issued.", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=da03e6b0-82d2-4cc2-9849-5c4dcac6e3f9&rmaId=DtM8MLHSRRMA&orderId=113-5681223-8245806&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a199620ba4a5b5c", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a199620ba4a5b5c", "rma": "DtM8MLHSRRMA", "rmaCard": null, "file": null, "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-11-01T23:11:41Z", "suggestedName": "113-5681223-8245806-return-auth.jpg"}}, {"key": "beshico", "item": "BESHICO 6PC 12 Colors Glow in the Dark...", "orderId": "113-6580308-1082603", "qty": 1, "reason": "Changed Mind", "initiated": "2026-11-01T16:12", "initiatedLabel": "Sun, Nov 1, 4:12 PM", "latest": "2026-11-03T17:24", "latestLabel": "Tue, Nov 3, 5:24 PM", "status": "Refunded", "amount": 8.68, "method": "Amazon account balance", "estimated": false, "deadline": "Mon, Nov 9", "deadlineNote": "Drop off by", "threadId": "1a1a3f144f29b78c", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a1a3f144f29b78c", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-6580308-1082603", "notes": "Dropped off Nov 3; refund issued.", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=16cbfa3c-7b62-43d3-8b06-625db9c1a0a6&rmaId=DWMSMWHlRRMA&orderId=113-6580308-1082603&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a19962fc33e87d9", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a19962fc33e87d9", "rma": "DWMSMWHlRRMA", "rmaCard": null, "file": null, "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-11-01T23:12:43Z", "suggestedName": "113-6580308-1082603-beshico-return-auth.jpg"}}, {"key": "eodvics", "item": "EODVICS 6 Pack Invisible Ink Pen with UV...", "orderId": "113-6580308-1082603", "qty": 1, "reason": "Changed Mind", "initiated": "2026-11-01T16:13", "initiatedLabel": "Sun, Nov 1, 4:13 PM", "latest": "2026-11-03T20:15", "latestLabel": "Tue, Nov 3, 8:15 PM", "status": "Refunded", "amount": 5.32, "method": "Amazon account balance", "estimated": false, "deadline": "Mon, Nov 9", "deadlineNote": "Drop off by", "threadId": "1a1a48e128c2aecc", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a1a48e128c2aecc", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-6580308-1082603", "notes": "UPS drop-off with printed label; label was shared for printing (printable until Nov 8). Dropped off Nov 3.", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "label", "url": "https://www.amazon.com/spr/returns/prep?contractId=5d3ff9a1-eb48-49f6-9572-2ba836ad6bd9&rmaId=DZMMMqHKRRMA&orderId=113-6580308-1082603&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_print_label", "buttonLabel": "Print label (Amazon)", "requestEmailId": "1a19963c92ec8eca", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a19963c92ec8eca", "rma": "DZMMMqHKRRMA", "rmaCard": null, "file": null, "method": "Printed UPS label (box required)", "note": null, "requestDate": "2026-11-01T23:13:35Z", "suggestedName": "113-6580308-1082603-eodvics-return-auth.jpg"}}, {"key": "anker-1740", "item": "Anker Zolo USB C to USB C Cable, 240W... (refund $17.40)", "orderId": "113-2010833-6554602", "qty": 1, "reason": "Not as Expected", "initiated": "2026-11-05T20:06", "initiatedLabel": "Thu, Nov 5, 8:06 PM", "latest": "2026-11-19T18:33", "latestLabel": "Thu, Nov 19, 6:33 PM", "status": "Refunded", "amount": 17.4, "method": "Amazon account balance", "estimated": false, "deadline": "Mon, Feb 1", "deadlineNote": "Drop off by", "threadId": "1a1f6964fa2ff9c6", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a1f6964fa2ff9c6", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-2010833-6554602", "notes": "One of two Anker cable returns on this order; dropped off Nov 19.", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=026124a0-1a04-4b8b-b4fe-52741238a405&rmaId=D2fNxNHHRRMA&orderId=113-2010833-6554602&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a1aed290af8cf71", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a1aed290af8cf71", "rma": "D2fNxNHHRRMA", "rmaCard": null, "file": null, "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-11-06T03:06:37Z", "suggestedName": "113-2010833-6554602-anker-1740-return-auth.jpg"}}, {"key": "anker-1413", "item": "Anker Zolo USB C to USB C Cable, 240W... (refund $14.13)", "orderId": "113-2010833-6554602", "qty": 1, "reason": "Not as Expected", "initiated": "2026-11-05T20:07", "initiatedLabel": "Thu, Nov 5, 8:07 PM", "latest": "2026-11-19T18:34", "latestLabel": "Thu, Nov 19, 6:34 PM", "status": "Refunded", "amount": 14.13, "method": "Amazon account balance", "estimated": false, "deadline": "Mon, Feb 1", "deadlineNote": "Drop off by", "threadId": "1a1f696f9054dab4", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a1f696f9054dab4", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-2010833-6554602", "notes": "One of two Anker cable returns on this order; dropped off Nov 19.", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=79f26baf-2e3e-44f1-8f82-f459b02cd2e0&rmaId=DFf5xRH9RRMA&orderId=113-2010833-6554602&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a1aed39e0390338", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a1aed290af8cf71", "rma": "DFf5xRH9RRMA", "rmaCard": null, "file": null, "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-11-06T03:07:46Z", "suggestedName": "113-2010833-6554602-anker-1413-return-auth.jpg"}}, {"key": "supmory-1", "item": "Supmory 5 Pack RP-TNC Male Plug Crimp...", "orderId": "114-5929075-7212226", "qty": 1, "reason": "Not Compatible", "initiated": "2026-11-12T11:22", "initiatedLabel": "Thu, Nov 12, 11:22 AM", "latest": "2026-12-05T12:22", "latestLabel": "Sat, Dec 5, 12:22 PM", "status": "Refunded", "amount": 9.78, "method": "Amazon Balance", "estimated": false, "deadline": "Mon, Feb 1", "deadlineNote": "Drop off by", "threadId": "1a247a8b225ca38f", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a247a8b225ca38f", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=114-5929075-7212226", "notes": "Dropped off Dec 5; advance refund issued.", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=450d9cba-b773-46b2-85b9-a7e2a44f4b7e&rmaId=DkwFPSH0RRMA&orderId=114-5929075-7212226&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a1d0fec6b9a9213", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a1d0fec6b9a9213", "rma": "DkwFPSH0RRMA", "rmaCard": null, "file": null, "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-11-12T18:22:00Z", "suggestedName": "114-5929075-7212226-return-auth.jpg"}}, {"key": "supmory-2", "item": "2x Supmory 5 Pack RP-TNC Male Plug Crimp...", "orderId": "114-3216653-2934618", "qty": 2, "reason": "Not Compatible", "initiated": "2026-11-13T15:35", "initiatedLabel": "Fri, Nov 13, 3:35 PM", "latest": "2026-12-05T12:24", "latestLabel": "Sat, Dec 5, 12:24 PM", "status": "Refunded", "amount": 19.56, "method": "Amazon Balance", "estimated": false, "deadline": "Mon, Feb 1", "deadlineNote": "Drop off by", "threadId": "1a247aa0c7661396", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a247aa0c7661396", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=114-3216653-2934618", "notes": "Qty 2. Dropped off Dec 5; advance refund issued.", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/label/0ab31929-8b9c-49a4-b795-15ab73d6cd5b?rmaId=DKx8tdHpRRMA&ref_=E_SonarReturnSummary_dwnld_rsc", "buttonLabel": "Download QR code", "requestEmailId": "1a1d70d4b882a3bb", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a1d70d4b882a3bb", "rma": "DKx8tdHpRRMA", "rmaCard": null, "file": null, "method": "QR code (Amazon label page)", "note": null, "requestDate": "2026-11-13T22:35:34Z", "suggestedName": "114-3216653-2934618-supmory-2-return-auth.jpg"}}, {"key": "redyutou-a", "item": "RedYutou SMA Male to TNC Male Plug Cable... (return #1)", "orderId": "114-3216653-2934618", "qty": 1, "reason": "Not Compatible", "initiated": "2026-11-13T15:38", "initiatedLabel": "Fri, Nov 13, 3:38 PM", "latest": "2026-12-05T12:24", "latestLabel": "Sat, Dec 5, 12:24 PM", "status": "Refunded", "amount": 9.35, "method": "Amazon Balance", "estimated": false, "deadline": "Mon, Feb 1", "deadlineNote": "Drop off by", "threadId": "1a247aa8b227998a", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a247aa8b227998a", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=114-3216653-2934618", "notes": "RMA DrxJtJH5RRMA. Dropped off Dec 5; advance refund issued.", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=e084cb81-d7e0-48e4-b981-35edf08168ea&rmaId=DrxJtJH5RRMA&orderId=114-3216653-2934618&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a1d710dd67761fa", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a1d70feeaffc675", "rma": "DrxJtJH5RRMA", "rmaCard": null, "file": null, "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-11-13T22:39:28Z", "suggestedName": "114-3216653-2934618-redyutou-a-return-auth.jpg"}}, {"key": "redyutou-b", "item": "RedYutou SMA Male to TNC Male Plug Cable... (return #2)", "orderId": "114-3216653-2934618", "qty": 1, "reason": "Not Compatible", "initiated": "2026-11-13T15:39", "initiatedLabel": "Fri, Nov 13, 3:39 PM", "latest": "2026-12-05T12:25", "latestLabel": "Sat, Dec 5, 12:25 PM", "status": "Refunded", "amount": 9.35, "method": "Amazon Balance", "estimated": false, "deadline": "Mon, Feb 1", "deadlineNote": "Drop off by", "threadId": "1a247aae300dc76b", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a247aae300dc76b", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=114-3216653-2934618", "notes": "RMA DBxNtqHgRRMA. Dropped off Dec 5; advance refund issued.", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=7be17915-8423-4b7c-b246-de0f6f9e448c&rmaId=DBxNtqHgRRMA&orderId=114-3216653-2934618&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a1d70feeaffc675", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a1d70feeaffc675", "rma": "DBxNtqHgRRMA", "rmaCard": null, "file": null, "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-11-13T22:38:27Z", "suggestedName": "114-3216653-2934618-redyutou-b-return-auth.jpg"}}, {"key": "plane-radar", "item": "Plane Radar ADS-B Desktop Live Flight...", "orderId": "114-6341982-2418655", "qty": 1, "reason": "Not as Expected", "initiated": "2026-12-01T11:03", "initiatedLabel": "Tue, Dec 1, 11:03 AM", "latest": "2026-12-04T14:12", "latestLabel": "Fri, Dec 4, 2:12 PM", "status": "Refunded", "amount": 65.27, "method": "Visa (3-5 business days)", "estimated": false, "deadline": "Mon, Feb 1", "deadlineNote": "Send by (self ship)", "threadId": "1a242e65df024c66", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a242e65df024c66", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=114-6341982-2418655", "notes": "Self-ship return to seller Geek Gadget Gallery. Amazon received it and issued the refund; return complete.", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "label", "url": "https://www.amazon.com/spr/returns/label/9db875f4-607d-4daa-b1e1-8671d3b39f8e?rmaId=DWFpK7HYRRMA&ref_=E_SonarReturnSummary_E_Label_Page", "buttonLabel": "Open shipping label", "requestEmailId": "1a232c65667a3014", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a232c65667a3014", "rma": "DWFpK7HYRRMA", "rmaCard": null, "file": null, "method": "Self-ship label page", "note": null, "requestDate": "2026-12-01T18:03:08Z", "suggestedName": "114-6341982-2418655-return-auth.jpg"}}, {"key": "stationery", "item": "Beautiful Stationery Set with Envelopes...", "orderId": "113-8131023-2240222", "qty": 1, "reason": "Not as Expected", "initiated": "2026-12-05T08:53", "initiatedLabel": "Sat, Dec 5, 8:53 AM", "latest": "2026-12-07T21:11", "latestLabel": "Mon, Dec 7, 9:11 PM", "status": "Refunded", "amount": 13.05, "method": "Amazon Balance", "estimated": false, "deadline": "", "deadlineNote": "UPS pickup next business day", "threadId": "1a253d92d46354e8", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a253d92d46354e8", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-8131023-2240222", "notes": "UPS pickup return (tracking 1ZC6R6347894907051); advance refund issued.", "johnMarkedDone": false, "refunded": true, "auth": {"kind": "none", "url": null, "buttonLabel": null, "requestEmailId": "1a246e8c19610776", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a246e8c19610776", "rma": "DkN7pNHGRRMA", "rmaCard": null, "file": null, "method": "UPS pickup", "note": "UPS pickup: driver brings the label, nothing to print.", "requestDate": "2026-12-05T15:53:08Z", "suggestedName": "113-8131023-2240222-return-auth.jpg"}}, {"key": "redyutou-c", "item": "RedYutou SMA Male to TNC Male Plug Cable...", "orderId": "113-4447790-7300247", "qty": 1, "reason": "Incorrect Size", "initiated": "2026-12-05T11:13", "initiatedLabel": "Sat, Dec 5, 11:13 AM", "latest": "2026-12-05T11:13", "latestLabel": "Sat, Dec 5, 11:13 AM", "status": "Return Started / Needs Drop-Off", "amount": 9.35, "method": "Amazon Balance", "estimated": true, "deadline": "Mon, Feb 1", "deadlineNote": "Drop off by", "threadId": "1a2476988d44c99c", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a2476988d44c99c", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-4447790-7300247", "notes": "No drop-off or refund email found as of Dec 12. You marked this Done on your dashboard Dec 10. UPS Store, 500 N Estrella Pkwy Ste B2.", "johnMarkedDone": true, "refunded": false, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=f005f6dc-07c2-4700-83fa-2f181948bc13&rmaId=DkKspGHnRRMA&orderId=113-4447790-7300247&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a2476988d44c99c", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a2476988d44c99c", "rma": "DkKspGHnRRMA", "rmaCard": "352065587109", "file": "352065587109.JPEG", "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-12-05T18:13:48Z", "suggestedName": "113-4447790-7300247-return-auth.jpg", "fileVerified": true}}, {"key": "gearwrench", "item": "GEARWRENCH 3/8\" Drive 3/8\" F x 1...", "orderId": "111-4116930-6759439", "qty": 1, "reason": "Incorrect Size", "initiated": "2026-12-08T07:11", "initiatedLabel": "Tue, Dec 8, 7:11 AM", "latest": "2026-12-08T07:11", "latestLabel": "Tue, Dec 8, 7:11 AM", "status": "Return Started / Needs Drop-Off", "amount": 6.63, "method": "Amazon Balance", "estimated": true, "deadline": "Mon, Feb 1", "deadlineNote": "Drop off by", "threadId": "1a255fee95f1ff75", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a255fee95f1ff75", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=111-4116930-6759439", "notes": "No drop-off or refund email found as of Dec 12. You marked this Done on your dashboard Dec 10.", "johnMarkedDone": true, "refunded": false, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=34bfaba0-bd0f-4120-96d1-72eef26724e2&rmaId=Dp2gXkHjRRMA&orderId=111-4116930-6759439&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a255fee95f1ff75", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a255fee95f1ff75", "rma": "Dp2gXkHjRRMA", "rmaCard": "352682800759", "file": "352682800759.JPEG", "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-12-08T14:11:38Z", "fileVerified": "Return Summary Card image: item description and RMA ID read visually", "suggestedName": "111-4116930-6759439-return-auth.jpg"}}, {"key": "adapter-38", "item": "3/8 Inch Drive (F) x 1/4 Inch (M) Impact...", "orderId": "111-2513149-2644227", "qty": 1, "reason": "Incorrect Size", "initiated": "2026-12-10T14:17", "initiatedLabel": "Thu, Dec 10, 2:17 PM", "latest": "2026-12-10T14:17", "latestLabel": "Thu, Dec 10, 2:17 PM", "status": "Return Started / Needs Drop-Off", "amount": 6.52, "method": "Amazon Balance", "estimated": true, "deadline": "Mon, Feb 1", "deadlineNote": "Drop off by", "threadId": "1a261d17d1ea3975", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a261d17d1ea3975", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=111-2513149-2644227", "notes": "No drop-off or refund email found as of Dec 12.", "johnMarkedDone": false, "refunded": false, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=bee0dfe4-6041-4bc0-8c3c-7b2325a56522&rmaId=DvPggMHdRRMA&orderId=111-2513149-2644227&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a261d17d1ea3975", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a261d17d1ea3975", "rma": "DvPggMHdRRMA", "rmaCard": "353214274709", "file": "353214274709.JPEG", "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-12-10T21:17:28Z", "fileVerified": "Return Summary Card image: item description and RMA ID read visually", "suggestedName": "111-2513149-2644227-return-auth.jpg"}}, {"key": "atgm336h", "item": "2Pcs ATGM336H Dual-Mode Module GPS+BDS...", "orderId": "111-8918943-8440217", "qty": 1, "reason": "Not as Expected", "initiated": "2026-12-10T15:59", "initiatedLabel": "Thu, Dec 10, 3:59 PM", "latest": "2026-12-10T15:59", "latestLabel": "Thu, Dec 10, 3:59 PM", "status": "Return Started / Needs Drop-Off", "amount": 18.49, "method": "Amazon Balance", "estimated": true, "deadline": "Mon, Feb 1", "deadlineNote": "Drop off by", "threadId": "1a2622f22c096831", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a2622f22c096831", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=111-8918943-8440217", "notes": "No drop-off or refund email found as of Dec 12.", "johnMarkedDone": false, "refunded": false, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=5560fd98-c3bf-43e8-81d1-ebbf39dac59b&rmaId=DBpvgQHqRRMA&orderId=111-8918943-8440217&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a2622f22c096831", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a2622f22c096831", "rma": "DBpvgQHqRRMA", "rmaCard": "353238152209", "file": "353238152209.JPEG", "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-12-10T22:59:45Z", "fileVerified": "Return Summary Card image: item description and RMA ID read visually", "suggestedName": "111-8918943-8440217-return-auth.jpg"}}], "excluded": [{"what": "Refund on order 113-4262068-6073869 (EVERLIT Island Dressing), $18.38 to Visa, Oct 16", "why": "Amazon payments email, reason 'Account adjustment'; not a return."}, {"what": "Refund on order 113-0713996-2770613 (supregear Cane Tip), $14.01 to Gift Card balance, Oct 16", "why": "Amazon payments email, reason 'Account adjustment'; not a return."}, {"what": "Order 114-3657969-5522669 cancelled (Cable Clamps, Hex Nut Assortment Kits), Nov 18", "why": "Cancellation before shipping, not a return."}]}</script>
+<script>
+(function(){
+  var DATA = JSON.parse(document.getElementById('data').textContent);
+  var rows = DATA.returns;
+  var GEN_FILES = ["352065587109.JPEG", "352682800759.JPEG", "353214274709.JPEG", "353238152209.JPEG"];
+  var GENERATED_AT = '2026-12-12T09:16:35';
+  var LS = 'amazonReturnsComplete:v1';       // legacy v1 completion key; kept in sync with Refunded/Done
+  var LS_REF = 'amazonReturnsRefunded:v2';   // Refunded checkbox = Done
+  var LS_PRINT = 'amazonReturnsPrinted:v2';  // Printed checkbox (does not mark done)
+  var LS_ASSIGN = 'amazonReturnsAuthAssign:v1'; // filename -> return key (manual assignments)
+  var LS_SYNC = 'amazonReturnsAuthSync:v1';  // {at, files} from the last Sync Folder
+  function load(k){ try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return (v && typeof v==='object') ? v : null; } catch(e) { return null; } }
+  var done = load(LS_REF);
+  if (done === null) { done = load(LS) || {}; }  // migrate previous completion ticks to Refunded
+  var printed = load(LS_PRINT) || {};
+  var assign = load(LS_ASSIGN) || {};
+  var sync = load(LS_SYNC);
+
+  // ---- completed-returns.json (state carried to the next run) ---------------------------------
+  // SAVED = what the generator read from D:\AI_Output\amazon_returns\completed-returns.json
+  //   printedIds / manualFileMap are seeds (localStorage changes made in this browser after generation win)
+  //   refunded[] = returns excluded from this run (kept so re-writing the file never loses them)
+  var SAVED = {"updatedAt": null, "refundedIds": [], "printedIds": [], "manualFileMap": {}, "excludedCount": 0, "refunded": [], "source": null};
+  var LS_CHANGED = 'amazonReturnsChangedAt:v1';   // ISO time of the last checkbox / assignment change in this browser
+  var changedAt = (function(){ try { return localStorage.getItem(LS_CHANGED) || null; } catch(e){ return null; } })();
+  function savedIsNewer(){ return !!(SAVED.updatedAt && (!changedAt || SAVED.updatedAt > changedAt)); }
+  if (SAVED.printedIds && SAVED.printedIds.length) {
+    if (savedIsNewer()) SAVED.printedIds.forEach(function(k){ printed[k]=true; });
+    else if (load(LS_PRINT) === null) SAVED.printedIds.forEach(function(k){ printed[k]=true; });
+  }
+  if (SAVED.manualFileMap && (savedIsNewer() || load(LS_ASSIGN) === null)) Object.keys(SAVED.manualFileMap).forEach(function(f){ assign[f]=SAVED.manualFileMap[f]; });
+  // rows already ticked Refunded also count as Printed (rule: Refunded ⇒ Printed)
+  rows.forEach(function(r){ if (done[r.orderId + '|' + r.key]) printed[r.orderId + '|' + r.key]=true; });
+  var blobUrls = {};     // filename -> blob: URL (only after Sync Folder in this tab)
+  var filter = 'all', sortKey = 'date', sortDir = -1;
+
+  function key(r){ return r.orderId + '|' + r.key; }
+  function touch(){ changedAt = new Date().toISOString(); try { localStorage.setItem(LS_CHANGED, changedAt); } catch(e){} }
+  function save(){ scheduleWrite(); try { localStorage.setItem(LS_REF, JSON.stringify(done)); localStorage.setItem(LS, JSON.stringify(done)); localStorage.setItem(LS_PRINT, JSON.stringify(printed)); localStorage.setItem(LS_ASSIGN, JSON.stringify(assign)); } catch(e){} }
+  function money(n){ return n==null ? '—' : '$' + n.toFixed(2); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function isDone(r){ return !!done[key(r)]; }
+  function isPrinted(r){ return !!printed[key(r)]; }
+  function toast(m, ms){ var t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('show');}, ms||2200); }
+  function extOf(n){ var m=/\.([A-Za-z0-9]+)$/.exec(n); return m ? m[1].toLowerCase() : ''; }
+  function kindOf(n){ var e=extOf(n); if(['jpg','jpeg','png','webp','gif','bmp'].indexOf(e)>=0) return 'image'; if(e==='pdf') return 'pdf'; if(e==='html'||e==='htm') return 'html'; return 'other'; }
+
+  // ---- local auth/QR files in D:\AI_Output\amazon_returns -------------------------------------
+  function currentFiles(){
+    var f = GEN_FILES;
+    if (sync && sync.files && sync.at && sync.at > GENERATED_AT) f = sync.files;   // a later Sync Folder wins over the generated list
+    return f.filter(function(n){ var l=n.toLowerCase(); return l!=='amazon-returns.html' && l!=='completed-returns.json'; });
+  }
+  var hasAuth = function(r){ return r.auth && r.auth.kind !== 'none' && r.auth.url; };
+  function computeOwners(){
+    var files = currentFiles(), owner = {}, local = {};
+    var perOrder = {}; rows.forEach(function(r){ if (hasAuth(r)) perOrder[r.orderId]=(perOrder[r.orderId]||0)+1; });
+    files.forEach(function(n){
+      var low = n.toLowerCase(), o = null;
+      rows.forEach(function(r){ if(!o && r.auth && r.auth.file===n) o=key(r); });                       // 1 verified at generation time
+      if (!o && assign[n] && rows.some(function(r){return key(r)===assign[n];})) o = assign[n];         // 2 manual assignment
+      if (!o) rows.forEach(function(r){ if(o||!r.auth) return;                                          // 3 Amazon return number / RMA in the filename
+        if ((r.auth.rmaCard && low.indexOf(String(r.auth.rmaCard))>=0) || (r.auth.rma && low.indexOf(r.auth.rma.toLowerCase())>=0)) o=key(r); });
+      if (!o) rows.forEach(function(r){ if(o||!hasAuth(r)||low.indexOf(r.orderId)<0) return;            // 4 order id in the filename
+        if (perOrder[r.orderId]===1 || low.indexOf(r.key.toLowerCase())>=0) o=key(r); });
+      owner[n]=o;
+      if (o && !local[o]) local[o]=n;
+    });
+    return {files:files, owner:owner, local:local};
+  }
+  var OWN = computeOwners();
+  function localFile(r){ return OWN.local[key(r)] || null; }
+  function fileHref(n){ return blobUrls[n] || ('./' + encodeURIComponent(n)); }
+
+  function kpi(){
+    var c=rows.filter(isDone).length;
+    document.getElementById('k-total').textContent = rows.length;
+    document.getElementById('k-open').textContent = rows.length - c;
+    document.getElementById('k-ref').textContent = rows.filter(function(r){return r.refunded;}).length;
+    document.getElementById('k-amt').textContent = money(rows.filter(function(r){return r.refunded;}).reduce(function(a,r){return a+(r.amount||0);},0));
+    document.getElementById('k-done').textContent = c;
+    var openAuth = rows.filter(function(r){ return !r.refunded && hasAuth(r); });
+    var saved = openAuth.filter(function(r){ return !!localFile(r); }).length;
+    var needAuth = rows.filter(function(r){ return !r.refunded && hasAuth(r) && !localFile(r); }).length;
+    var counts={all:rows.length, needs:rows.filter(function(r){return !r.refunded;}).length, noauth:needAuth, refunded:rows.filter(function(r){return r.refunded;}).length, completed:c};
+    Array.prototype.forEach.call(document.querySelectorAll('.pill'), function(p){ var n=p.querySelector('.n'); if(!n){n=document.createElement('span');n.className='n';p.appendChild(n);} n.textContent=counts[p.dataset.f]; });
+    var all = rows.filter(function(r){return !!localFile(r);}).length;
+    var s = '<b>Auth / QR saved:</b> ' + saved + ' of ' + openAuth.length + ' open returns · ' + all + ' file' + (all===1?'':'s') + ' matched in total · <b>' + OWN.files.length + '</b> file' + (OWN.files.length===1?'':'s') + ' in folder' + (sync && sync.at && sync.at > GENERATED_AT ? ' (synced ' + esc(new Date(sync.at).toLocaleString()) + ')' : ' (as of generation ' + esc(GENERATED_AT.replace('T',' ')) + ')');
+    document.getElementById('strip').innerHTML = s;
+  }
+
+  var STATUS_ORDER = {'Return Started / Needs Drop-Off':0,'Dropped Off / In Transit':1,'Return Received / Refund Pending':2,'Replacement Sent':3,'Refunded':4};
+  function authRank(r){ if (localFile(r)) return 2; if (hasAuth(r)) return 1; return 0; }
+
+  // ---- printing -----------------------------------------------------------------------------
+  function printImage(src, label){
+    var layer = document.getElementById('printLayer');
+    layer.innerHTML = '';
+    var img = new Image();
+    img.alt = label || 'Return authorization';
+    var finished = false;
+    function cleanup(){ if (finished) return; finished = true; document.body.classList.remove('printing'); layer.innerHTML=''; window.removeEventListener('afterprint', cleanup); }
+    img.onload = function(){
+      document.body.classList.add('printing');
+      window.addEventListener('afterprint', cleanup);
+      setTimeout(function(){ window.print(); setTimeout(cleanup, 1500); }, 60);
+    };
+    img.onerror = function(){ cleanup(); toast('Could not load the file to print. Open it from the filename link and print from there.', 4000); };
+    layer.appendChild(img);
+    img.src = src;
+  }
+  function printAuth(r){
+    var n = localFile(r); if (!n) { toast('Save the auth/QR file into the folder first, then click Sync Folder.'); return; }
+    var src = fileHref(n), k = kindOf(n);
+    if (k === 'image') { printImage(src, r.item); return; }
+    if (k === 'html') {
+      var fr = document.createElement('iframe'); fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+      fr.onload = function(){ try { fr.contentWindow.focus(); fr.contentWindow.print(); setTimeout(function(){ fr.remove(); }, 2000); } catch(e){ fr.remove(); window.open(src,'_blank'); toast('Opened the file — press Ctrl+P to print it.', 3500); } };
+      fr.src = src; document.body.appendChild(fr); return;
+    }
+    window.open(src, '_blank');   // PDF / other: the browser's viewer owns printing (scripted print is blocked for PDFs)
+    toast('Opened ' + n + ' — use the viewer’s print button (Ctrl+P).', 3500);
+  }
+
+  // ---- download auth/QR ---------------------------------------------------------------------
+  function copyText(t){
+    function fb(){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(fb); else fb(); } catch(e){ fb(); }
+  }
+  function downloadAuth(r){
+    var a = r.auth;
+    if (a.dataUri) {            // direct downloadable asset (none exist today, kept for future data)
+      var l = document.createElement('a'); l.href = a.dataUri; l.download = a.suggestedName; document.body.appendChild(l); l.click(); l.remove();
+      toast('Downloading ' + a.suggestedName + ' — move it into D:\\AI_Output\\amazon_returns, then click Sync Folder.', 5000); return;
+    }
+    copyText(a.suggestedName);
+    window.open(a.url, '_blank', 'noopener');
+    toast('Opened Amazon’s page. Save the file into D:\\AI_Output\\amazon_returns (suggested name copied: ' + a.suggestedName + '), then click Sync Folder.', 7000);
+  }
+
+  // ---- render -------------------------------------------------------------------------------
+  function render(){
+    OWN = computeOwners();
+    var q = document.getElementById('q').value.trim().toLowerCase();
+    var hide = document.getElementById('hideDone').checked;
+    var list = rows.filter(function(r){
+      if (filter==='needs' && r.refunded) return false;
+      if (filter==='noauth' && !(!r.refunded && hasAuth(r) && !localFile(r))) return false;
+      if (filter==='refunded' && !r.refunded) return false;
+      if (filter==='completed' && !isDone(r)) return false;
+      if (hide && filter!=='completed' && isDone(r)) return false;
+      if (q){ var hay=[r.item,r.orderId,r.status,r.method,r.notes,r.reason,r.deadline,localFile(r)||''].join(' ').toLowerCase(); if (hay.indexOf(q)<0) return false; }
+      return true;
+    });
+    list.sort(function(a,b){
+      var x,y;
+      if (sortKey==='amount'){ x=a.amount||0; y=b.amount||0; }
+      else if (sortKey==='status'){ x=STATUS_ORDER[a.status]; y=STATUS_ORDER[b.status]; if(x===y){x=a.latest;y=b.latest;} }
+      else if (sortKey==='auth'){ x=authRank(a); y=authRank(b); if(x===y){x=a.latest;y=b.latest;} }
+      else { x=a.latest; y=b.latest; }
+      return (x<y?-1:x>y?1:0)*sortDir;
+    });
+    var tb=document.getElementById('tb'); tb.innerHTML='';
+    list.forEach(function(r){
+      var tr=document.createElement('tr'); tr.className = (isDone(r)?'done ':'') + (isPrinted(r)?'printed':'');
+      var dl = r.deadline ? esc(r.deadlineNote)+' <b>'+esc(r.deadline)+'</b>' : (r.deadlineNote ? esc(r.deadlineNote) : 'No deadline stated');
+      var lf = localFile(r), a = r.auth || {kind:'none'};
+      var authHtml;
+      if (lf) {
+        authHtml = '<span class="badge b-ref">✓ Auth Saved</span><div class="fname"><a href="'+esc(fileHref(lf))+'" target="_blank" rel="noopener" title="Open the saved file">'+esc(lf)+'</a></div>'
+          + '<div class="row"><button class="btn sm primary act-print">Print Auth</button>' + (hasAuth(r) ? '<a class="lnk" style="margin:0;align-self:center" href="'+esc(a.url)+'" target="_blank" rel="noopener" title="Re-open Amazon\'s page">Amazon page ↗</a>' : '') + '</div>';
+      } else if (hasAuth(r)) {
+        authHtml = '<span class="badge b-need">Not saved yet</span><div class="sub">'+esc(a.method||'')+'</div>'
+          + '<div class="row"><button class="btn sm blue act-dl" title="Opens Amazon\'s page for this return; save the file into D:\\AI_Output\\amazon_returns">Download Auth / QR</button>'
+          + '<button class="btn sm act-print" disabled title="Save auth/QR file to folder first">Print Auth</button></div>';
+      } else {
+        authHtml = '<span class="badge b-none">No auth/QR</span><div class="sub">'+esc(a.note||'No QR code or label link in the Amazon email.')+'</div>'
+          + '<div class="row"><button class="btn sm act-print" disabled title="No authorization for this return">Print Auth</button></div>';
+      }
+      tr.innerHTML =
+        '<td class="ck ck-print" data-l="Printed"><input type="checkbox" class="cb cb-print" aria-label="Printed" title="Authorization printed" '+(isPrinted(r)?'checked':'')+'></td>'+
+        '<td class="ck ck-ref" data-l="Refunded (= Done)"><input type="checkbox" class="cb cb-ref" aria-label="Refunded (marks done)" title="Refunded — marks this return done" '+(isDone(r)?'checked':'')+'></td>'+
+        '<td><div class="item">'+esc(r.item)+(r.qty>1?' <span class="sub">(qty '+r.qty+')</span>':'')+'</div>'+
+          '<div class="sub">Order <a href="'+esc(r.orderUrl)+'" target="_blank" rel="noopener">'+esc(r.orderId)+'</a> · '+esc(r.reason)+'</div></td>'+
+        '<td class="date" data-l="Dates"><div>Returned '+esc(r.initiatedLabel)+'</div><div class="sub">Latest: '+esc(r.latestLabel)+'</div></td>'+
+        '<td data-l="Status"><span class="badge '+(r.refunded?'b-ref':'b-need')+'">'+esc(r.status)+'</span>'+(r.johnMarkedDone?'<div class="sub">Marked Done on dashboard Dec 10</div>':'')+'</td>'+
+        '<td data-l="Refund"><div class="amt">'+money(r.amount)+(r.estimated?' <span class="est">est.</span>':'')+'</div><div class="sub">'+esc(r.method)+(r.estimated?' (not yet issued)':'')+'</div></td>'+
+        '<td class="auth" data-l="Auth / QR">'+authHtml+'</td>'+
+        '<td data-l="Deadline"><div>'+dl+'</div><div class="sub">'+esc(r.notes)+'</div></td>'+
+        '<td><a class="lnk" href="'+esc(r.gmailUrl)+'" target="_blank" rel="noopener">Gmail email ↗</a>'+(a.requestGmailUrl && a.requestGmailUrl!==r.gmailUrl ? '<a class="lnk" href="'+esc(a.requestGmailUrl)+'" target="_blank" rel="noopener">Return request email ↗</a>':'')+'<a class="lnk" href="'+esc(r.orderUrl)+'" target="_blank" rel="noopener">Amazon order ↗</a></td>';
+      tr.querySelector('.cb-print').addEventListener('change', function(e){
+        if (e.target.checked) printed[key(r)]=true; else delete printed[key(r)];
+        touch(); save(); render();
+      });
+      tr.querySelector('.cb-ref').addEventListener('change', function(e){
+        if (e.target.checked) { done[key(r)]=true; printed[key(r)]=true; } else delete done[key(r)];   // Refunded ⇒ Printed (unticking Refunded leaves Printed alone)
+        touch(); save(); kpi(); render();
+      });
+      var dlb = tr.querySelector('.act-dl'); if (dlb) dlb.addEventListener('click', function(){ downloadAuth(r); });
+      var pb = tr.querySelector('.act-print'); if (pb && !pb.disabled) pb.addEventListener('click', function(){ printAuth(r); });
+      tb.appendChild(tr);
+    });
+    document.getElementById('empty').hidden = list.length>0;
+    Array.prototype.forEach.call(document.querySelectorAll('th.sortable'), function(th){ th.querySelector('.arr').textContent = th.dataset.s===sortKey ? (sortDir<0?'▼':'▲') : ''; });
+    renderUnassigned(); kpi();
+  }
+
+  function renderUnassigned(){
+    var box = document.getElementById('unassigned');
+    var un = OWN.files.filter(function(n){ return !OWN.owner[n] && kindOf(n)!=='other'; });
+    if (!un.length) { box.hidden = true; box.innerHTML=''; return; }
+    var cands = rows.filter(function(r){ return hasAuth(r) && !localFile(r); });
+    box.hidden = false;
+    box.innerHTML = '<b>' + un.length + ' file' + (un.length===1?'':'s') + ' in the folder not matched to a return yet.</b> Pick the return each one belongs to:' +
+      un.map(function(n,i){ return '<div class="u"><a href="'+esc(fileHref(n))+'" target="_blank" rel="noopener">'+esc(n)+'</a><select data-f="'+esc(n)+'"><option value="">Assign to…</option>' +
+        cands.map(function(r){ return '<option value="'+esc(key(r))+'">'+esc(r.item.slice(0,48))+' — '+esc(r.orderId)+(r.refunded?' (refunded)':'')+'</option>'; }).join('') + '</select></div>'; }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('select'), function(s){ s.addEventListener('change', function(){ if(!s.value) return; assign[s.dataset.f]=s.value; touch(); save(); render(); toast('Assigned ' + s.dataset.f); }); });
+  }
+
+  // ---- Sync Folder --------------------------------------------------------------------------
+  function applySync(names, urls){
+    names = names.filter(function(n){ var l=n.toLowerCase(); return l!=='amazon-returns.html' && l!=='completed-returns.json'; });
+    sync = {at: new Date().toISOString(), files: names.slice().sort()};
+    try { localStorage.setItem(LS_SYNC, JSON.stringify(sync)); } catch(e){}
+    Object.keys(urls||{}).forEach(function(n){ blobUrls[n]=urls[n]; });
+    var before = Object.keys(OWN.local).length;
+    render();
+    var after = Object.keys(OWN.local).length;
+    toast('Synced ' + names.length + ' file' + (names.length===1?'':'s') + ' · ' + after + ' return' + (after===1?'':'s') + ' have auth saved' + (after>before ? ' (+' + (after-before) + ' new)' : ''), 4000);
+  }
+  function syncFromFileList(fl){
+    var names=[], urls={};
+    Array.prototype.forEach.call(fl, function(f){
+      var rel = f.webkitRelativePath || f.name, parts = rel.split('/');
+      if (parts.length > 2) return;            // top level of the chosen folder only
+      names.push(f.name); try { urls[f.name]=URL.createObjectURL(f); } catch(e){}
+    });
+    applySync(names, urls);
+  }
+  document.getElementById('folderInput').addEventListener('change', function(e){
+    if (e.target.files && e.target.files.length) {
+      var fl = e.target.files, sf = null;
+      Array.prototype.forEach.call(fl, function(f){ var parts=(f.webkitRelativePath||f.name).split('/'); if (parts.length<=2 && f.name.toLowerCase()===STATE_FILE) sf=f; });
+      syncFromFileList(fl);
+      var done1 = sf ? sf.text().then(function(t){ try { mergeFileState(JSON.parse(t)); } catch(x){} }) : Promise.resolve();
+      done1.then(function(){ setSaveMode('readonly', 'Folder picked read-only — use “Save state file” and put it in D:\\AI_Output\\amazon_returns'); });
+    } else toast('No files found in that folder.');
+    e.target.value='';
+  });
+
+  // ---- completed-returns.json: build / write / download ---------------------------------------
+  var STATE_FILE = 'completed-returns.json';
+  var dirHandle = null, saveMode = 'none', writeTimer = null, writing = Promise.resolve(), lastWriteAt = null;
+  function stateSnapshot(){
+    var ref = {}, pri = {}, refList = [], priList = [], items = [];
+    (SAVED.refunded || []).forEach(function(x){ if (!ref[x.id]) { ref[x.id]=1; refList.push(x.id); items.push(x); } });
+    (SAVED.refundedIds || []).forEach(function(id){ if (!ref[id]) { ref[id]=1; refList.push(id); } });
+    (SAVED.printedIds || []).forEach(function(id){ if (!pri[id] && (SAVED.refundedIds||[]).indexOf(id)>=0) { pri[id]=1; priList.push(id); } });   // printed of earlier excluded returns
+    rows.forEach(function(r){
+      var k = key(r);
+      if (isDone(r) && !ref[k]) { ref[k]=1; refList.push(k); items.push({id:k, orderId:r.orderId, key:r.key, item:r.item}); }
+      if ((isPrinted(r) || isDone(r)) && !pri[k]) { pri[k]=1; priList.push(k); }
+    });
+    var map = {}; Object.keys(SAVED.manualFileMap||{}).forEach(function(f){ map[f]=SAVED.manualFileMap[f]; });
+    Object.keys(assign).forEach(function(f){ map[f]=assign[f]; });
+    return {updatedAt: new Date().toISOString(), refundedIds: refList.sort(), printedIds: priList.sort(), manualFileMap: map,
+            refunded: items, note: 'Written by amazon-returns.html. Returns listed in refundedIds are left off the next generated page.'};
+  }
+  function setSaveMode(mode, msg){
+    saveMode = mode;
+    var el = document.getElementById('saveStat'); if (!el) return;
+    el.className = 'savestat' + (mode==='rw' ? ' ok' : (mode==='err' ? ' warn' : ''));
+    if (mode==='rw') el.textContent = '● Auto-saving to folder' + (lastWriteAt ? ' · saved ' + new Date(lastWriteAt).toLocaleTimeString() : '');
+    else if (mode==='readonly') el.textContent = msg || 'Folder is read-only — use “Save state file”';
+    else if (mode==='err') el.textContent = msg || 'Could not write completed-returns.json — use “Save state file”';
+    else el.textContent = msg || 'Not auto-saving — click Sync Folder (allow editing) or use “Save state file”';
+  }
+  function writeState(){
+    if (!dirHandle || saveMode!=='rw') return Promise.resolve(false);
+    writing = writing.then(function(){
+      return dirHandle.getFileHandle(STATE_FILE, {create:true}).then(function(fh){ return fh.createWritable(); })
+        .then(function(w){ return w.write(JSON.stringify(stateSnapshot(), null, 2) + '\n').then(function(){ return w.close(); }); })
+        .then(function(){ lastWriteAt = new Date().toISOString(); setSaveMode('rw'); return true; })
+        .catch(function(err){ setSaveMode('err', 'Could not write completed-returns.json (' + (err && err.name || 'error') + ') — use “Save state file”'); return false; });
+    });
+    return writing;
+  }
+  function scheduleWrite(){ if (saveMode!=='rw') return; clearTimeout(writeTimer); writeTimer = setTimeout(writeState, 250); }
+  function mergeFileState(st){
+    // state file found in the folder during Sync: adopt it if it is newer than this browser's last change
+    if (!st || typeof st!=='object') return;
+    var newer = st.updatedAt && (!changedAt || st.updatedAt > changedAt);
+    if (!newer) return;
+    (st.printedIds||[]).forEach(function(k){ printed[k]=true; });
+    Object.keys(st.manualFileMap||{}).forEach(function(f){ assign[f]=st.manualFileMap[f]; });
+    var ids = st.refundedIds||[];
+    rows.forEach(function(r){ if (ids.indexOf(key(r))>=0) { done[key(r)]=true; printed[key(r)]=true; } });
+    if (st.refunded && st.refunded.length) SAVED.refunded = st.refunded;
+    var here = {}; rows.forEach(function(r){ here[key(r)]=1; });
+    SAVED.refundedIds = ids.filter(function(id){ return !here[id]; });   // ids not on this page = excluded earlier
+    SAVED.printedIds = st.printedIds || SAVED.printedIds;
+    try { localStorage.setItem(LS_REF, JSON.stringify(done)); localStorage.setItem(LS, JSON.stringify(done)); localStorage.setItem(LS_PRINT, JSON.stringify(printed)); localStorage.setItem(LS_ASSIGN, JSON.stringify(assign)); } catch(e){}
+    render();
+  }
+  function readStateFile(dir){
+    return dir.getFileHandle(STATE_FILE).then(function(fh){ return fh.getFile(); }).then(function(f){ return f.text(); })
+      .then(function(t){ try { mergeFileState(JSON.parse(t)); } catch(x){} }).catch(function(){});
+  }
+  function ensureRW(dir){
+    if (!dir.queryPermission) return Promise.resolve(true);
+    return dir.queryPermission({mode:'readwrite'}).then(function(p){
+      if (p==='granted') return true;
+      return dir.requestPermission({mode:'readwrite'}).then(function(q){ return q==='granted'; });
+    }).catch(function(){ return false; });
+  }
+  function listDir(dir){
+    var names=[], urls={}, jobs=[];
+    var it = dir.values();
+    function next(){ return it.next().then(function(res){ if (res.done) return; var h=res.value;
+      if (h.kind==='file') { names.push(h.name);
+        jobs.push(h.getFile().then(function(f){ urls[h.name]=URL.createObjectURL(f); }).catch(function(){})); }
+      return next(); }); }
+    return next().then(function(){ return Promise.all(jobs); }).then(function(){ return {names:names, urls:urls}; });
+  }
+  function afterPicked(dir, rw){
+    return listDir(dir).then(function(res){
+      applySync(res.names, res.urls);
+      return readStateFile(dir).then(function(){
+        if (rw) { dirHandle = dir; saveMode='rw'; idbSet(dir); return writeState().then(function(ok){ if (ok) toast('Auto-saving checkboxes to ' + STATE_FILE + ' in this folder', 3500); }); }
+        setSaveMode('readonly', 'Folder opened read-only — use “Save state file” and put it in D:\\AI_Output\\amazon_returns');
+      });
+    });
+  }
+  document.getElementById('sync').addEventListener('click', function(){
+    if (window.showDirectoryPicker) {
+      var fallbackRead = function(){
+        return window.showDirectoryPicker({id:'amazon_returns', mode:'read'}).then(function(dir){ return afterPicked(dir, false); })
+          .catch(function(e2){ if (!(e2 && e2.name==='AbortError')) document.getElementById('folderInput').click(); });
+      };
+      window.showDirectoryPicker({id:'amazon_returns', mode:'readwrite'}).then(function(dir){
+        return ensureRW(dir).then(function(rw){ return afterPicked(dir, rw); });
+      }).catch(function(err){
+        if (err && err.name === 'AbortError') return;
+        if (err && (err.name === 'NotAllowedError' || err.name === 'SecurityError' || err.name === 'TypeError')) return fallbackRead();
+        document.getElementById('folderInput').click();   // picker blocked here → classic folder input
+      });
+    } else document.getElementById('folderInput').click();
+  });
+  document.getElementById('saveState').addEventListener('click', function(){
+    if (saveMode==='rw') { writeState().then(function(ok){ if (ok) toast('Saved ' + STATE_FILE + ' to the folder'); }); return; }
+    var blob = new Blob([JSON.stringify(stateSnapshot(), null, 2) + '\n'], {type:'application/json'});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = STATE_FILE; document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    toast('Downloaded ' + STATE_FILE + ' — move it into D:\\AI_Output\\amazon_returns so the next run leaves out Refunded-ticked returns.', 6000);
+  });
+
+  // remember the folder handle (IndexedDB) so auto-save reconnects on reload when permission is still granted
+  function idb(){ return new Promise(function(res, rej){ try { var q=indexedDB.open('amazonReturnsFolder',1); q.onupgradeneeded=function(){ q.result.createObjectStore('h'); }; q.onsuccess=function(){ res(q.result); }; q.onerror=function(){ rej(q.error); }; } catch(e){ rej(e); } }); }
+  function idbSet(h){ idb().then(function(db){ db.transaction('h','readwrite').objectStore('h').put(h, 'dir'); }).catch(function(){}); }
+  function idbGet(){ return idb().then(function(db){ return new Promise(function(res){ var r=db.transaction('h').objectStore('h').get('dir'); r.onsuccess=function(){ res(r.result||null); }; r.onerror=function(){ res(null); }; }); }).catch(function(){ return null; }); }
+  function reconnect(){
+    setSaveMode('none');
+    if (!window.showDirectoryPicker) return;
+    idbGet().then(function(h){
+      if (!h || !h.queryPermission) return;
+      h.queryPermission({mode:'readwrite'}).then(function(p){
+        if (p!=='granted') { if (p==='prompt') setSaveMode('none', 'Click Sync Folder to reconnect auto-save to the folder'); return; }
+        dirHandle = h; saveMode='rw';
+        return listDir(h).then(function(res){ applySync(res.names, res.urls); return readStateFile(h); }).then(function(){ setSaveMode('rw'); scheduleWrite(); });
+      }).catch(function(){});
+    });
+  }
+
+  // ---- wiring -------------------------------------------------------------------------------
+  Array.prototype.forEach.call(document.querySelectorAll('.pill'), function(p){ p.addEventListener('click', function(){
+    filter=p.dataset.f; Array.prototype.forEach.call(document.querySelectorAll('.pill'), function(x){x.classList.toggle('active',x===p);}); render(); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('th.sortable'), function(th){ th.addEventListener('click', function(){
+    if (sortKey===th.dataset.s) sortDir=-sortDir; else { sortKey=th.dataset.s; sortDir = (sortKey==='status'||sortKey==='auth') ? 1 : -1; } render(); }); });
+  document.getElementById('q').addEventListener('input', render);
+  document.getElementById('hideDone').addEventListener('change', render);
+  document.getElementById('checkRef').addEventListener('click', function(){ var n=0; rows.forEach(function(r){ if(r.refunded && !isDone(r)){ done[key(r)]=true; printed[key(r)]=true; n++; } else if (r.refunded && isDone(r) && !isPrinted(r)) { printed[key(r)]=true; n++; } }); touch(); save(); kpi(); render(); toast(n+' refunded return'+(n===1?'':'s')+' marked done (Refunded + Printed ticked)'); });
+  document.getElementById('reset').addEventListener('click', function(){ if(!confirm('Clear all Printed and Refunded checkboxes and manual file assignments?')) return; done={}; printed={}; assign={}; touch(); save(); kpi(); render(); });
+  document.getElementById('copyDone').addEventListener('click', function(){
+    var list=rows.filter(isDone);
+    var notDone=rows.filter(function(r){ return !isDone(r); });
+    var text='Completed Amazon returns — Refunded ticked ('+list.length+'):\n'+list.map(function(r){ return '- '+r.item+' | Order '+r.orderId+' | Email status: '+r.status+' | '+money(r.amount)+(isPrinted(r)?' | Printed':'')+(localFile(r)?' | Auth saved: '+localFile(r):''); }).join('\n')
+      + '\n\nNot yet complete ('+notDone.length+'):\n'+notDone.map(function(r){ return '- '+r.item+' | Order '+r.orderId+' | Email status: '+r.status+' | '+(isPrinted(r)?'Printed':'Not printed')+' | '+(localFile(r)?'Auth saved: '+localFile(r):(hasAuth(r)?'Auth not saved':'No auth/QR')); }).join('\n');
+    function ok(){ toast('Copied '+list.length+' completed return'+(list.length===1?'':'s')); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); ok();}catch(e){ prompt('Copy:', text);} document.body.removeChild(ta); }
+  });
+  (function(){ var ex = SAVED.excludedCount||0, el=document.getElementById('completedNote');
+    el.innerHTML = '<b>Excluded ' + ex + ' previously marked Refunded</b>' + (ex && SAVED.refunded && SAVED.refunded.length ? ' — ' + SAVED.refunded.map(function(x){ return esc(x.item) + ' (' + esc(x.orderId) + ')'; }).join('; ') : '') + '.'; })();
+  document.getElementById('excl').innerHTML = (DATA.excluded||[]).map(function(x){ return '<li>'+esc(x.what)+' — '+esc(x.why)+'</li>'; }).join('');
+  window.__returnsApp = {applySync:applySync, rows:rows, localFile:localFile, printAuth:printAuth, owners:function(){return OWN;}, stateSnapshot:stateSnapshot, writeState:writeState, saveMode:function(){return saveMode;}};
+  kpi(); render();
+  reconnect();
+})();
+</script>
+</body>
+</html>
