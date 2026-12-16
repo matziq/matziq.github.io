@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en-US" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architect Quest &mdash; AB-100 Exam Prep</title>
+<meta name="description" content="Play through AB-100 study questions in 18 missions. Earn XP, retry missed questions, and light the Plan, Design, and Deploy beacons.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/quest.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="topbar"></header>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="star" viewBox="0 0 24 24"><path d="m12 1 3.4 7 7.6 1-5.5 5.4 1.3 7.6-6.8-3.6L5.2 22l1.3-7.6L1 9l7.6-1z"/></symbol>
+    <symbol id="gem" viewBox="0 0 24 24"><path d="M12 0 22 9l-10 15L2 9Z"/><path d="M12 0 8 9h8Z" fill="white" opacity=".8"/><path d="M2 9h6l4 15Z" fill="white" opacity=".5"/><path d="M16 9h6L12 24Z" fill="#162453" opacity=".35"/></symbol>
+    <symbol id="flame" viewBox="0 0 24 24"><path d="M12 1c1 7-7 7-5 13-2-1-2-3-2-4C-2 25 22 29 21 14c0-3-2-6-4-7 1 4-1 5-1 5 1-6-2-9-4-11Z"/><path d="M12 12c0 4-4 4-3 8s7 3 7-1c0-2-1-4-4-7Z" fill="#ffe58e"/></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M3 2h2v1c6-4 10 4 17 0v12c-7 4-11-4-17 0v8H3Z"/></symbol>
+    <symbol id="beacon" viewBox="0 0 32 32"><path d="M15 0h2v5h-2zM4 5l2-2 4 5-2 1zm18 3 4-5 2 2-4 4zM3 13h5v2H3zm21 0h5v2h-5zm-8-7 5 7-5 6-5-6zM7 18h5l4 4 4-4h5v4h-4v5h3v4H8v-4h3v-5H7z"/></symbol>
+</svg>
+<main id="main" class="wrap">
+    <p role="alert" class="callout warn" id="saveError" hidden>Browser storage is unavailable. You can play, but progress may not survive a reload.</p>
+    <div id="campaign">
+        <div class="panorama">
+            <div class="intro">
+                <div class="eyeline">AB-100 &nbsp; / &nbsp; Game mode</div>
+                <h1 tabindex="-1">Architect Quest</h1>
+                <p id="goal">Master 18 missions to light the beacons of Plan, Design, and Deploy.</p>
+                <div class="btn-row">
+                    <button id="play" class="play" type="button">Start mission 01</button>
+                    <button class="help" id="rules" type="button">How to play</button>
+                </div>
+            </div>
+        </div>
+        <div class="inventory" id="inventory"></div>
+        <div class="map-title">
+            <h2>Mission map</h2>
+            <span class="muted">Pick any mission &middot; No timer</span>
+        </div>
+        <div id="map"></div>
+        <p class="muted fine">Quest progress stays in this browser, separate from your <a href="drills.html">timed drills</a> and <a href="exams.html">practice exams</a>. Stars and XP are game rewards, not exam scores.</p>
+    </div>
+    <div id="mission" hidden></div>
+    <noscript>Enable JavaScript to play Architect Quest.</noscript>
+</main>
+<dialog id="instructions" aria-labelledby="rulesTitle">
+    <h2 id="rulesTitle">How to play</h2>
+    <p>Choose any AB-100 mission. Answer eight questions, one at a time. Read the explanation after each answer or follow the link to its study guide.</p>
+    <p><strong>Earn 10 XP</strong> the first time you get a question right. Level up every 120 XP. Build a combo by answering correctly in a row within a round.</p>
+    <p><strong>Collect stars</strong> at 4, 6, and 8 different correct answers in a mission. Retry just the misses to earn the rest. Replaying a cleared mission can improve your combo, but never costs you stars or gives duplicate XP.</p>
+    <p><strong>Light a beacon</strong> by earning all three stars in every mission in that domain. Light all three beacons to finish the quest.</p>
+    <form method="dialog"><button class="play">Got it</button></form>
+</dialog>
+<footer id="footer"></footer>
+<script src="assets/data/drills.js"></script>
+<script src="assets/quest.js"></script>
+</body>
+</html>

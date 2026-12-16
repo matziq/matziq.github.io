@@ -655,6 +655,7 @@
         { href: "plan-solutions.html", label: "1 &middot; Plan" },
         { href: "design-solutions.html", label: "2 &middot; Design" },
         { href: "deploy-solutions.html", label: "3 &middot; Deploy" },
+        { href: "quest.html", label: "Quest" },
         { href: "drills.html", label: "Drills" },
         { href: "exams.html", label: "Exams" },
         { href: "tools.html", label: "Tools" }
