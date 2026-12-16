@@ -7,6 +7,17 @@
 <meta name="googlebot" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#1d4ed8">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("rfsl.theme");
+    if (t !== "light" && t !== "dark") t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", t === "dark" ? "#0f172a" : "#1d4ed8");
+  } catch (e) {}
+})();
+</script>
 <title>Rea Family Shopping List</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,14 +25,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
+  color-scheme:light;
   --blue:#1d4ed8; --blue-d:#1e3a8a; --blue-l:#dbeafe; --yellow:#facc15; --yellow-l:#fef9c3;
   --bg:#f5f7fb; --card:#fff; --ink:#1f2937; --mute:#6b7280; --line:#e5e7eb; --ok:#16a34a; --err:#dc2626;
   --r:16px; --shadow:0 4px 18px rgba(30,58,138,.10);
+  --field:#fff; --grp:#f8fafc; --hover:#f3f4f6; --line-soft:#f1f5f9;
+  --bar:rgba(255,255,255,.94); --toast-bg:#111827; --toast-ink:#fff;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --blue:#93c5fd; --blue-d:#bfdbfe; --blue-l:#1e3a5f; --yellow:#facc15; --yellow-l:#3f3514;
+  --bg:#0f172a; --card:#1e293b; --ink:#e5e7eb; --mute:#94a3b8; --line:#334155; --ok:#4ade80; --err:#f87171;
+  --shadow:0 4px 18px rgba(0,0,0,.35);
+  --field:#0f172a; --grp:#162032; --hover:#334155; --line-soft:#334155;
+  --bar:rgba(15,23,42,.94); --toast-bg:#f8fafc; --toast-ink:#0f172a;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:'Nunito',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.35;padding-bottom:90px}
-header{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-d) 100%);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 64px}
+header{background:linear-gradient(135deg,#1d4ed8 0%,#1e3a8a 100%);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 64px}
 .wrap{max-width:720px;margin:0 auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 h1{margin:0;font-size:1.55rem;font-weight:800;letter-spacing:-.01em}
@@ -92,6 +114,62 @@ dialog input,dialog select{width:100%;font:inherit;padding:11px 12px;border:2px 
 .banner{background:var(--yellow-l);border:1px solid #fde68a;color:#713f12;border-radius:12px;padding:10px 12px;font-size:.85rem;margin-bottom:12px;display:none}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;font-size:.88rem;opacity:0;transition:.25s;pointer-events:none;z-index:50;max-width:90vw}
 .toast.show{opacity:1;transform:translateX(-50%)}
+.panel,.toast{background:var(--card)}
+.toast{background:var(--toast-bg);color:var(--toast-ink)}
+.grp{background:var(--grp)}
+.combo input[type=text],.note input,.stepper,dialog input,dialog select{background:var(--field);color:var(--ink)}
+.stepper button{background:var(--hover)}
+.item{border-bottom-color:var(--line-soft)}
+.savebar{background:var(--bar)}
+dialog{background:var(--card);color:var(--ink)}
+.qbtn button:hover,.x:hover{background:var(--hover)}
+html[data-theme="dark"] .famnav{background:var(--card);border-bottom-color:var(--line)}
+html[data-theme="dark"] .famnav-link{color:var(--blue)}
+html[data-theme="dark"] .famnav-link:hover{background:var(--blue-l);color:var(--ink)}
+html[data-theme="dark"] .btn.ghost{border-color:var(--line)}
+html[data-theme="dark"] .who select option{color:var(--ink);background:var(--card)}
+.iconbtn{font:inherit;font-weight:800;border:0;border-radius:999px;padding:7px 14px;min-height:44px;background:rgba(255,255,255,.18);color:#fff;cursor:pointer}
+.tools2{margin:0 0 12px}
+.seg{display:inline-flex;border:2px solid var(--blue-l);border-radius:12px;overflow:hidden}
+.seg button{font:inherit;font-weight:800;border:0;background:transparent;color:var(--blue);padding:8px 12px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.cat-h,.grp{cursor:pointer}
+button.cat-h{display:flex;align-items:center;gap:8px;width:100%;margin:8px 0 4px;padding:8px 2px;min-height:44px;border:0;background:transparent;color:var(--blue-d);font:inherit;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;text-align:left}
+.cat-h .rule{flex:1;height:2px;background:var(--blue-l);border-radius:2px}
+.cat-n{background:var(--blue-l);color:var(--blue-d);border-radius:999px;padding:2px 8px;font-size:.72rem;letter-spacing:0;text-transform:none}
+.chev{width:1em;flex:none}
+.cat.collapsed .cat-body{display:none}
+button.grp{width:100%;border:0;font:inherit;display:flex;align-items:center;gap:8px;text-align:left}
+.grp-block.collapsed .grp-body{display:none}
+html[data-view="succinct"] .item{flex-wrap:nowrap}
+html[data-view="succinct"] .item .m,html[data-view="succinct"] .item img,html[data-view="succinct"] .item .thumb{display:none}
+html[data-view="succinct"] .item .body{min-width:0;order:3}
+html[data-view="succinct"] .item input{order:1}
+html[data-view="succinct"] .qbtn{order:2}
+html[data-view="succinct"] .x{order:4}
+html[data-view="succinct"] .item .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-view="succinct"] .qbtn button{display:none}
+.shopnote{margin:0 0 10px;color:var(--mute);font-size:.85rem}
+.shopline{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line-soft);min-height:44px}
+.shopline a{flex:1;min-width:0;font-weight:700;color:var(--blue);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lookup-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;padding:8px 0;min-height:52px;cursor:pointer}
+.lookup-row img,.lookup-row .thumb{width:40px;height:40px;border-radius:8px;object-fit:cover;flex:none}
+.lookup-row .nm{font-weight:800}
+.lookup-row .sub{color:var(--mute);font-size:.8rem;font-weight:600}
+#lookupResults{max-height:50vh;overflow:auto;margin:8px 0}
+@media print{
+  .famnav,.who,#themeBtn,.toolbar,.savebar,#addCard,#shopCard,dialog,.toast,.banner,.status,.qbtn,.x,img,.thumb,.chev,.cat-n,.shopnote,header .sub{display:none !important}
+  .cat.collapsed .cat-body,.grp-block.collapsed .grp-body{display:block !important}
+  html,body,header,.card,.cat-h{background:#fff !important;color:#000 !important;box-shadow:none !important}
+  header{padding:0 0 8pt !important}
+  body{padding:0 !important}
+  h1,h1 span,.cat-h,.cat-name,.item .t{color:#000 !important}
+  .item .t,html[data-view="succinct"] .item .t{white-space:normal !important;overflow:visible !important;text-overflow:clip !important}
+  .item{border-bottom:1px solid #ccc;height:auto !important}
+  .item input[type=checkbox]{-webkit-appearance:none;appearance:none;width:12pt;height:12pt;border:1.5pt solid #000;background:#fff;border-radius:2pt}
+  .item.done input[type=checkbox]{visibility:hidden}
+  .item.done .t{text-decoration:line-through;color:#000 !important}
+}
 </style>
 </head>
 <body>
@@ -113,13 +191,14 @@ dialog input,dialog select{width:100%;font:inherit;padding:11px 12px;border:2px 
   <div class="top">
     <div><h1>Rea Family <span>Shopping List</span></h1><p class="sub">One list for everyone. Add what we need, check it off at the store.</p></div>
     <label class="who">Who's this? <select id="who" aria-label="Who are you"></select></label>
+    <button type="button" class="iconbtn" id="themeBtn" aria-label="Switch to dark mode">Dark</button>
   </div>
 </div></header>
 
 <main class="wrap">
   <div class="banner" id="banner"></div>
 
-  <section class="card" aria-label="Add an item">
+  <section class="card" id="addCard" aria-label="Add an item">
     <div class="addrow">
       <div class="combo" id="combo">
         <input type="text" id="q" placeholder="Search or pick an item..." autocomplete="off" role="combobox" aria-expanded="false" aria-controls="panel" aria-autocomplete="list">
@@ -139,7 +218,27 @@ dialog input,dialog select{width:100%;font:inherit;padding:11px 12px;border:2px 
         <button class="btn ghost" id="clear" type="button">Clear checked</button>
       </div>
     </div>
+    <div class="toolbar tools2">
+      <div class="seg" role="group" aria-label="List view">
+        <button type="button" id="viewDetailed" aria-pressed="true">Detailed</button>
+        <button type="button" id="viewSuccinct" aria-pressed="false">Succinct</button>
+      </div>
+      <button class="btn ghost" id="expandAll" type="button">Expand all</button>
+      <button class="btn ghost" id="collapseAll" type="button">Collapse all</button>
+      <button class="btn ghost" id="exportCsv" type="button">Export CSV</button>
+      <button class="btn ghost" id="printBtn" type="button">Print</button>
+      <button class="btn ghost" id="shopBtn" type="button" aria-expanded="false">Shop at Walmart</button>
+    </div>
     <div id="list"></div>
+  </section>
+
+  <section class="card" id="shopCard" hidden>
+    <div class="bar">
+      <strong>Unchecked items</strong>
+      <button class="btn ghost" id="copyList" type="button">Copy list</button>
+    </div>
+    <p class="shopnote">Each link opens a Walmart search in a new tab. Copy the list if you want to paste it somewhere else.</p>
+    <div id="shopList"></div>
   </section>
 </main>
 
@@ -164,6 +263,12 @@ dialog input,dialog select{width:100%;font:inherit;padding:11px 12px;border:2px 
     <button class="btn blue" value="ok" style="width:100%">Continue</button>
   </form>
 </dialog>
+<dialog id="lookupDlg">
+  <h2>Match this item?</h2>
+  <p id="lookupFor" style="margin:0;color:var(--mute)"></p>
+  <div id="lookupResults"></div>
+  <button class="btn ghost" id="lookupKeep" type="button" style="width:100%">Keep as typed</button>
+</dialog>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -176,7 +281,7 @@ var POLL_MS = 60000;
 var EMBEDDED_CATALOG = [{"id":"c-great-value-1-milk-1-gal","displayName":"Great Value 1% Milk, 1 gal","category":"Dairy & Eggs","regular":true,"timesOrdered":10,"imageUrl":"https://i5.walmartimages.com/seo/Great-Value-1-Low-Fat-Milk-1-Gallon-Jug_d23cef92-e4a0-44ba-be01-86cfd8ee27c4.33582e8da28b5ab262896579b3a99de4.jpeg"},{"id":"c-cheez-it-original-crackers-21-oz","displayName":"Cheez-It Original Crackers, 21 oz","category":"Snacks","regular":true,"timesOrdered":8,"imageUrl":"https://i5.walmartimages.com/seo/Cheez-It-Original-Cheese-Crackers-Baked-Snack-Crackers-21-oz_e8bc4f57-5c8e-46fe-8b22-a73e285e1e8c.05bf9bf71fa4b92390e6b6ad74a52704.jpeg"},{"id":"c-great-value-heavy-whipping-cream-16-oz","displayName":"Great Value Heavy Whipping Cream, 16 oz","category":"Dairy & Eggs","regular":true,"timesOrdered":8,"imageUrl":"https://i5.walmartimages.com/seo/Great-Value-Heavy-Whipping-Cream-16-oz_1045c3ae-6f22-45df-b271-ac26ee21dff0_2.98baf618acab7c5c605d0b7931ad8e41.jpeg"},{"id":"c-clear-american-golden-peach-sparkling-water-12-pk","displayName":"Clear American Golden Peach Sparkling Water, 12 pk","category":"Beverages","regular":true,"timesOrdered":5,"imageUrl":"https://i5.walmartimages.com/seo/Clear-American-Golden-Peach-Water-12-fl-oz-12-pack_c2d2aeb3-5ace-4ade-8065-519bccc06b4e.3f2f90275f4d26a54079c5d599d1d433.jpeg"},{"id":"c-great-value-large-eggs-18-ct","displayName":"Great Value Large Eggs, 18 ct","category":"Dairy & Eggs","regular":true,"timesOrdered":5,"imageUrl":"https://i5.walmartimages.com/seo/Great-Value-Large-White-Eggs-18-Count_29020399-6000-44c9-b24f-e62ae46465c0_1.4930c3b92bbbc2fa70be370e40f85446.jpeg"},{"id":"c-bob-s-red-mill-artisan-bread-flour-5-lb","displayName":"Bob's Red Mill Artisan Bread Flour, 5 lb","category":"Pantry","regular":true,"timesOrdered":5,"imageUrl":"https://i5.walmartimages.com/seo/Bob-s-Red-Mill-Artisan-Bread-Flour_1a40433c-f0e2-4711-b7a2-5b5e77940dc4.4bfb4fbdd2eb075ef6dd05fa77b7e39c.jpeg"},{"id":"c-clear-american-peach-sparkling-water-12-pk","displayName":"Clear American Peach Sparkling Water, 12 pk","category":"Beverages","regular":true,"timesOrdered":5,"imageUrl":"https://i5.walmartimages.com/seo/Clear-American-Sparkling-Water-Peach-12-fl-oz-12-Count_8f375d59-ee39-482f-9833-bdc359850ba7.0c3d8381df3e45db2fac9c7d84850e5f.jpeg"},{"id":"c-great-value-whole-milk-1-gal","displayName":"Great Value Whole Milk, 1 gal","category":"Dairy & Eggs","regular":true,"timesOrdered":4,"imageUrl":"https://i5.walmartimages.com/seo/Great-Value-Whole-Vitamin-D-Milk-Gallon-Plastic-Jug-128-Fl-Oz_6a7b09b4-f51d-4bea-a01c-85767f1b481a.86876244397d83ce6cdedb030abe6e4a.jpeg"},{"id":"c-clear-american-pineapple-coconut-sparkling-water-12-pk","displayName":"Clear American Pineapple Coconut Sparkling Water, 12 pk","category":"Beverages","regular":true,"timesOrdered":4,"imageUrl":"https://i5.walmartimages.com/seo/Clear-American-Sparkling-Water-Pineapple-Coconut-12-oz-12-Count_08e1fcf5-168a-4bd3-a4af-5f47e8aa9555.773da61f0e28505708e8e8e0c18bc3ea.jpeg"},{"id":"c-great-value-black-beans-15-oz","displayName":"Great Value Black Beans, 15 oz","category":"Pantry","regular":true,"timesOrdered":4,"imageUrl":""},{"id":"c-clear-american-cherry-limeade-sparkling-water-12-pk","displayName":"Clear American Cherry Limeade Sparkling Water, 12 pk","category":"Beverages","regular":true,"timesOrdered":3,"imageUrl":"https://i5.walmartimages.com/seo/Clear-American-Cherry-Limeade-Sparkling-Water-12-fl-oz-12-Count_bd4b322a-4e66-4a9b-ac2c-c98bb4948eea.4b514ca9e42261a4212737578d3cc83c.jpeg"},{"id":"c-clear-american-strawberry-sparkling-water-12-pk","displayName":"Clear American Strawberry Sparkling Water, 12 pk","category":"Beverages","regular":true,"timesOrdered":3,"imageUrl":"https://i5.walmartimages.com/seo/Clear-American-Strawberry-Sparkling-Water-12-fl-oz-12-Count_ad61fea6-88ff-40e8-8566-0f5602858997.2c9cfaee6b3d691bbbbc80ba34d6d1d9.jpeg"},{"id":"c-nestle-toll-house-milk-chocolate-chips-23-oz","displayName":"Nestle Toll House Milk Chocolate Chips, 23 oz","category":"Pantry","regular":true,"timesOrdered":3,"imageUrl":"https://i5.walmartimages.com/seo/Nestle-Toll-House-Milk-Chocolate-Regular-Baking-Chips-23-oz-Bag_9dbd4e5d-ef4e-466d-a23a-b2519a46e7a5.557e196301d4a12233daa66106c8ad62.jpeg"},{"id":"c-hass-avocados","displayName":"Hass Avocados","category":"Produce","regular":true,"timesOrdered":3,"imageUrl":"https://i5.walmartimages.com/seo/Fresh-Hass-Avocados-Each_af510d27-f416-4691-99fa-0943d730f8d2.8607ec56ce71993860620dc4c8ca9cd6.jpeg"},{"id":"c-great-value-hot-jalape-o-habanero-jack-slices-8-oz","displayName":"Great Value Hot Jalapeño Habanero Jack Slices, 8 oz","category":"Dairy & Eggs","regular":true,"timesOrdered":2,"imageUrl":"https://i5.walmartimages.com/seo/Great-Value-Hot-Jalapeno-Habanero-Jack-Deli-Style-Sliced-Cheese-8-oz-12-Slices_b9d47e7c-1f35-4cd7-884d-d2e6c6fd687f.645259a06fec7d0fda0c0b38e74b82e5.jpeg"},{"id":"c-great-value-powdered-sugar-32-oz","displayName":"Great Value Powdered Sugar, 32 oz","category":"Pantry","regular":true,"timesOrdered":2,"imageUrl":""},{"id":"c-great-value-cottage-cheese-24-oz","displayName":"Great Value Cottage Cheese, 24 oz","category":"Dairy & Eggs","regular":true,"timesOrdered":2,"imageUrl":"https://i5.walmartimages.com/seo/Great-Value-4-Milkfat-Minimum-Small-Curd-Cottage-Cheese-24-oz_fe5e3782-2457-476d-82fd-9d7f148a3415.a5cd63335293d49a2f1fe9ce86b3973d.jpeg"},{"id":"c-cilantro","displayName":"Cilantro","category":"Produce","regular":true,"timesOrdered":2,"imageUrl":"https://i5.walmartimages.com/seo/Fresh-Cilantro-Bunch_3c692ae5-58c5-4e87-abf7-1ff4c79cce8c.e8683ca8b44b72dab407cb5784864404.jpeg"},{"id":"c-limes","displayName":"Limes","category":"Produce","regular":true,"timesOrdered":2,"imageUrl":"https://i5.walmartimages.com/seo/Fresh-Lime-Each_12314833-2e54-4739-94a2-7db45b63109d.16ff07e3c111df9be4158853c2e505ef.jpeg"},{"id":"c-great-value-medium-pitted-black-olives-6-oz","displayName":"Great Value Medium Pitted Black Olives, 6 oz","category":"Pantry","regular":true,"timesOrdered":2,"imageUrl":""},{"id":"c-great-value-chick-peas-15-5-oz","displayName":"Great Value Chick Peas, 15.5 oz","category":"Pantry","regular":true,"timesOrdered":2,"imageUrl":""},{"id":"c-rosarita-refried-beans-green-chile-lime","displayName":"Rosarita Refried Beans, Green Chile & Lime","category":"Pantry","regular":true,"timesOrdered":2,"imageUrl":""},{"id":"c-great-value-olive-oil-cooking-spray","displayName":"Great Value Olive Oil Cooking Spray","category":"Pantry","regular":true,"timesOrdered":2,"imageUrl":""},{"id":"c-beef-carne-picada","displayName":"Beef Carne Picada","category":"Meat & Seafood","regular":true,"timesOrdered":2,"imageUrl":"https://i5.walmartimages.com/seo/Beef-Carne-Picada-1-48-2-48-lb-Tray_282bd881-3b28-4940-b136-033980f4fbe0.1cae6b3939a2144b65bf5b9dda8a5132.jpeg"},{"id":"c-great-value-frozen-broccoli-florets-12-oz","displayName":"Great Value Frozen Broccoli Florets, 12 oz","category":"Frozen","regular":true,"timesOrdered":2,"imageUrl":"https://i5.walmartimages.com/seo/Great-Value-Frozen-Broccoli-Florets-12-oz-Steamable-Bag_c6e47501-d339-4baa-ac33-94518223ff3b.e6736cdc6c8437702d6a2f6db2d243c0.jpeg"},{"id":"c-great-value-all-purpose-flour-5-lb","displayName":"Great Value All-Purpose Flour, 5 lb","category":"Pantry","regular":true,"timesOrdered":2,"imageUrl":"https://i5.walmartimages.com/seo/Great-Value-All-Purpose-Enriched-Flour-5LB-Bag_923d0601-6244-48e0-88fd-1d8202b07415.22f35763ff12f4f0f3f47ae48963864c.jpeg"},{"id":"c-great-value-cream-cheese-2-x-8-oz","displayName":"Great Value Cream Cheese, 2 x 8 oz","category":"Dairy & Eggs","regular":true,"timesOrdered":2,"imageUrl":""},{"id":"c-star-sun-dried-tomatoes-8-oz","displayName":"Star Sun-Dried Tomatoes, 8 oz","category":"Pantry","regular":true,"timesOrdered":2,"imageUrl":"https://i5.walmartimages.com/seo/Star-Julienne-Style-Sun-Dried-Tomatoes-8-oz_900599e8-83e9-4371-bbea-53e588996996_1.9e21344d7d3a3574c0734ca1f6720bb2.jpeg"},{"id":"c-bar-s-leaks-jack-oil-12-5-oz","displayName":"Bar's Leaks Jack Oil, 12.5 oz","category":"Other","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Bar-s-Leaks-Jack-Oil-with-Stop-Leak-Additive-Lubricating-Oil-12-5-oz_6bf38f16-a002-4ec0-868c-a047070144e7.f37d5d5a60b3c06b5cc87a2298e37498.png"},{"id":"c-belgioioso-mozzarella-pearls-8-oz","displayName":"BelGioioso Mozzarella Pearls, 8 oz","category":"Dairy & Eggs","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/BelGioioso-Fresh-Mozzarella-Cheese-Pearls-Mini-Snacking-Cheese-8-oz-Refrigerated-Plastic-Packet_ddbf08a6-5b46-4177-ae21-07fc8a077306.29c2bd93c7ce890acc5ff0a83cdd3389.jpeg"},{"id":"c-chomps-original-beef-snack-stick","displayName":"Chomps Original Beef Snack Stick","category":"Snacks","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Chomps-Grass-Fed-And-Finished-Original-Beef-Snack-Stick_cc72271b-c022-4be0-b9f6-9ec74023cdca.5c49160593b5b308d1fbdb75b2dfd305.png"},{"id":"c-dr-squatch-lip-balm-patriot-punch-2-pk","displayName":"Dr. Squatch Lip Balm, Patriot Punch, 2 pk","category":"Personal Care & Health","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/asr/d1780a2a-6819-4cdf-be86-6474af8a6c33.29a41d7b94bd76cc92ce98806f4223dd.jpeg"},{"id":"c-dr-squatch-lip-balm-vanilla-bourbon-2-pk","displayName":"Dr. Squatch Lip Balm, Vanilla Bourbon, 2 pk","category":"Personal Care & Health","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-hormel-pepperoni-slices-3-5-oz","displayName":"Hormel Pepperoni Slices, 3.5 oz","category":"Meat & Seafood","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/HORMEL-Pepperoni-Slices-Pizza-Topping-Gluten-Free-Refrigerated-3-5-oz-Plastic-Pouch_32f43682-0981-40dd-8710-bd2197a109a1.3eb4c790744923fd877d045b4c269af6.jpeg"},{"id":"c-mrs-richardson-s-caramel-topping-6-pk","displayName":"Mrs. Richardson's Caramel Topping, 6 pk","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/6-pack-Mrs-Richardson-s-Topping-Caramel-16-6oz_3c10b721-c822-43b7-9aea-092e92a54aaf.ead06ff740c26d1a22485a6d4a507eac.jpeg"},{"id":"c-oikos-pro-vanilla-yogurt-32-oz","displayName":"Oikos Pro Vanilla Yogurt, 32 oz","category":"Dairy & Eggs","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Oikos-Pro-23g-Protein-Vanilla-Yogurt-Cultured-Dairy-Product-Tub-32-oz_4db0cc00-a26d-4aff-a05a-3e533c8b9125.3ec69c748d773ec08f6d2d2c59fffa2a.jpeg"},{"id":"c-airborne-vitamin-c-chewables-32-ct","displayName":"Airborne Vitamin C Chewables, 32 ct","category":"Personal Care & Health","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Airborne-1000mg-Vitamin-C-Immune-Support-Chewable-Tablets-Multivitamin-Supplement-Very-Berry-Flavor-32-ct_3b1e8f17-98f7-46be-8a32-f33148ed9d9e.262cf76fb6bc9d6b30fc46d7b9fa1360.jpeg"},{"id":"c-zicam-zinc-rapidmelts-25-ct","displayName":"Zicam Zinc RapidMelts, 25 ct","category":"Personal Care & Health","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Zicam-Cold-Remedy-Zinc-RapidMelts-Elderberry-Citrus-Homeopathic-Cold-Shortening-Medicine-25-Count_180fdf8d-65c4-4718-a9c5-accb6283389e.f05b492e64873dc7d5308883f4769ac1.jpeg"},{"id":"c-french-bread-stuffing-8-oz","displayName":"French Bread Stuffing, 8 oz","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Freshness-Guaranteed-French-Bread-Stuffing-8-oz_4beff688-dc74-4389-b1aa-7257c1bf6104.15766b2b74647012f176a0f51f7bbe46.png"},{"id":"c-hershey-s-milk-chocolate-full-size-candy-bar-1-55-oz","displayName":"Hershey's Milk Chocolate Full Size Candy Bar, 1.55 oz","category":"Snacks","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Hershey-s-Milk-Chocolate-Candy-Bar-1-55-oz_ce9f7cd3-8f46-4324-a460-9f0610b43da8.fae42615bdbf2c129f79f7120c12aaff.jpeg"},{"id":"c-maybelline-sky-high-mascara","displayName":"Maybelline Sky High Mascara","category":"Personal Care & Health","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Maybelline-Lash-Sensational-Sky-High-Washable-Mascara-Makeup-True-Brown-0-24-fl-oz_9f1ce210-76b0-4c19-99a7-ce7fc1ebe2b0.ae64e1cb4d91ae948c58d99fa1133d91.jpeg"},{"id":"c-pepperidge-farm-milano-cookies-6-oz","displayName":"Pepperidge Farm Milano Cookies, 6 oz","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Pepperidge-Farm-Milano-Milk-Chocolate-Cookies-6-oz-Bag-15-Cookies_8a927acf-bd27-4480-b58d-10197a10b4d5.cfeaaad69aea78d61d00ede32b021d81.jpeg"},{"id":"c-sargento-pepper-jack-cheese-sticks-12-ct","displayName":"Sargento Pepper Jack Cheese Sticks, 12 ct","category":"Dairy & Eggs","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Sargento-Pepper-Jack-Natural-Cheese-Snack-Sticks-12-Count_1f253fda-b7ef-42f2-977d-48c649ee3da2.a4b7f46a48dee24195eed976742b45bc.jpeg"},{"id":"c-stuffing-croutons-18-oz","displayName":"Stuffing Croutons, 18 oz","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/asr/9bc7bd94-90ce-4da3-8e10-ea66362b6250.0179c5f38194e8cdeeb056044b3c3385.png"},{"id":"c-tootsie-roll-midgees-15-oz","displayName":"Tootsie Roll Midgees, 15 oz","category":"Snacks","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Tootsie-Roll-The-Original-Chocolate-Midgees-15-oz-Peanut-Free-Gluten-Free-and-Kosher_c3190566-5ebd-454e-815b-62185eb5d1cf.f3d12d182e230a3922052853fd3f20c3.png"},{"id":"c-lay-s-salt-vinegar-chips","displayName":"Lay's Salt & Vinegar Chips","category":"Snacks","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Lay-s-Potato-Chips-Salt-Vinegar-Snack-Chips-7-75-Ounce-Bag_41691513-fce2-4325-90de-eba1fc155d78.31e440b9dde7157d2332ef42e49b78ba.jpeg"},{"id":"c-tostitos-hint-of-lime-chips-17-oz","displayName":"Tostitos Hint of Lime Chips, 17 oz","category":"Snacks","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Tostitos-Hint-of-Lime-Flavored-Tortilla-Chips-17-oz-Bag_f346a15c-1be3-4908-97ab-48b7856ef229.9fddcda22a37650ea23379a438af812b.jpeg"},{"id":"c-bob-s-red-mill-organic-farro-24-oz","displayName":"Bob's Red Mill Organic Farro, 24 oz","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Bob-s-Red-Mill-Organic-Farro-24-oz-Pkg_aedb7700-5c29-44ca-bc57-f258c1386659.affc799d95f78c4241eb47392d060269.jpeg"},{"id":"c-great-value-cashews-14-oz","displayName":"Great Value Cashews, 14 oz","category":"Snacks","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Great-Value-Lightly-Salted-Cashew-Halves-Pieces-14-oz_61fa3499-9be0-4117-86df-11cc06e9b4c7.6b12e3e83faa6ecb92f19a65f9ffc60f.jpeg"},{"id":"c-ground-beef-chuck-80-20-1-lb","displayName":"Ground Beef Chuck 80/20, 1 lb","category":"Meat & Seafood","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/80-Lean-20-Fat-Ground-Beef-Chuck-1-lb-Roll-Fresh-All-Natural_2e2aed47-2819-45b6-8925-27bf950477a0.d430c0668d8c9252fcd38d487d3ac48d.jpeg"},{"id":"c-herdez-guacamole-salsa-15-7-oz","displayName":"Herdez Guacamole Salsa, 15.7 oz","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/HERDEZ-Guacamole-Salsa-Medium-Tortilla-Chip-Dip-Shelf-Stable-15-7-oz-Glass-Jar_39e95bc1-fa4c-4842-9539-a71038b1df0d.ab3c2a825c5f6ea8584672b73520e2b7.jpeg"},{"id":"c-quaker-rice-cakes","displayName":"Quaker Rice Cakes","category":"Snacks","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Quaker-Gluten-Free-Lightly-Salted-Rice-Cakes-4-47-oz_0d5218e5-2f02-4f6f-86b8-d61e4071c125.92c6621f64e67f34c113faefba445c8b.jpeg"},{"id":"c-cacique-pork-chorizo-9-oz","displayName":"Cacique Pork Chorizo, 9 oz","category":"Meat & Seafood","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Cacique-Pork-Chorizo-9-oz-Refrigerated_bc710d44-eba8-4b4b-8eb5-9cfb74b9cba3.7dbb626c767c13c59519643c62de6a60.jpeg"},{"id":"c-great-value-1-milk-half-gallon","displayName":"Great Value 1% Milk, half gallon","category":"Dairy & Eggs","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Great-Value-Milk-1-Lowfat-Half-Gallon-Plastic-Jug_92584985-0953-4600-bdf8-3ec70721c127.9a97002ce06f57bbe5b9bed3255d65e6.jpeg"},{"id":"c-guerrero-white-corn-tortillas-18-ct","displayName":"Guerrero White Corn Tortillas, 18 ct","category":"Bakery & Bread","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Guerrero-White-Corn-Tortillas-18-Count_6429c4c6-2f06-4f36-b808-0f2c90e26bb8.5956f87b9f9992714aa877dbd7a6c2d4.jpeg"},{"id":"c-rolo-caramels-family-pack","displayName":"Rolo Caramels, Family Pack","category":"Snacks","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Rolo-Rich-Chocolate-Caramels-Candy-Family-Pack-16-1-oz_de80948a-f4f0-4413-9082-c799b6713520.6ca5fe246257a82145fbc9947f6e3307.jpeg"},{"id":"c-small-hass-avocados-bag","displayName":"Small Hass Avocados, bag","category":"Produce","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Small-Hass-Avocados-5-6-Count-Bag_8ab7eab4-588f-4f36-8841-87eaf0702464.c4aeb60930acd1b9d5eb4aeeea1769e3.png"},{"id":"c-built-puff-protein-bars-salted-caramel-4-ct","displayName":"BUILT Puff Protein Bars, Salted Caramel, 4 ct","category":"Snacks","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/BUILT-Puff-Protein-Bar-Salted-Caramel-15g-Protein-Collagen-4-Count-Box-1-55-oz-Bars_944ef1bf-ba6d-4c87-bcb3-9e0c083f6708.dd2f5fc285678f7ebc88a3b604d40af4.jpeg"},{"id":"c-impinj-speedway-antenna-hub","displayName":"Impinj Speedway Antenna Hub","category":"Other","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/IMPINJ-SPEEDWAY-ANTENNA-HUB-SUPPORTS-8-ANTENNAS-PER-HUB-WHEN-CONNECTED-TO-REV_95833f42-744c-4c57-b8c8-3bfe66988df8.b1b8c64c0e182dd79b700e3723eb348a.jpeg"},{"id":"c-great-value-whipped-cream-cheese-12-oz","displayName":"Great Value Whipped Cream Cheese, 12 oz","category":"Dairy & Eggs","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-fresh-pineapple","displayName":"Fresh Pineapple","category":"Produce","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-rave-4x-mega-hold-hairspray-11-oz","displayName":"Rave 4X Mega Hold Hairspray, 11 oz","category":"Personal Care & Health","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-edy-s-mint-chocolate-chip-light-ice-cream","displayName":"Edy's Mint Chocolate Chip Light Ice Cream","category":"Frozen","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Edy-s-Dreyer-s-Slow-Churned-Mint-Chocolate-Chip-Light-Ice-Cream-Kosher-1-Package-48oz_6771b3a1-24e8-4434-a410-916ed4271b63.b5377e6778d875586d934e3b0271067e.jpeg"},{"id":"c-great-value-heavy-whipping-cream-32-oz","displayName":"Great Value Heavy Whipping Cream, 32 oz","category":"Dairy & Eggs","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Great-Value-Heavy-Whipping-Cream-32-oz-Carton-Refrigerated_6eeaba05-1fdf-4b61-ab29-75f2906d4758.6213fe004415867767c74ea59e7ca40a.jpeg"},{"id":"c-helados-mexico-pi-a-colada-bolis-6-ct","displayName":"Helados Mexico Piña Colada Bolis, 6 ct","category":"Frozen","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Helados-Mexico-Pina-Colada-Bolis-Frozen-Cream-Pops-in-a-Tube-Push-Up-Gluten-Free-24-oz-6-Count_76bb08ec-4074-4eb1-8c5c-7ea2ae889388.2f895ab69f54b5ce66000217234d3674.jpeg"},{"id":"c-great-value-large-pitted-black-olives-6-oz","displayName":"Great Value Large Pitted Black Olives, 6 oz","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-sweetarts-ropes-cherry-punch","displayName":"SweeTARTS Ropes, Cherry Punch","category":"Snacks","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/SweeTARTS-Ropes-Candy-Cherry-Punch-Soft-and-Chewy-9-oz_c898c342-9082-412f-bc83-592ae5cbf453.24ae95a4de89702cbf356d6f98f4d573.jpeg"},{"id":"c-clear-american-black-cherry-sparkling-water-12-pk","displayName":"Clear American Black Cherry Sparkling Water, 12 pk","category":"Beverages","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Clear-American-Black-Cherry-Sparkling-Water-12-fl-oz-12-Count_55077524-339f-430f-8b99-b6bcd8816ec4.df813af5e67bae846301c8ed487e5c2a.jpeg"},{"id":"c-cauliflower-florets-12-oz","displayName":"Cauliflower Florets, 12 oz","category":"Produce","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Marketside-Fresh-Cauliflower-Florets-12-oz_0c6b8a74-e546-4804-bf83-2b35c98aa1b2.5265d9b1455c737239360c6e19cedbbd.jpeg"},{"id":"c-skinny-cow-ice-cream-sandwiches-4-ct","displayName":"Skinny Cow Ice Cream Sandwiches, 4 ct","category":"Frozen","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Skinny-Cow-Vanilla-Gone-Wild-Light-Ice-Cream-Sandwiches-4-Count_b1f7debd-401c-4f41-ba44-ca93be864050.c2c6e2a05700a9d65862d637e4c7c61e.jpeg"},{"id":"c-thayers-cucumber-toner","displayName":"Thayers Cucumber Toner","category":"Personal Care & Health","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Thayers-Alcohol-Free-Cucumber-Witch-Hazel-Facial-Toner-for-Dry-Skin-8-5-fl-oz_96f73863-2bc6-4476-a7ef-795229e16890.f9c9f4df92c1a3886a99adf6a92a621a.jpeg"},{"id":"c-lancome-juicy-tubes-lip-gloss","displayName":"Lancome Juicy Tubes Lip Gloss","category":"Personal Care & Health","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/5-LANCOME-Juicy-Tubes-Original-lip-gloss-Tickled-Pink-travel-lot-0-33-oz-10-ml_59ce766e-9229-42f6-9557-b7d7c207128d.688f229258237ceed86c9a2ca78aabcf.jpeg"},{"id":"c-john-varvatos-vintage-cologne","displayName":"John Varvatos Vintage Cologne","category":"Personal Care & Health","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/John-Varvatos-Vintage-Eau-De-Toilette-Spray-4-2-Oz_ea0fc521-bb20-4598-a61e-f4014e68b696.321bd79b30ddc28ff509dc9d8f83d0d1.jpeg"},{"id":"c-cracker-jack-snack-pack-12-ct","displayName":"Cracker Jack Snack Pack, 12 ct","category":"Snacks","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Cracker-Jacks-Fun-Snack-Pack-bundle-1-25-oz-bags-12-Count_25d57199-3f7d-4658-9cea-dc7d78fbc4ac.cce06b062876d332f0c6da4184f528c6.jpeg"},{"id":"c-great-value-pineapple-tidbits-20-oz","displayName":"Great Value Pineapple Tidbits, 20 oz","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Great-Value-Canned-Pineapple-Tidbits-20-oz_3f58573b-1602-4abc-8559-b19ab31b8384.21adb555e7adfd6ee7de672ebc82db91.jpeg"},{"id":"c-gildan-hoodie","displayName":"Gildan Hoodie","category":"Other","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Gildan-Heavy-Blend-Adult-Hooded-Sweatshirt-Hoodie_f11a77ac-f7d1-410b-96d6-d0cef16aab69.f5223298b8797dd020f81d0bf9456f01.jpeg"},{"id":"c-rust-oleum-clear-satin-spray-paint","displayName":"Rust-Oleum Clear Satin Spray Paint","category":"Other","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Clear-Rust-Oleum-American-Accents-2X-Ultra-Cover-Satin-Spray-Paint-12-oz_b4c74749-5146-402b-a8b1-64d03b0228c4.41ae70e17fb32d0e96f547d6235f502f.jpeg"},{"id":"c-rust-oleum-gold-metallic-spray-paint","displayName":"Rust-Oleum Gold Metallic Spray Paint","category":"Other","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Gold-Rust-Oleum-American-Accents-2X-Ultra-Cover-Metallic-Spray-Paint-12-oz_87296529-e523-439e-9b3a-06db69683279.67291b8431e24a06160023cb9c36ccea.jpeg"},{"id":"c-portland-boot-co-women-s-boots","displayName":"Portland Boot Co. Women's Boots","category":"Other","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-goldfish-cheddar-crackers-27-3-oz","displayName":"Goldfish Cheddar Crackers, 27.3 oz","category":"Snacks","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Goldfish-Cheddar-Cheese-Crackers-27-3-oz-Carton_7fd53d65-dfb8-45c1-b633-c679e1d2fe56.c6c17a2ad7bf54b8bd3234769c40b755.jpeg"},{"id":"c-great-value-quartered-artichoke-hearts-13-75-oz","displayName":"Great Value Quartered Artichoke Hearts, 13.75 oz","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-orange-bell-pepper","displayName":"Orange Bell Pepper","category":"Produce","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Fresh-Orange-Bell-Pepper-Each_eb1893c6-ff33-4a36-ba05-d7fe42b67fbf.830244cad6037e9c0b18c4c237259b5d.jpeg"},{"id":"c-pompeian-grapeseed-oil-24-oz","displayName":"Pompeian Grapeseed Oil, 24 oz","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Pompeian-Grapeseed-Oil-24-fl-oz_b7079e8f-769a-4bb8-89bf-1e84a4832ecc.598126633718ec29bb4403376ac7d808.png"},{"id":"c-bob-s-red-mill-organic-all-purpose-flour","displayName":"Bob's Red Mill Organic All-Purpose Flour","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-gold-medal-bread-flour-5-lb","displayName":"Gold Medal Bread Flour, 5 lb","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-great-value-crispy-dillies-pickle-topping","displayName":"Great Value Crispy Dillies Pickle Topping","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-taylor-farms-green-goddess-salad-kit","displayName":"Taylor Farms Green Goddess Salad Kit","category":"Produce","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-great-value-marshmallows-10-oz-bag","displayName":"Great Value Marshmallows, 10 oz Bag","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-great-value-sliced-kalamata-greek-olives-6-35oz-jar","displayName":"Great Value Sliced Kalamata Greek Olives, 6.35oz Jar","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-hulled-sesame-seeds-1-lb","displayName":"Hulled Sesame Seeds, 1 lb","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Hulled-Sesame-Seeds-1-Pound-Kosher-Raw-Vegan-by-Food-to-Live_55a12721-e7a0-46ff-9d72-24d50d6f5885.ef70e8828d9489bf188d505e2b687f67.jpeg"},{"id":"c-rani-fennel-seeds-3-5-oz","displayName":"Rani Fennel Seeds, 3.5 oz","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Rani-Fennel-Seeds-Saunf-Sabut-Whole-Spice-3-5oz-100g-All-Natural-Gluten-Friendly-NON-GMO-Kosher-Vegan-Indian-Origin_22859952-3b6d-444c-b56a-268ce43f7fec.5d0413fb1540af624a222bbdd4e45ffc.jpeg"},{"id":"c-great-value-club-soda-1-l","displayName":"Great Value Club Soda, 1 L","category":"Beverages","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-great-value-frozen-limeade-12-oz","displayName":"Great Value Frozen Limeade, 12 oz","category":"Frozen","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-great-value-mozzarella-string-cheese-12-ct","displayName":"Great Value Mozzarella String Cheese, 12 ct","category":"Dairy & Eggs","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Great-Value-Mozzarella-String-Cheese-Sticks-12-oz-Bag-12-Count-Refrigerated_43bbc7d0-3222-496b-a67f-672f458c8c90_1.a4f178dd38561e8eb562409ce45d508b.jpeg"},{"id":"c-mezzetta-imported-non-pareil-capers-4-fl-oz-jar","displayName":"Mezzetta Imported Non-Pareil Capers, 4 fl oz Jar","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-sushi-chef-sesame-seeds-3-75-oz","displayName":"Sushi Chef Sesame Seeds, 3.75 Oz","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-gushers-fruit-snacks-family-pack","displayName":"Gushers Fruit Snacks, Family Pack","category":"Snacks","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Gushers-Fruit-Flavored-Snacks-Tropical-and-Strawberry-Flavors-Family-Pack-20-Pouches-16-oz_f331a7f2-2a02-402d-a64a-bf7487ae72e5.d258be1f075801d08dbcb233b0add1a2.jpeg"},{"id":"c-hostess-powdered-donettes-10-oz","displayName":"Hostess Powdered Donettes, 10 oz","category":"Bakery & Bread","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/HOSTESS-Powdered-DONETTES-Bag-Powdered-Sugar-Mini-Donuts-10-oz_436b3086-7936-4b80-bdf5-f9e4ddde168c.ddf754baa67aa5ff9ee8218fabcbfd04.jpeg"},{"id":"c-great-value-energy-drink-mix-peach-mango","displayName":"Great Value Energy Drink Mix, Peach Mango","category":"Beverages","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-great-value-energy-drink-mix-pomegranate-lemonade","displayName":"Great Value Energy Drink Mix, Pomegranate Lemonade","category":"Beverages","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Great-Value-Energy-Pomegranate-Lemonade-Drink-Mix-0-09-oz-10-Count_8ac073cf-8830-4f0b-8c33-87e432428bbf.ba00c3ed8a31cebe98d98ee5dde2e3fe.jpeg"},{"id":"c-great-value-no-salt-added-black-beans-15-oz","displayName":"Great Value No Salt Added Black Beans, 15 oz","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-great-value-sugar-free-energy-drink-mix-acai-blueberry","displayName":"Great Value Sugar-Free Energy Drink Mix, Acai Blueberry","category":"Beverages","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Great-Value-Sugar-Free-Energy-Acai-Blueberry-Drink-Mix-0-88-oz-10-Count_a7b5bc00-2780-452b-9c97-2d1a3a58c873.97e267b17505b37c4afc1a76484b2723.jpeg"},{"id":"c-great-value-sugar-free-energy-drink-mix-dragon-fruit","displayName":"Great Value Sugar-Free Energy Drink Mix, Dragon Fruit","category":"Beverages","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Great-Value-Sugar-Free-Dragon-Fruit-Energy-Drink-Mix-0-08-oz-10-Ct_5caec3f5-e0e6-4ae9-82fd-0ed6c4b613f3.742a8dfd57728067ba8b200893440cbe.jpeg"},{"id":"c-cacique-crema-mexicana-15-oz","displayName":"Cacique Crema Mexicana, 15 oz","category":"Dairy & Eggs","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-fresh-sliced-baby-bella-mushrooms-8-oz","displayName":"Fresh Sliced Baby Bella Mushrooms, 8 oz","category":"Produce","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-president-feta-cheese-block-8-oz","displayName":"President Feta Cheese Block, 8 oz","category":"Dairy & Eggs","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/President-All-Natural-Feta-Cheese-Block-8-oz-Refrigerated_eb204d04-2d5d-4aaa-bb82-494515d95498.4d56641ac021e9b1e0a818e1e5aa862b.jpeg"},{"id":"c-skippy-creamy-peanut-butter-16-3-oz","displayName":"Skippy Creamy Peanut Butter, 16.3 oz","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-charmo-water-aerobics-swimsuit","displayName":"Charmo Water Aerobics Swimsuit","category":"Other","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Charmo-Women-s-One-Piece-Water-Aerobics-Swimsuits-Athletic-Swimwear-Sports-Bathing-Suit_959175c6-5f57-4aa1-a182-62897860e1c5.571250ceb6542ac3bad9cfe861f0da10.jpeg"},{"id":"c-fisherman-s-friend-lozenges-38-ct","displayName":"Fisherman's Friend Lozenges, 38 ct","category":"Personal Care & Health","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Fisherman-s-Friend-Cough-Suppressant-Sore-Throat-Lozenges-Original-Extra-Strong-Menthol-38CT_42fa926f-5ce7-4107-88f9-3a00962b526d.060afa70c9342ffac9ea74e6f50804a0.png"},{"id":"c-fisherman-s-friend-menthol-lozenges-6-pk","displayName":"Fisherman's Friend Menthol Lozenges, 6 pk","category":"Personal Care & Health","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/6-Pack-Fisherman-s-Friend-Menthol-Cough-Suppressant-Natural-20-Lozenges-Each_a183c6a4-94b9-43c6-b5c2-0fd11de3dfe7.03a41e4d6aad02a6d855de16b14ed548.jpeg"},{"id":"c-great-value-ground-cumin-2-5-oz","displayName":"Great Value Ground Cumin, 2.5 oz","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Great-Value-Ground-Cumin-2-5-oz_7ea9960d-2ba4-4c4a-9b29-4635f4c2c633.3e6cae02bc2f27b3854ba5da14bd7df5.jpeg"},{"id":"c-mccormick-kosher-onion-salt-5-12-oz-bottle","displayName":"McCormick Kosher Onion Salt, 5.12 oz Bottle","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/McCormick-Kosher-Onion-Salt-5-12-oz-Bottle_a88ce27d-08d2-4524-b80d-4b029a97f431.0082ae1e5a372c8f614b9725e6bad94e.jpeg"},{"id":"c-great-value-evaporated-milk-12-oz","displayName":"Great Value Evaporated Milk, 12 oz","category":"Dairy & Eggs","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Great-Value-Evaporated-Milk-Gluten-Free-Liquid-12-fl-oz-Can_9574e68f-004d-4d15-8f32-17962c2026b6.8b5f91985592c584dec370072135d127.jpeg"},{"id":"c-great-value-pure-granulated-sugar-4-lb","displayName":"Great Value Pure Granulated Sugar, 4 lb","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-hot-tamales-candy-28-8-oz","displayName":"Hot Tamales Candy, 28.8 oz","category":"Snacks","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Hot-Tamales-Fierce-Cinnamon-Chewy-Candy-28-8-Ounce-Stand-up-Bag-1-Count_efa1eed5-52b0-4e60-a580-9bf056927195.a8aa36867a5159590a77989e60a2cbb3.jpeg"},{"id":"c-roma-tomatoes","displayName":"Roma Tomatoes","category":"Produce","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-blue-diamond-bold-salt-n-vinegar-almonds-6-oz","displayName":"Blue Diamond Bold Salt 'N Vinegar Almonds, 6 oz","category":"Snacks","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Blue-Diamond-Almonds-Bold-Salt-N-Vinegar-Flavored-Snack-Nuts-perfect-for-snacking-and-on-the-go-6-Oz_6a2bc788-6cdf-4ae0-ae3b-8c72a7eda7d4.887c0a4b122795b18cdbcfcfdcb8f413.jpeg"},{"id":"c-blue-diamond-bold-wasabi-soy-sauce-almonds-6-oz","displayName":"Blue Diamond Bold Wasabi & Soy Sauce Almonds, 6 oz","category":"Snacks","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Blue-Diamond-Almonds-Bold-Wasabi-Soy-Sauce-Flavored-Snack-Nuts-perfect-for-snacking-and-on-the-go-6-oz_642af376-88f4-4ba0-8107-b5f62e882c01.3d07e3f1c8dd4fdd05d75bd6331fdf75.jpeg"},{"id":"c-great-value-pitted-kalamata-greek-olives-6-35oz-jar","displayName":"Great Value Pitted Kalamata Greek Olives, 6.35oz Jar","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-nestle-toll-house-semi-sweet-mini-chips-10-oz","displayName":"Nestle Toll House Semi-Sweet Mini Chips, 10 oz","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Nestle-Toll-House-Semi-Sweet-Chocolate-Mini-Regular-Baking-Chips-10-oz-Bag_1ef60798-c4e7-4d31-bc27-3af6099e8068.fa28a5998fe3eefafab7123ad437caf5.jpeg"},{"id":"c-pearls-pitted-kalamata-olives-6-oz","displayName":"Pearls Pitted Kalamata Olives, 6 oz","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-cherubs-grape-tomatoes-10-oz","displayName":"Cherubs Grape Tomatoes, 10 oz","category":"Produce","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Fresh-Cherubs-Grape-Tomatoes-10-oz-Package_64602432-6a4c-4e51-87c4-2adddec6f23f.269ddb8750f69a27d44059a2f71a2d40.jpeg"},{"id":"c-mezzetta-castelvetrano-olives-8-oz","displayName":"Mezzetta Castelvetrano Olives, 8 oz","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-great-value-half-half-32-oz","displayName":"Great Value Half & Half, 32 oz","category":"Dairy & Eggs","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-ice-cream-maker-rock-salt-8-lb","displayName":"Ice Cream Maker Rock Salt, 8 lb","category":"Other","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Nostalgia-Ice-Cream-Maker-Rock-Salt-8-lb_4c2dc1cc-a55d-4e1a-b6a0-26a6bb78a335.7dd9e17d9c36e40218a11b470e03f89f.jpeg"},{"id":"c-beef-choice-angus-chuck-roast","displayName":"Beef Choice Angus Chuck Roast","category":"Meat & Seafood","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-great-value-canned-medium-diced-green-chiles-4-oz","displayName":"Great Value Canned Medium Diced Green Chiles, 4 Oz","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-great-value-provolone-slices-8-oz","displayName":"Great Value Provolone Slices, 8 oz","category":"Dairy & Eggs","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-great-value-sour-cream-8-oz","displayName":"Great Value Sour Cream, 8 oz","category":"Dairy & Eggs","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-hebrew-national-beef-franks-6-ct","displayName":"Hebrew National Beef Franks, 6 ct","category":"Meat & Seafood","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-hebrew-national-jumbo-beef-franks-4-ct","displayName":"Hebrew National Jumbo Beef Franks, 4 ct","category":"Meat & Seafood","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-jalape-o-peppers","displayName":"Jalapeño Peppers","category":"Produce","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-great-value-large-eggs-12-ct","displayName":"Great Value Large Eggs, 12 ct","category":"Dairy & Eggs","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-manitoba-harvest-hemp-hearts-16-oz","displayName":"Manitoba Harvest Hemp Hearts, 16 oz","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-old-spice-high-endurance-deodorant-twin-pack","displayName":"Old Spice High Endurance Deodorant, Twin Pack","category":"Personal Care & Health","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Old-Spice-High-Endurance-Anti-Perspirant-Deodorant-for-Men-Pure-Sport-Scent-3-3-oz-Twin-Pack_77303300-b9cb-4b95-8dcd-349b5fd2c6aa.f915236dbe25288162c5c4f185091948.jpeg"},{"id":"c-organic-potted-basil-shenandoah-growers","displayName":"Organic Potted Basil (Shenandoah Growers)","category":"Produce","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-potted-basil-plant-rocket-farms","displayName":"Potted Basil Plant (Rocket Farms)","category":"Produce","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-great-value-cream-cheese-brick-8-oz","displayName":"Great Value Cream Cheese Brick, 8 oz","category":"Dairy & Eggs","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-great-value-frozen-whipped-topping-8-oz","displayName":"Great Value Frozen Whipped Topping, 8 oz","category":"Frozen","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-great-value-roasted-red-bell-pepper-slices-12-oz","displayName":"Great Value Roasted Red Bell Pepper Slices, 12 oz","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Great-Value-Roasted-Red-Bell-Pepper-Slices-12-oz_6ee9de02-d2a5-4ad2-a62a-b82edf5cc059.2ef520079592a4d05ef081be154d34db.jpeg"},{"id":"c-white-potatoes-5-lb-bag","displayName":"White Potatoes, 5 lb bag","category":"Party & Church supplies","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-yellow-potatoes-5-lb-bag","displayName":"Yellow Potatoes, 5 lb bag","category":"Party & Church supplies","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-english-cucumber","displayName":"English Cucumber","category":"Produce","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Fresh-Long-English-Cucumber-Each_ab5b3a59-55ca-4e21-b071-d6410abcd75b.d4490acd083eb12bee46c4335a6dceb4.jpeg"},{"id":"c-great-value-melt-n-dip-cheese-32-oz","displayName":"Great Value Melt'n Dip Cheese, 32 oz","category":"Dairy & Eggs","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-realemon-100-lemon-juice-15-fl-oz-bottle","displayName":"ReaLemon 100% Lemon Juice, 15 fl oz bottle","category":"Pantry","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-velveeta-melting-cheese-32-oz","displayName":"Velveeta Melting Cheese, 32 oz","category":"Dairy & Eggs","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-cacique-queso-fresco-10-oz","displayName":"Cacique Queso Fresco, 10 oz","category":"Dairy & Eggs","regular":false,"timesOrdered":1,"imageUrl":"https://i5.walmartimages.com/seo/Cacique-Ranchero-Fresh-Queso-Fresco-Cheese-10-oz-Refrigerated_2f334ab4-edb0-42de-af82-ebd478ffebdc.cd3b24874762f4799d240004e18220f5.jpeg"},{"id":"c-great-value-plain-nonfat-greek-yogurt-32-oz","displayName":"Great Value Plain Nonfat Greek Yogurt, 32 oz","category":"Dairy & Eggs","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-great-value-plain-nonfat-yogurt-32-oz","displayName":"Great Value Plain Nonfat Yogurt, 32 oz","category":"Dairy & Eggs","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-ozark-trail-led-flashlights-10-pk","displayName":"Ozark Trail LED Flashlights, 10 pk","category":"Other","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-dixie-paper-plates-8-5-in-50-ct","displayName":"Dixie Paper Plates, 8.5 in, 50 ct","category":"Party & Church supplies","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-great-value-paper-napkins-250-ct","displayName":"Great Value Paper Napkins, 250 ct","category":"Party & Church supplies","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-green-seedless-grapes-bag","displayName":"Green Seedless Grapes, bag","category":"Produce","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-hershey-s-a2-chocolate-milk-12-pk","displayName":"Hershey's a2 Chocolate Milk, 12 pk","category":"Dairy & Eggs","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-red-seedless-grapes-bag","displayName":"Red Seedless Grapes, bag","category":"Produce","regular":false,"timesOrdered":1,"imageUrl":""},{"id":"c-equate-kids-sunscreen-spray-spf-50","displayName":"Equate Kids Sunscreen Spray, SPF 50","category":"Personal Care & Health","regular":false,"timesOrdered":1,"imageUrl":""}];
 /* ====== END CONFIG ====== */
 
-var LS = { key: "rfsl.key", who: "rfsl.who", list: "rfsl.list", catalog: "rfsl.catalog", synced: "rfsl.synced", dirty: "rfsl.dirty", custom: "rfsl.customPending" };
+var LS = { key: "rfsl.key", who: "rfsl.who", list: "rfsl.list", catalog: "rfsl.catalog", synced: "rfsl.synced", dirty: "rfsl.dirty", custom: "rfsl.customPending", theme: "rfsl.theme", collapsed: "rfsl.collapsed", view: "rfsl.view" };
 var CAT_ORDER = ["Produce","Meat & Seafood","Dairy & Eggs","Bakery & Bread","Pantry","Frozen","Snacks","Beverages","Party & Church supplies","Household & Cleaning","Paper & Plastic","Personal Care & Health","Baby","Pet","Other"];
 var $ = function (id) { return document.getElementById(id); };
 function lsGet(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
@@ -189,7 +294,9 @@ var state = {
   who: lsGet(LS.who, ""),
   key: lsGet(LS.key, ""),
   qty: 1, sel: null, active: -1, shown: [],
-  saving: false, timer: null, lastSynced: lsGet(LS.synced, ""), serverStamp: ""
+  saving: false, timer: null, lastSynced: lsGet(LS.synced, ""), serverStamp: "",
+  collapsed: lsGet(LS.collapsed, {}) || {},
+  view: lsGet(LS.view, "detailed") === "succinct" ? "succinct" : "detailed"
 };
 
 /* ---- key from URL hash ---- */
@@ -241,7 +348,14 @@ function renderPanel() {
   items.forEach(function (c) { (byCat[catName(c.category)] = byCat[catName(c.category)] || []).push(c); });
   Object.keys(byCat).sort(function (a, b) { return catRank(a) - catRank(b) || a.localeCompare(b); }).forEach(function (k) { groups.push([k, byCat[k]]); });
   groups.forEach(function (g) {
-    p.appendChild(el("div", "grp", g[0]));
+    var block = el("div", "grp-block" + (collapsed("cat", g[0]) ? " collapsed" : ""));
+    var gh = document.createElement("button"); gh.type = "button"; gh.className = "grp";
+    gh.setAttribute("aria-expanded", collapsed("cat", g[0]) ? "false" : "true");
+    gh.appendChild(el("span", "chev", collapsed("cat", g[0]) ? "\u25B8" : "\u25BE"));
+    gh.appendChild(el("span", "cat-name", g[0]));
+    gh.appendChild(el("span", "cat-n", String(g[1].length)));
+    gh.addEventListener("mousedown", function (e) { e.preventDefault(); e.stopPropagation(); toggleCollapsed("cat", g[0]); });
+    var body = el("div", "grp-body");
     g[1].forEach(function (c) {
       var idx = state.shown.push(c) - 1;
       var o = el("div", "opt"); o.setAttribute("role", "option"); o.dataset.i = idx;
@@ -249,14 +363,15 @@ function renderPanel() {
       var nm = el("span", "nm", c.displayName); o.appendChild(nm);
       if (c.regular) o.appendChild(el("span", "star", "\u2605"));
       o.addEventListener("mousedown", function (e) { e.preventDefault(); choose(c); });
-      p.appendChild(o);
+      body.appendChild(o);
     });
+    block.appendChild(gh); block.appendChild(body); p.appendChild(block);
   });
   if (!items.length) p.appendChild(el("div", "empty-opt", "No match in the catalog."));
   var t = q.trim();
   if (t && !state.catalog.some(function (c) { return c.displayName.toLowerCase() === t.toLowerCase(); })) {
     var cu = el("div", "custom", "\uFF0B Add \u201C" + t + "\u201D as a custom item");
-    cu.addEventListener("mousedown", function (e) { e.preventDefault(); addCustom(t); });
+    cu.addEventListener("mousedown", function (e) { e.preventDefault(); beginCustom(t); });
     p.appendChild(cu);
   }
   state.active = -1;
@@ -290,12 +405,13 @@ function addFromInputs() {
   if (!txt) { $("q").focus(); return; }
   var c = state.sel;
   if (!c) { var lower = txt.toLowerCase(); c = state.catalog.filter(function (x) { return x.displayName.toLowerCase() === lower; })[0]; }
-  if (!c) { addCustom(txt); return; }
+  if (!c) { beginCustom(txt); return; }
   pushItem(c, state.qty, $("note").value.trim()); resetInputs(); closePanel();
 }
-function addCustom(name) {
-  var cat = "Other", id = "u-" + Math.random().toString(36).slice(2, 10);
-  var c = { id: id, displayName: name, category: cat, regular: false, timesOrdered: 0, imageUrl: "", custom: true };
+function addCustom(name, extra) {
+  extra = extra || {};
+  var cat = extra.category || "Other", id = "u-" + Math.random().toString(36).slice(2, 10);
+  var c = { id: id, displayName: extra.displayName || name, category: cat, regular: false, timesOrdered: 0, imageUrl: extra.imageUrl || "", custom: true };
   state.catalog.push(c); lsSet(LS.catalog, state.catalog);
   var pend = lsGet(LS.custom, []); pend.push(c); lsSet(LS.custom, pend);
   pushItem(c, state.qty, $("note").value.trim()); resetInputs(); closePanel();
@@ -316,9 +432,17 @@ function renderList() {
   } else {
     var by = {}; state.list.forEach(function (i) { (by[i.category || "Other"] = by[i.category || "Other"] || []).push(i); });
     Object.keys(by).sort(function (a, b) { return catRank(a) - catRank(b) || a.localeCompare(b); }).forEach(function (k) {
-      var sec = el("div", "cat"); sec.appendChild(el("h3", null, k));
-      by[k].sort(function (a, b) { return (a.checked ? 1 : 0) - (b.checked ? 1 : 0) || a.name.localeCompare(b.name); }).forEach(function (i) { sec.appendChild(itemRow(i)); });
-      box.appendChild(sec);
+      var sec = el("div", "cat" + (collapsed("list", k) ? " collapsed" : ""));
+      var head = document.createElement("button"); head.type = "button"; head.className = "cat-h";
+      head.setAttribute("aria-expanded", collapsed("list", k) ? "false" : "true");
+      head.appendChild(el("span", "chev", collapsed("list", k) ? "\u25B8" : "\u25BE"));
+      head.appendChild(el("span", "cat-name", k));
+      head.appendChild(el("span", "rule", ""));
+      head.appendChild(el("span", "cat-n", String(by[k].length)));
+      head.onclick = function () { toggleCollapsed("list", k); };
+      var body = el("div", "cat-body");
+      by[k].sort(function (a, b) { return (a.checked ? 1 : 0) - (b.checked ? 1 : 0) || a.name.localeCompare(b.name); }).forEach(function (i) { body.appendChild(itemRow(i)); });
+      sec.appendChild(head); sec.appendChild(body); box.appendChild(sec);
     });
   }
   var open = state.list.filter(function (i) { return !i.checked; }).length;
@@ -332,6 +456,7 @@ function itemRow(i) {
   var b = el("div", "body"); b.appendChild(el("div", "t", i.name));
   var meta = [i.note, i.addedBy ? "added by " + i.addedBy : ""].filter(Boolean).join(" \u00B7 ");
   if (meta) b.appendChild(el("div", "m", meta));
+  if (i.note) r.title = i.note;
   var q = el("div", "qbtn");
   var mi = el("button", null, "\u2212"); mi.type = "button"; mi.setAttribute("aria-label", "Decrease quantity");
   var pl = el("button", null, "+"); pl.type = "button"; pl.setAttribute("aria-label", "Increase quantity");
@@ -401,7 +526,12 @@ function refresh(manual) {
       var j; try { j = JSON.parse(t); } catch (e) { throw new Error("Bad response"); }
       if (!j.ok) throw new Error(j.error || "Failed");
       if (state.dirty) return;
-      if (j.catalog && j.catalog.length) { state.catalog = j.catalog.map(function (c) { return { id: c.id, displayName: c.displayName, category: c.category, regular: !!c.regular, timesOrdered: c.timesOrdered || 0, imageUrl: c.imageUrl || "" }; }); lsSet(LS.catalog, state.catalog); }
+      if (j.catalog && j.catalog.length) {
+        var imgs = {};
+        state.catalog.forEach(function (c) { if (c && c.imageUrl) imgs[c.id] = c.imageUrl; });
+        state.catalog = j.catalog.map(function (c) { return { id: c.id, displayName: c.displayName, category: c.category, regular: !!c.regular, timesOrdered: c.timesOrdered || 0, imageUrl: c.imageUrl || imgs[c.id] || "" }; });
+        lsSet(LS.catalog, state.catalog);
+      }
       state.list = (j.list || []).map(function (i) { return { id: String(i.id), name: i.name, category: i.category || "Other", qty: Number(i.qty) || 1, note: i.note || "", checked: (i.checked === true || String(i.checked).toLowerCase() === "true"), addedBy: i.addedBy || "", updatedAt: i.updatedAt || "" }; });
       state.serverStamp = j.updatedAt || ""; state.lastSynced = new Date().toISOString(); lsSet(LS.synced, state.lastSynced);
       persist(); renderList(); updSynced(); setStatus("ok", "All saved"); if (manual === true) toast("Up to date");
@@ -431,9 +561,183 @@ $("who").onchange = function () { state.who = $("who").value; lsSet(LS.who, stat
 $("whoForm").addEventListener("submit", function () { state.who = $("whoIn").value; lsSet(LS.who, state.who); $("who").value = state.who; });
 $("whoDlg").addEventListener("cancel", function (e) { if (!state.who) e.preventDefault(); });
 
+/* ---- theme, sections, view, export, print, lookup, walmart ---- */
+function collapsed(scope, name) { return !!state.collapsed[scope + ":" + name]; }
+function toggleCollapsed(scope, name) {
+  var k = scope + ":" + name;
+  if (state.collapsed[k]) delete state.collapsed[k]; else state.collapsed[k] = true;
+  lsSet(LS.collapsed, state.collapsed);
+  renderList();
+  if ($("panel").classList.contains("open")) renderPanel();
+  renderShop();
+}
+function setAllCollapsed(flag) {
+  var names = {};
+  state.list.forEach(function (i) { names["list:" + (i.category || "Other")] = 1; });
+  CAT_ORDER.forEach(function (c) { names["list:" + c] = 1; names["cat:" + c] = 1; });
+  names["cat:\u2605 Regulars"] = 1;
+  Object.keys(names).forEach(function (k) { if (flag) state.collapsed[k] = true; else delete state.collapsed[k]; });
+  lsSet(LS.collapsed, state.collapsed);
+  renderList();
+  if ($("panel").classList.contains("open")) renderPanel();
+}
+function applyView() {
+  document.documentElement.setAttribute("data-view", state.view);
+  var d = $("viewDetailed"), s = $("viewSuccinct");
+  if (d) d.setAttribute("aria-pressed", state.view === "detailed" ? "true" : "false");
+  if (s) s.setAttribute("aria-pressed", state.view === "succinct" ? "true" : "false");
+}
+function setView(v) { state.view = v === "succinct" ? "succinct" : "detailed"; lsSet(LS.view, state.view); applyView(); }
+function applyTheme(t, persist) {
+  if (t !== "dark" && t !== "light") t = "light";
+  document.documentElement.setAttribute("data-theme", t);
+  var m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute("content", t === "dark" ? "#0f172a" : "#1d4ed8");
+  var b = $("themeBtn");
+  if (b) { b.textContent = t === "dark" ? "Light" : "Dark"; b.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode"); }
+  if (persist) { try { localStorage.setItem(LS.theme, t); } catch (e) {} }
+}
+function csvCell(v) {
+  var s = v == null ? "" : String(v);
+  if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function exportCsv() {
+  var headers = ["Category", "Item", "Qty", "Note", "Checked", "Added By"];
+  var lines = [headers.join(",")];
+  state.list.forEach(function (i) {
+    lines.push([i.category || "Other", i.name, i.qty, i.note || "", i.checked ? "Yes" : "No", i.addedBy || ""].map(csvCell).join(","));
+  });
+  var d = new Date();
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  var name = "walmart-list-" + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + ".csv";
+  var blob = new Blob(["\uFEFF" + lines.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" });
+  var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  toast("Downloaded " + name);
+}
+function renderShop() {
+  var card = $("shopCard"), box = $("shopList"); if (!card || !box) return;
+  box.textContent = "";
+  var items = state.list.filter(function (i) { return !i.checked; });
+  if (!items.length) { box.appendChild(el("div", "empty-opt", "Nothing left to buy.")); return; }
+  items.forEach(function (i) {
+    var row = el("div", "shopline");
+    var a = document.createElement("a");
+    a.href = "https://www.walmart.com/search?q=" + encodeURIComponent(i.name);
+    a.target = "_blank"; a.rel = "nofollow noopener";
+    a.textContent = i.qty + " \u00D7 " + i.name;
+    row.appendChild(a); box.appendChild(row);
+  });
+}
+function copyShopList() {
+  var items = state.list.filter(function (i) { return !i.checked; });
+  var text = items.map(function (i) { return i.qty + " x " + i.name; }).join("\n");
+  if (!text) { toast("Nothing to copy"); return; }
+  function ok() { toast("Copied " + items.length + " item" + (items.length === 1 ? "" : "s")); }
+  function fb() { var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); ok(); } catch (e) { prompt("Copy:", text); } ta.remove(); }
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fb); else fb(); } catch (e) { fb(); }
+}
+function offDisplayName(p) {
+  var brand = String(p.brands || "").split(",")[0].trim();
+  var name = String(p.product_name || "").replace(/\s+/g, " ").trim();
+  var qty = String(p.quantity || "").replace(/\s+/g, " ").trim();
+  if (!name) name = brand;
+  if (brand && name.toLowerCase().indexOf(brand.toLowerCase()) !== 0) name = brand + " " + name;
+  if (qty && name.toLowerCase().indexOf(qty.toLowerCase()) < 0) name += ", " + qty;
+  return name.trim();
+}
+function offCategory(tags) {
+  var rules = [
+    [/en:(milk|dairies|cheeses|yogurts|eggs|butters|creams)/, "Dairy & Eggs"],
+    [/en:(meats|seafood|fishes|beef|poultry|charcuteries)/, "Meat & Seafood"],
+    [/en:(breads|bakeries)/, "Bakery & Bread"],
+    [/en:frozen/, "Frozen"],
+    [/en:(beverages|waters|sodas|juices|teas|coffees)/, "Beverages"],
+    [/en:(snacks|chips|crackers|biscuits|chocolates|candies|confectioneries)/, "Snacks"],
+    [/en:(fruits|vegetables|plant-based-foods)/, "Produce"],
+    [/en:(baby-foods|infant)/, "Baby"],
+    [/en:(pet-foods|pets)/, "Pet"],
+    [/en:(cleaning|household)/, "Household & Cleaning"],
+    [/en:(papers|tissues)/, "Paper & Plastic"],
+    [/en:(cosmetics|hygiene|personal-care)/, "Personal Care & Health"]
+  ];
+  var list = tags || [];
+  for (var i = 0; i < list.length; i++) {
+    var tag = String(list[i] || "");
+    for (var r = 0; r < rules.length; r++) if (rules[r][0].test(tag)) return rules[r][1];
+  }
+  return "";
+}
+var lookupToken = 0;
+function beginCustom(name) {
+  closePanel();
+  var token = ++lookupToken;
+  var dlg = $("lookupDlg");
+  $("lookupFor").textContent = "Looking up \u201C" + name + "\u201D";
+  $("lookupResults").textContent = "Searching Open Food Facts\u2026";
+  $("lookupKeep").onclick = function () { if (dlg.open || dlg.hasAttribute("open")) dlg.close(); addCustom(name); };
+  dlgOpen(dlg);
+  var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
+  var url = "https://world.openfoodfacts.org/cgi/search.pl?search_terms=" + encodeURIComponent(name) + "&json=1&page_size=5&fields=product_name,brands,quantity,image_front_small_url,categories_tags";
+  fetch(url, ctrl ? { signal: ctrl.signal } : {})
+    .then(function (r) { if (!r.ok) throw new Error("bad"); return r.json(); })
+    .then(function (j) { if (token !== lookupToken) return; renderLookup(name, (j && j.products) || []); })
+    .catch(function () { if (token !== lookupToken) return; $("lookupResults").textContent = "Couldn't look that up. You can keep what you typed."; })
+    .then(function () { clearTimeout(timer); });
+}
+function renderLookup(name, products) {
+  var box = $("lookupResults"); box.textContent = "";
+  var shown = 0;
+  products.forEach(function (p) {
+    if (shown >= 5) return;
+    var label = offDisplayName(p);
+    if (!label) return;
+    shown++;
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "lookup-row";
+    if (p.image_front_small_url) {
+      var im = document.createElement("img"); im.alt = ""; im.referrerPolicy = "no-referrer"; im.src = p.image_front_small_url;
+      im.onerror = function () { im.replaceWith(el("div", "thumb", "\uD83D\uDED2")); };
+      btn.appendChild(im);
+    } else btn.appendChild(el("div", "thumb", "\uD83D\uDED2"));
+    var text = el("span", "nm"); text.appendChild(document.createTextNode(label));
+    var cat = offCategory(p.categories_tags) || "Other";
+    text.appendChild(el("div", "sub", cat));
+    btn.appendChild(text);
+    btn.onclick = function () {
+      var dlg = $("lookupDlg"); if (dlg.open || dlg.hasAttribute("open")) dlg.close();
+      addCustom(name, { displayName: label, imageUrl: p.image_front_small_url || "", category: cat });
+    };
+    box.appendChild(btn);
+  });
+  if (!shown) box.textContent = "No close matches. You can keep what you typed.";
+}
+$("themeBtn").onclick = function () {
+  applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+};
+$("viewDetailed").onclick = function () { setView("detailed"); };
+$("viewSuccinct").onclick = function () { setView("succinct"); };
+$("expandAll").onclick = function () { setAllCollapsed(false); };
+$("collapseAll").onclick = function () { setAllCollapsed(true); };
+$("exportCsv").onclick = exportCsv;
+$("printBtn").onclick = function () { window.print(); };
+$("shopBtn").onclick = function () {
+  var card = $("shopCard");
+  var open = card.hidden;
+  card.hidden = !open;
+  $("shopBtn").setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) renderShop();
+};
+$("copyList").onclick = copyShopList;
+var _renderList = renderList;
+renderList = function () { _renderList(); renderShop(); };
+
 /* ---- boot ---- */
 (function () {
   state.catalog.forEach(function (c) { if (!c.id) c.id = "c-" + c.displayName.toLowerCase().replace(/[^a-z0-9]+/g, "-"); });
+  applyTheme(document.documentElement.getAttribute("data-theme") || "light", false);
+  applyView();
   if (state.who) $("who").value = state.who; else dlgOpen($("whoDlg"));
   renderList(); updSynced();
   if (!API_URL) {
