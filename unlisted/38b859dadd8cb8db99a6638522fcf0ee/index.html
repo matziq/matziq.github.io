@@ -18,10 +18,10 @@
   } catch (e) {}
 })();
 </script>
-<title>Amazon Returns — Last 60 Days</title>
+<title>Amazon Returns — Family Tracker</title>
 <style>
-:root{color-scheme:light;--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#667085;--line:#e4e8f0;--brand:#232f3e;--accent:#ff9900;--green:#0f7b4f;--greenbg:#e6f6ee;--amber:#9a5b00;--amberbg:#fff3dc;--blue:#1d4ed8;--bluebg:#eaf1ff;--field:#fff;--th:#f8f9fc;--hover:#f3f6fb;--done:#98a2b3;--donebg:#fafbfc;--nonebg:#eef0f4;--nonecolor:#667085;--panelbg:#fff8e8;--panelborder:#f2d9a0;--toast-bg:#172033;--toast-ink:#fff;--statbg:#eef0f4;--shadow:0 2px 6px rgba(16,24,40,.05)}
-html[data-theme="dark"]{color-scheme:dark;--bg:#0f172a;--card:#1e293b;--ink:#e5e7eb;--muted:#94a3b8;--line:#334155;--brand:#e2e8f0;--accent:#ffb020;--green:#4ade80;--greenbg:#14532d;--amber:#fbbf24;--amberbg:#3f2e0a;--blue:#93c5fd;--bluebg:#1e3a5f;--field:#0f172a;--th:#162032;--hover:#334155;--done:#cbd5e1;--donebg:#162032;--nonebg:#334155;--nonecolor:#e2e8f0;--panelbg:#3f2e0a;--panelborder:#a16207;--toast-bg:#f8fafc;--toast-ink:#0f172a;--statbg:#334155;--shadow:0 2px 8px rgba(0,0,0,.35)}
+:root{color-scheme:light;--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#667085;--line:#e4e8f0;--brand:#232f3e;--accent:#ff9900;--green:#0f7b4f;--greenbg:#e6f6ee;--amber:#9a5b00;--amberbg:#fff3dc;--blue:#1d4ed8;--bluebg:#eaf1ff;--red:#b42318;--redbg:#fee4e2;--field:#fff;--th:#f8f9fc;--hover:#f3f6fb;--done:#98a2b3;--donebg:#fafbfc;--nonebg:#eef0f4;--nonecolor:#667085;--panelbg:#fff8e8;--panelborder:#f2d9a0;--toast-bg:#172033;--toast-ink:#fff;--statbg:#eef0f4;--shadow:0 2px 6px rgba(16,24,40,.05)}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0f172a;--card:#1e293b;--ink:#e5e7eb;--muted:#94a3b8;--line:#334155;--brand:#e2e8f0;--accent:#ffb020;--green:#4ade80;--greenbg:#14532d;--amber:#fbbf24;--amberbg:#3f2e0a;--blue:#93c5fd;--bluebg:#1e3a5f;--red:#fca5a5;--redbg:#450a0a;--field:#0f172a;--th:#162032;--hover:#334155;--done:#cbd5e1;--donebg:#162032;--nonebg:#334155;--nonecolor:#e2e8f0;--panelbg:#3f2e0a;--panelborder:#a16207;--toast-bg:#f8fafc;--toast-ink:#0f172a;--statbg:#334155;--shadow:0 2px 8px rgba(0,0,0,.35)}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
 header{background:linear-gradient(135deg,#232f3e,#37475a);color:#fff;padding:22px 28px 26px}
@@ -34,7 +34,7 @@ main{max-width:1500px;margin:-14px auto 40px;padding:0 20px}
 .kpi .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:600}
 .kpi .v{font-size:26px;font-weight:700;margin-top:4px}
 .kpi.alert .v{color:var(--amber)} .kpi.good .v{color:var(--green)}
-.strip{margin-top:10px;font-size:13px;color:var(--muted)}
+.strip{margin-top:10px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .strip b{color:var(--ink)}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 12px}
 .pills{display:flex;gap:6px;flex-wrap:wrap}
@@ -42,17 +42,19 @@ main{max-width:1500px;margin:-14px auto 40px;padding:0 20px}
 .pill.active{background:var(--brand);color:#fff;border-color:var(--brand)}
 html[data-theme="dark"] .pill.active{background:#ff9900;color:#1a1204;border-color:#ff9900}
 .pill .n{opacity:.75;margin-left:4px}
-input[type=search],select{color:var(--ink);background:var(--field);border:1px solid var(--line)}
+input[type=search],input[type=text],input[type=password],select{color:var(--ink);background:var(--field);border:1px solid var(--line)}
 input[type=search]{flex:1;min-width:200px;padding:8px 12px;border-radius:8px;font-size:13px}
-input[type=search]:focus,select:focus{outline:2px solid var(--blue);border-color:var(--blue)}
-.btn{border:1px solid var(--line);background:var(--field);border-radius:8px;padding:7px 12px;cursor:pointer;font-size:13px;color:var(--ink)}
-.btn:hover:not(:disabled){border-color:#b8c1d1;background:var(--hover)}
+input[type=search]:focus,input[type=text]:focus,input[type=password]:focus,select:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.btn{border:1px solid var(--line);background:var(--field);border-radius:8px;padding:7px 12px;cursor:pointer;font-size:13px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:5px;line-height:1.2}
+.btn:hover:not(:disabled){border-color:#b8c1d1;background:var(--hover);text-decoration:none}
 html[data-theme="dark"] .btn:hover:not(:disabled){border-color:#94a3b8}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
 html[data-theme="dark"] .btn.primary{background:#ff9900;color:#1a1204;border-color:#ff9900}
 .btn.blue{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
 html[data-theme="dark"] .btn.blue{background:#3b82f6;color:#fff;border-color:#60a5fa}
+.btn.danger{color:var(--red);border-color:var(--line)}
+.btn.danger:hover:not(:disabled){background:var(--redbg);border-color:var(--red)}
 .btn.sm{padding:5px 9px;font-size:12px}
 label.tog{display:flex;gap:6px;align-items:center;font-size:13px;cursor:pointer}
 .wrap{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
@@ -83,29 +85,41 @@ a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
 .est{font-size:11px;color:var(--amber);font-weight:600}
 .lnk{font-size:12px;white-space:nowrap;display:block;margin-bottom:3px}
 .date{white-space:nowrap}
-.auth{min-width:190px}
+.auth{min-width:200px}
 .auth .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.auth .fname{font-size:12px;margin-top:4px;word-break:break-all}
-.empty{padding:30px;text-align:center;color:var(--muted)}
-.panel{background:var(--panelbg);border:1px solid var(--panelborder);color:var(--ink);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:13px}
-.panel select{margin-left:6px;padding:4px;font-size:12px;max-width:340px;border-radius:6px}
-.panel .u{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
-.savestat{font-size:12px;color:var(--ink);padding:4px 9px;border-radius:999px;background:var(--statbg);white-space:nowrap}
-.savestat.ok{background:var(--greenbg);color:var(--green);font-weight:600}
-.savestat.warn{background:var(--amberbg);color:var(--amber)}
+.auth .fname{font-size:12px;margin-top:4px;word-break:break-all;color:var(--muted)}
+.empty{padding:36px 20px;text-align:center;color:var(--muted)}
+.banner{background:var(--panelbg);border:1px solid var(--panelborder);color:var(--ink);border-radius:10px;padding:12px 16px;margin:0 0 14px;font-size:13px;line-height:1.5;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.banner strong{color:var(--amber)}
+.syncstat{font-size:12px;color:var(--ink);padding:4px 10px;border-radius:999px;background:var(--statbg);white-space:nowrap}
+.syncstat.ok{background:var(--greenbg);color:var(--green);font-weight:600}
+.syncstat.warn{background:var(--amberbg);color:var(--amber);font-weight:600}
+.syncstat.err{background:var(--redbg);color:var(--red);font-weight:600}
 .note{margin-top:18px;font-size:12px;color:var(--muted);line-height:1.6}
 .note ul{margin:6px 0 0 18px;padding:0}
 .note code,main code{background:var(--th);color:var(--ink);padding:0 4px;border-radius:4px}
 header code{background:rgba(255,255,255,.14);color:#fff}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--toast-bg);color:var(--toast-ink);padding:10px 16px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center;z-index:50}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--toast-bg);color:var(--toast-ink);padding:10px 16px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center;z-index:80}
 .toast.show{opacity:1}
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.62);display:flex;align-items:center;justify-content:center;padding:16px;z-index:70}
+.modal-backdrop[hidden]{display:none}
+.modal{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;width:100%;max-width:560px;max-height:92vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.35);padding:20px}
+.modal h2{margin:0 0 8px;font-size:18px}
+.modal p{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.45}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.modal-close{border:none;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:6px}
+.modal-close:hover{background:var(--hover);color:var(--ink)}
+.qr-preview-box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;align-items:center;justify-content:center;min-height:220px;margin-bottom:12px}
+.qr-preview-box img{max-width:100%;max-height:62vh;object-fit:contain;display:block}
+.modal-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px}
+.key-input{width:100%;padding:10px 12px;border-radius:8px;font-size:14px;margin-bottom:10px}
 #printLayer{display:none}
 @media print{
   html{color-scheme:light}
-  html[data-theme="dark"]{--bg:#fff;--card:#fff;--ink:#172033;--muted:#667085;--line:#e4e8f0;--brand:#232f3e;--accent:#ff9900;--green:#0f7b4f;--greenbg:#e6f6ee;--amber:#9a5b00;--amberbg:#fff3dc;--blue:#1d4ed8;--bluebg:#eaf1ff;--field:#fff;--th:#f8f9fc;--hover:#fff;--done:#98a2b3;--donebg:#fafbfc;--nonebg:#eef0f4;--nonecolor:#667085;--panelbg:#fff8e8;--panelborder:#f2d9a0;--toast-bg:#172033;--toast-ink:#fff;--statbg:#eef0f4;--shadow:none}
+  html[data-theme="dark"]{--bg:#fff;--card:#fff;--ink:#172033;--muted:#667085;--line:#e4e8f0;--brand:#232f3e;--accent:#ff9900;--green:#0f7b4f;--greenbg:#e6f6ee;--amber:#9a5b00;--amberbg:#fff3dc;--blue:#1d4ed8;--bluebg:#eaf1ff;--field:#fff;--th:#f8f9fc;--hover:#f3f6fb;--done:#98a2b3;--donebg:#fafbfc;--nonebg:#eef0f4;--nonecolor:#667085;--panelbg:#fff8e8;--panelborder:#f2d9a0;--toast-bg:#172033;--toast-ink:#fff;--statbg:#eef0f4;--shadow:none}
   html[data-theme="dark"] .pill.active,html[data-theme="dark"] .btn.primary{background:#232f3e;color:#fff;border-color:#232f3e}
   html[data-theme="dark"] .btn.blue{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
-  .famnav,.themebtn,.toast{display:none !important}
+  .famnav,.themebtn,.toast,.modal-backdrop{display:none !important}
   body,body.printing{background:#fff;color:#172033}
   body.printing > *:not(#printLayer){display:none !important}
   body.printing #printLayer{display:flex !important;align-items:flex-start;justify-content:center;width:100%}
@@ -113,11 +127,11 @@ header code{background:rgba(255,255,255,.14);color:#fff}
 }
 @media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){
- table,thead,tbody,tr,td,th{display:block}
- thead{display:none}
- tr{border-bottom:1px solid var(--line);padding:8px 4px}
- td{border:none;padding:4px 12px}
- td[data-l]::before{content:attr(data-l) ": ";font-size:11px;color:var(--muted);text-transform:uppercase;margin-right:4px}
+  table,thead,tbody,tr,td,th{display:block}
+  thead{display:none}
+  tr{border-bottom:1px solid var(--line);padding:8px 4px}
+  td{border:none;padding:4px 12px}
+  td[data-l]::before{content:attr(data-l) ": ";font-size:11px;color:var(--muted);text-transform:uppercase;margin-right:4px}
 }
 </style>
 </head>
@@ -136,8 +150,8 @@ html[data-theme="dark"] .famnav-link:hover{background:#1e3a5f;color:#e5e7eb}
 </style>
 <nav class="famnav" aria-label="Family pages">
   <div class="famnav-list">
-    <a class="famnav-link famnav-current" href="../38b859dadd8cb8db99a6638522fcf0ee/" rel="nofollow" aria-current="page">Amazon Returns</a>
-    <a class="famnav-link" href="../88035f3fe6faa4201341a839bb85f6a9/" rel="nofollow">Walmart List</a>
+    <a class="famnav-link famnav-current" id="navReturns" href="../38b859dadd8cb8db99a6638522fcf0ee/" rel="nofollow" aria-current="page">Amazon Returns</a>
+    <a class="famnav-link" id="navWalmart" href="../88035f3fe6faa4201341a839bb85f6a9/" rel="nofollow">Walmart List</a>
     <button type="button" class="themebtn" id="themeBtn" aria-label="Switch to dark mode">Dark</button>
   </div>
 </nav>
@@ -163,52 +177,60 @@ html[data-theme="dark"] .famnav-link:hover{background:#1e3a5f;color:#e5e7eb}
   apply(document.documentElement.getAttribute("data-theme") || "light", false);
 })();
 </script>
+
 <header>
-  <h1>Amazon <span>Returns</span> — Last 60 Days</h1>
-  <p>Returns only · Oct 18 – Dec 17, 2026 · Times in America/Phoenix (MST) · Auth/QR files live in this folder (<code>D:\AI_Output\amazon_returns</code>) · Tick <b>Printed</b> when the authorization is printed · tick <b>Refunded</b> to mark a return done (Printed is ticked automatically) · returns ticked <b>Refunded</b> are left off the next run</p>
+  <h1>Amazon <span>Returns</span> — Family Tracker</h1>
+  <p>Shared live tracker · Checkboxes save immediately for everyone · QR images stay private in Google Drive and auto-delete once refunded</p>
 </header>
+
 <main>
   <section class="kpis">
-    <div class="kpi"><div class="l">Total Returns (60 days)</div><div class="v" id="k-total">0</div></div>
+    <div class="kpi"><div class="l">Total Returns</div><div class="v" id="k-total">0</div></div>
     <div class="kpi alert"><div class="l">Open / Not Complete</div><div class="v" id="k-open">0</div></div>
     <div class="kpi good"><div class="l">Refunded (by Amazon)</div><div class="v" id="k-ref">0</div></div>
     <div class="kpi good"><div class="l">Total Refunded</div><div class="v" id="k-amt">$0.00</div></div>
-    <div class="kpi"><div class="l">Marked Complete (Refunded ticked)</div><div class="v" id="k-done">0</div></div>
+    <div class="kpi"><div class="l">Marked Complete (Refunded)</div><div class="v" id="k-done">0</div></div>
   </section>
-  <div class="strip" id="strip"></div>
+
+  <div class="strip">
+    <div id="stripSummary">Loading shared returns…</div>
+    <span class="syncstat" id="syncStatus">Connecting…</span>
+  </div>
+
+  <div class="banner" id="backendBanner" hidden>
+    <div>
+      <strong>Backend update needed:</strong>
+      <span id="backendBannerMsg">The Apps Script web app is still running the previous version. Deploy the updated <code>Code.gs</code> as a new Web App version to enable live returns and private QR images.</span>
+    </div>
+    <button type="button" class="btn sm" id="retryBackendBtn">Retry</button>
+  </div>
 
   <div class="toolbar">
     <div class="pills" id="pills">
-      <button class="pill active" data-f="all">All</button>
-      <button class="pill" data-f="needs">Needs Action / Not Refunded</button>
-      <button class="pill" data-f="noauth">Needs Auth/QR saved</button>
-      <button class="pill" data-f="refunded">Refunded (by Amazon)</button>
-      <button class="pill" data-f="completed">Completed (Refunded ticked)</button>
+      <button type="button" class="pill active" data-f="all">All</button>
+      <button type="button" class="pill" data-f="needs">Needs Action / Not Refunded</button>
+      <button type="button" class="pill" data-f="noauth">Needs QR Uploaded</button>
+      <button type="button" class="pill" data-f="refunded">Refunded (by Amazon)</button>
+      <button type="button" class="pill" data-f="completed">Completed (Refunded ticked)</button>
     </div>
-    <input type="search" id="q" placeholder="Search item, order #, status, notes…">
+    <input type="search" id="q" placeholder="Search item, order #, status, drop-off…">
     <label class="tog"><input type="checkbox" id="hideDone" checked> Hide completed</label>
-    <button class="btn blue" id="sync" title="Re-scan D:\AI_Output\amazon_returns for auth/QR files (choose the folder and allow editing so checkboxes auto-save to completed-returns.json)">Sync Folder</button>
-    <button class="btn" id="saveState" title="Download completed-returns.json — save it into D:\AI_Output\amazon_returns (only needed if auto-save is not connected)">Save state file</button>
-    <span class="savestat" id="saveStat" title="Status of completed-returns.json in D:\AI_Output\amazon_returns"></span>
-    <button class="btn primary" id="checkRef" title="Tick the Refunded box (marks done) for every return whose Amazon email status is Refunded">Check all Refunded → Done</button>
-    <button class="btn" id="copyDone">Copy Completed</button>
-    <button class="btn" id="reset">Clear checkboxes</button>
-    <input type="file" id="folderInput" webkitdirectory multiple hidden>
+    <button type="button" class="btn blue" id="refreshBtn" title="Fetch latest returns and QR status from the family Sheet">Refresh</button>
+    <button type="button" class="btn" id="copySummaryBtn" title="Copy open and completed returns summary">Copy Summary</button>
+    <button type="button" class="btn" id="changeKeyBtn" title="Enter or update the family key">Family Key</button>
   </div>
-
-  <div class="panel" id="unassigned" hidden></div>
 
   <div class="wrap">
     <table>
       <thead><tr>
         <th class="ck" title="Authorization / QR code printed (does not mark done)">Printed</th>
-        <th class="ck" title="Refunded — marks the return done">Refunded<br><span style="font-weight:400;text-transform:none;letter-spacing:0">(= Done)</span></th>
+        <th class="ck" title="Refunded — marks the return complete and deletes any saved QR image">Refunded<br><span style="font-weight:400;text-transform:none;letter-spacing:0">(= Done)</span></th>
         <th>Item &amp; Order ID</th>
-        <th class="sortable" data-s="date">Return / Latest Date <span class="arr"></span></th>
+        <th class="sortable" data-s="date">Started / Updated <span class="arr"></span></th>
         <th class="sortable" data-s="status">Status <span class="arr"></span></th>
         <th class="sortable" data-s="amount">Refund Amount &amp; Method <span class="arr"></span></th>
         <th class="sortable" data-s="auth">Auth / QR <span class="arr"></span></th>
-        <th>Deadline / Notes</th>
+        <th>Drop-Off &amp; Deadline</th>
         <th>Links</th>
       </tr></thead>
       <tbody id="tb"></tbody>
@@ -217,413 +239,733 @@ html[data-theme="dark"] .famnav-link:hover{background:#1e3a5f;color:#e5e7eb}
   </div>
 
   <div class="note">
-    Data comes from Amazon return and refund emails in Gmail (inbox, archive, and Trash) for the last 60 days as of Sat, Dec 12, 2026, America/Phoenix time. Each row is one return request. Amounts marked “est.” are the estimated refund from the return request email; all others are the amount stated in the refund email. Drop-off deadlines are shown only as stated in Amazon’s email. Checkboxes and folder assignments are saved in this browser only (localStorage).
-    <br><b>Auth / QR:</b> a return’s step is complete when its Amazon “Return Summary Card” (or label) file is in <code>D:\AI_Output\amazon_returns</code>. <b>Download Auth / QR</b> opens Amazon’s own page for that return (it needs your Amazon sign-in, so a local page cannot fetch it directly) — save the file into this folder, then press <b>Sync Folder</b>. Amazon names the card by its own return number (e.g. <code>352682800759.JPEG</code>); any filename works — unrecognised files appear in the yellow box so you can assign them to a return. <b>Print Auth</b> prints the saved file.
+    <b>How this works:</b> Open returns are synced from Amazon return/refund emails into the shared family Google Sheet.
+    Checking <b>Printed</b> or <b>Refunded</b> updates immediately for everyone.
+    Uploading a QR image stores it privately in Google Drive (never in the public repo); marking a return <b>Refunded</b> automatically moves its QR image to Drive Trash.
     <br><b>Not counted as returns:</b>
     <ul id="excl"></ul>
-    <div id="completedNote" style="margin-top:6px"></div>
   </div>
 </main>
+
+<!-- Hidden file input for QR uploads / replacements -->
+<input type="file" id="qrFileInput" accept="image/*" hidden>
+
+<!-- Family Key Modal -->
+<div class="modal-backdrop" id="keyModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="keyModalTitle">
+    <div class="modal-head">
+      <h2 id="keyModalTitle">Enter Family Key</h2>
+      <button type="button" class="modal-close" id="keyModalClose" aria-label="Close">&times;</button>
+    </div>
+    <p>This page shares the same family key as the Walmart List. Paste the family key (or the full <code>#k=…</code> link) once and it will be remembered on this device.</p>
+    <form id="keyForm">
+      <input type="password" class="key-input" id="keyInput" placeholder="Family key or link with #k=…" autocomplete="off" required>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="keyCancelBtn">Cancel</button>
+        <button type="submit" class="btn blue">Save &amp; Connect</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- QR Preview / Print Modal -->
+<div class="modal-backdrop" id="qrModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="qrModalTitle">Return QR Code</h2>
+        <p id="qrModalSub" style="margin-bottom:0"></p>
+      </div>
+      <button type="button" class="modal-close" id="qrModalClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="qr-preview-box" id="qrPreviewBox">Loading QR image…</div>
+    <div class="modal-actions">
+      <button type="button" class="btn danger" id="qrDeleteBtn">Delete QR</button>
+      <button type="button" class="btn" id="qrReplaceBtn">Replace QR</button>
+      <button type="button" class="btn blue" id="qrPrintBtn">Print QR</button>
+      <button type="button" class="btn" id="qrDoneBtn">Close</button>
+    </div>
+  </div>
+</div>
+
 <div id="printLayer"></div>
 <div class="toast" id="toast"></div>
-<script id="data" type="application/json">{"generated": "2026-12-17", "window": "Oct 18 – Dec 17, 2026 (return/refund activity)", "returns": [{"key": "miamolo-spoon", "item": "Miamolo Spoon Rest for Stove Top, Spoon...", "orderId": "113-8612395-3532214", "qty": 1, "reason": "Changed Mind", "initiated": "2026-12-12T18:57", "initiatedLabel": "Sat, Dec 12, 6:57 PM", "latest": "2026-12-12T18:57", "latestLabel": "Sat, Dec 12, 6:57 PM", "status": "Return Started / Needs Drop-Off", "amount": 10.87, "method": "Amazon Balance", "estimated": true, "deadline": "Mon, Feb 1", "deadlineNote": "Drop off by", "threadId": "1a26d1ed84475b17", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a26d1ed84475b17", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-8612395-3532214", "notes": "Return requested Sat, Dec 12, 6:57 PM; drop off by Mon, Feb 1 at THE UPS STORE, 500 N Estrella Pkwy, Ste B2, Goodyear, AZ 85338. Estimated refund $10.87 to Amazon Balance.", "johnMarkedDone": false, "refunded": false, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=bc5e8a0f-0faf-4bd9-a336-e87ab31aa829&rmaId=Dhf25tHvRRMA&orderId=113-8612395-3532214&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a26d1ed84475b17", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a26d1ed84475b17", "rma": "Dhf25tHvRRMA", "rmaCard": null, "file": null, "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-12-13T01:57:47Z", "suggestedName": "113-8612395-3532214-miamolo-spoon-return-auth.jpg"}}, {"key": "barefeet-rams", "item": "For Bare Feet NFL Los Angeles Rams MVP...", "orderId": "113-8612395-3532214", "qty": 1, "reason": "Not as Expected", "initiated": "2026-12-12T18:59", "initiatedLabel": "Sat, Dec 12, 6:59 PM", "latest": "2026-12-12T18:59", "latestLabel": "Sat, Dec 12, 6:59 PM", "status": "Return Started / Needs Drop-Off", "amount": 21.76, "method": "Amazon Balance", "estimated": true, "deadline": "Mon, Feb 1", "deadlineNote": "Drop off by", "threadId": "1a26d204dffa4d7c", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a26d204dffa4d7c", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-8612395-3532214", "notes": "Return requested Sat, Dec 12, 6:59 PM; drop off by Mon, Feb 1 at THE UPS STORE, 500 N Estrella Pkwy, Ste B2, Goodyear, AZ 85338. Estimated refund $21.76 to Amazon Balance.", "johnMarkedDone": false, "refunded": false, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=f32e6e27-d8f7-4bfa-b8bb-1e32608bb671&rmaId=D8f45fHQRRMA&orderId=113-8612395-3532214&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a26d204dffa4d7c", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a26d204dffa4d7c", "rma": "D8f45fHQRRMA", "rmaCard": null, "file": null, "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-12-13T01:59:22Z", "suggestedName": "113-8612395-3532214-barefeet-rams-return-auth.jpg"}}, {"key": "tintnut-htv", "item": "Tintnut Light Yellow Heat Transfer Vinyl...", "orderId": "113-0468037-0512257", "qty": 1, "reason": "Not as Expected", "initiated": "2026-12-17T20:38", "initiatedLabel": "Thu, Dec 17, 8:38 PM", "latest": "2026-12-17T20:38", "latestLabel": "Thu, Dec 17, 8:38 PM", "status": "Return Started / Needs Drop-Off", "amount": 10.87, "method": "Amazon Balance", "estimated": true, "deadline": "Mon, Feb 1", "deadlineNote": "Drop off by", "threadId": "1a2873b1a0cddb2f", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a2873b1a0cddb2f", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-0468037-0512257", "notes": "Return requested Thu, Dec 17, 8:38 PM; drop off by Mon, Feb 1 at THE UPS STORE, 500 N Estrella Pkwy, Ste B2, Goodyear, AZ 85338. Estimated refund $10.87 to Amazon Balance.", "johnMarkedDone": false, "refunded": false, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/prep?autoAction=returnSummaryCard&contractId=504fecba-ca23-46e1-a255-c43eeaf87e32&rmaId=DLdVjQHXRRMA&orderId=113-0468037-0512257&ingress=prep_email&ref_=E_PREPReturnSummary_PREP_Status_dwnld_rsc", "buttonLabel": "Download QR (Return Summary Card)", "requestEmailId": "1a2873b1a0cddb2f", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a2873b1a0cddb2f", "rma": "DLdVjQHXRRMA", "rmaCard": null, "file": null, "method": "QR code at The UPS Store (no box, no label)", "note": null, "requestDate": "2026-12-18T03:38:47Z", "suggestedName": "113-0468037-0512257-tintnut-htv-return-auth.jpg"}}, {"key": "maybelline-primer", "item": "Maybelline Grippy Serum Primer,...", "orderId": "113-8375315-5047444", "qty": 2, "reason": "Ordering Issue", "initiated": "2026-12-17T20:41", "initiatedLabel": "Thu, Dec 17, 8:41 PM", "latest": "2026-12-17T20:41", "latestLabel": "Thu, Dec 17, 8:41 PM", "status": "Return Started / Needs Drop-Off", "amount": 15.22, "method": "Amazon Balance", "estimated": true, "deadline": "Mon, Feb 1", "deadlineNote": "Drop off by", "threadId": "1a2873d3333f34f6", "gmailUrl": "https://mail.google.com/mail/u/0/#all/1a2873d3333f34f6", "orderUrl": "https://www.amazon.com/gp/your-account/order-details?orderID=113-8375315-5047444", "notes": "Return accepted Thu, Dec 17, 8:41 PM (\"Your return summary\"); drop off by Mon, Feb 1 at The UPS Store Dropoff. Estimated refund $15.22 to Amazon Balance (issued within 2 to 4 hours after Amazon receives the item).", "johnMarkedDone": false, "refunded": false, "auth": {"kind": "qr", "url": "https://www.amazon.com/spr/returns/label/8ebaeb88-e617-4fd4-b139-b77d26e702e1?rmaId=D5dBjKHgRRMA&ref_=E_SonarReturnSummary_dwnld_rsc", "buttonLabel": "Download QR Code", "requestEmailId": "1a2873d3333f34f6", "requestGmailUrl": "https://mail.google.com/mail/u/0/#all/1a2873d3333f34f6", "rma": "D5dBjKHgRRMA", "rmaCard": null, "file": null, "method": "QR code at The UPS Store", "note": null, "requestDate": "2026-12-18T03:41:04Z", "suggestedName": "113-8375315-5047444-maybelline-primer-return-auth.jpg"}}], "excluded": [{"what": "Refund on order 113-4262068-6073869 (EVERLIT Island Dressing), $18.38 to Visa, Oct 16", "why": "Amazon payments email, reason 'Account adjustment'; not a return."}, {"what": "Refund on order 113-0713996-2770613 (supregear Cane Tip), $14.01 to Gift Card balance, Oct 16", "why": "Amazon payments email, reason 'Account adjustment'; not a return."}, {"what": "Order 114-3657969-5522669 cancelled (Cable Clamps, Hex Nut Assortment Kits), Nov 18", "why": "Cancellation before shipping, not a return."}, {"what": "Order 113-6101790-8165833 cancelled (Socket Adapters), Dec 12", "why": "Cancellation before shipping (\"You have not been charged for this order\"), not a return."}, {"what": "Refund on order 113-3624637-2322630 (eos Travel Vanilla Cashmere Body Wash Mini), $4.34 to Gift Card balance, Dec 17", "why": "Amazon payments refund, reason 'Damaged during transit'; no return request or drop-off, not a return."}]}</script>
+
 <script>
-(function(){
-  var DATA = JSON.parse(document.getElementById('data').textContent);
-  var rows = DATA.returns;
-  var GEN_FILES = ["352065587109.JPEG", "352682800759.JPEG", "353214274709.JPEG", "353238152209.JPEG"];
-  var GENERATED_AT = '2026-12-17T21:32:34';
-  var LS = 'amazonReturnsComplete:v1';       // legacy v1 completion key; kept in sync with Refunded/Done
-  var LS_REF = 'amazonReturnsRefunded:v2';   // Refunded checkbox = Done
-  var LS_PRINT = 'amazonReturnsPrinted:v2';  // Printed checkbox (does not mark done)
-  var LS_ASSIGN = 'amazonReturnsAuthAssign:v1'; // filename -> return key (manual assignments)
-  var LS_SYNC = 'amazonReturnsAuthSync:v1';  // {at, files} from the last Sync Folder
-  function load(k){ try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return (v && typeof v==='object') ? v : null; } catch(e) { return null; } }
-  var done = load(LS_REF);
-  if (done === null) { done = load(LS) || {}; }  // migrate previous completion ticks to Refunded
-  var printed = load(LS_PRINT) || {};
-  var assign = load(LS_ASSIGN) || {};
-  var sync = load(LS_SYNC);
+(function () {
+  var API_URL = "https://script.google.com/macros/s/AKfycbzQPGVcRIDw9lrJlwDua8EKcL5423feTfJPdO0OqGFkmlMNts8HklIOcACNMh2j0Lehjw/exec";
+  var LS_KEY = "rfsl.key";
+  var MAX_UPLOAD_BYTES = 1200000; // compress client-side if > ~1.2 MB
 
-  // ---- completed-returns.json (state carried to the next run) ---------------------------------
-  // SAVED = what the generator read from D:\AI_Output\amazon_returns\completed-returns.json
-  //   printedIds / manualFileMap are seeds (localStorage changes made in this browser after generation win)
-  //   refunded[] = returns excluded from this run (kept so re-writing the file never loses them)
-  var SAVED = {"updatedAt": "2026-12-16T03:36:03.488Z", "refundedIds": ["111-2513149-2644227|adapter-38", "111-4116930-6759439|gearwrench", "111-8918943-8440217|atgm336h", "113-0713996-2770613|clokta", "113-2010833-6554602|anker-1413", "113-2010833-6554602|anker-1740", "113-2522439-5762627|decoruhome", "113-2522439-5762627|madizz", "113-2522439-5762627|miulee-fall", "113-2522439-5762627|nini", "113-4262068-6073869|earnda", "113-4262068-6073869|sidefeel", "113-4447790-7300247|redyutou-c", "113-4456673-8916242|gatherfun", "113-4456673-8916242|totafam", "113-5681223-8245806|battle-oxygen", "113-6580308-1082603|amhoo-pillow", "113-6580308-1082603|beshico", "113-6580308-1082603|eodvics", "113-6580308-1082603|evergrace", "113-6580308-1082603|miulee-velvet", "113-6580308-1082603|zwjd-pillow", "113-6828846-9579449|football-birthday", "113-8131023-2240222|stationery", "114-3216653-2934618|redyutou-a", "114-3216653-2934618|redyutou-b", "114-3216653-2934618|supmory-2", "114-5929075-7212226|supmory-1", "114-6341982-2418655|plane-radar"], "printedIds": ["111-2513149-2644227|adapter-38", "111-4116930-6759439|gearwrench", "111-8918943-8440217|atgm336h", "113-0713996-2770613|clokta", "113-2010833-6554602|anker-1413", "113-2010833-6554602|anker-1740", "113-2522439-5762627|decoruhome", "113-2522439-5762627|madizz", "113-2522439-5762627|miulee-fall", "113-2522439-5762627|nini", "113-4262068-6073869|earnda", "113-4262068-6073869|sidefeel", "113-4447790-7300247|redyutou-c", "113-4456673-8916242|gatherfun", "113-4456673-8916242|totafam", "113-5681223-8245806|battle-oxygen", "113-6580308-1082603|amhoo-pillow", "113-6580308-1082603|beshico", "113-6580308-1082603|eodvics", "113-6580308-1082603|evergrace", "113-6580308-1082603|miulee-velvet", "113-6580308-1082603|zwjd-pillow", "113-6828846-9579449|football-birthday", "113-8131023-2240222|stationery", "114-3216653-2934618|redyutou-a", "114-3216653-2934618|redyutou-b", "114-3216653-2934618|supmory-2", "114-5929075-7212226|supmory-1", "114-6341982-2418655|plane-radar"], "manualFileMap": {}, "excludedCount": 29, "refunded": [{"id": "113-6580308-1082603|zwjd-pillow", "orderId": "113-6580308-1082603", "key": "zwjd-pillow", "item": "ZWJD Dusty Blue Pillow Covers 20x20 Set..."}, {"id": "113-6580308-1082603|miulee-velvet", "orderId": "113-6580308-1082603", "key": "miulee-velvet", "item": "MIULEE Velvet Throw Pillow Covers 20x20..."}, {"id": "113-6580308-1082603|amhoo-pillow", "orderId": "113-6580308-1082603", "key": "amhoo-pillow", "item": "AmHoo Pack of 2 Throw Pillow Covers 3D..."}, {"id": "113-2522439-5762627|madizz", "orderId": "113-2522439-5762627", "key": "madizz", "item": "MADIZZ Pack of 2 Thick Plush Faux Wool..."}, {"id": "113-2522439-5762627|nini", "orderId": "113-2522439-5762627", "key": "nini", "item": "NiNi ALL Navy Blue Velvet Throw Pillow..."}, {"id": "113-2522439-5762627|decoruhome", "orderId": "113-2522439-5762627", "key": "decoruhome", "item": "decorUhome Fall Faux Fur Throw Pillow..."}, {"id": "113-6580308-1082603|evergrace", "orderId": "113-6580308-1082603", "key": "evergrace", "item": "EverGrace Faux Chinchilla Fur Lumbar..."}, {"id": "113-4262068-6073869|sidefeel", "orderId": "113-4262068-6073869", "key": "sidefeel", "item": "Sidefeel Womens Wide Leg Jeans High..."}, {"id": "113-2522439-5762627|miulee-fall", "orderId": "113-2522439-5762627", "key": "miulee-fall", "item": "MIULEE Fall Pillow Covers Pumpkin Fall..."}, {"id": "113-0713996-2770613|clokta", "orderId": "113-0713996-2770613", "key": "clokta", "item": "CLOKTA Walking Cane for Men and Women,..."}, {"id": "113-4262068-6073869|earnda", "orderId": "113-4262068-6073869", "key": "earnda", "item": "Earnda Women Leather Belt for Jeans..."}, {"id": "113-6828846-9579449|football-birthday", "orderId": "113-6828846-9579449", "key": "football-birthday", "item": "Sports Football Field Birthday Party..."}, {"id": "113-4456673-8916242|gatherfun", "orderId": "113-4456673-8916242", "key": "gatherfun", "item": "Gatherfun Football Shaped Foil Balloons,..."}, {"id": "113-4456673-8916242|totafam", "orderId": "113-4456673-8916242", "key": "totafam", "item": "TOTAFAM 10 Pcs Star Balloons Explosion..."}, {"id": "113-5681223-8245806|battle-oxygen", "orderId": "113-5681223-8245806", "key": "battle-oxygen", "item": "Battle Oxygen Lip Protector Mouthguard..."}, {"id": "113-6580308-1082603|beshico", "orderId": "113-6580308-1082603", "key": "beshico", "item": "BESHICO 6PC 12 Colors Glow in the Dark..."}, {"id": "113-6580308-1082603|eodvics", "orderId": "113-6580308-1082603", "key": "eodvics", "item": "EODVICS 6 Pack Invisible Ink Pen with UV..."}, {"id": "113-2010833-6554602|anker-1740", "orderId": "113-2010833-6554602", "key": "anker-1740", "item": "Anker Zolo USB C to USB C Cable, 240W... (refund $17.40)"}, {"id": "113-2010833-6554602|anker-1413", "orderId": "113-2010833-6554602", "key": "anker-1413", "item": "Anker Zolo USB C to USB C Cable, 240W... (refund $14.13)"}, {"id": "114-5929075-7212226|supmory-1", "orderId": "114-5929075-7212226", "key": "supmory-1", "item": "Supmory 5 Pack RP-TNC Male Plug Crimp..."}, {"id": "114-3216653-2934618|supmory-2", "orderId": "114-3216653-2934618", "key": "supmory-2", "item": "2x Supmory 5 Pack RP-TNC Male Plug Crimp..."}, {"id": "114-3216653-2934618|redyutou-a", "orderId": "114-3216653-2934618", "key": "redyutou-a", "item": "RedYutou SMA Male to TNC Male Plug Cable... (return #1)"}, {"id": "114-3216653-2934618|redyutou-b", "orderId": "114-3216653-2934618", "key": "redyutou-b", "item": "RedYutou SMA Male to TNC Male Plug Cable... (return #2)"}, {"id": "114-6341982-2418655|plane-radar", "orderId": "114-6341982-2418655", "key": "plane-radar", "item": "Plane Radar ADS-B Desktop Live Flight..."}, {"id": "113-8131023-2240222|stationery", "orderId": "113-8131023-2240222", "key": "stationery", "item": "Beautiful Stationery Set with Envelopes..."}, {"id": "113-4447790-7300247|redyutou-c", "orderId": "113-4447790-7300247", "key": "redyutou-c", "item": "RedYutou SMA Male to TNC Male Plug Cable..."}, {"id": "111-4116930-6759439|gearwrench", "orderId": "111-4116930-6759439", "key": "gearwrench", "item": "GEARWRENCH 3/8\" Drive 3/8\" F x 1..."}, {"id": "111-2513149-2644227|adapter-38", "orderId": "111-2513149-2644227", "key": "adapter-38", "item": "3/8 Inch Drive (F) x 1/4 Inch (M) Impact..."}, {"id": "111-8918943-8440217|atgm336h", "orderId": "111-8918943-8440217", "key": "atgm336h", "item": "2Pcs ATGM336H Dual-Mode Module GPS+BDS..."}], "source": "completed-returns.json"};
-  var LS_CHANGED = 'amazonReturnsChangedAt:v1';   // ISO time of the last checkbox / assignment change in this browser
-  var changedAt = (function(){ try { return localStorage.getItem(LS_CHANGED) || null; } catch(e){ return null; } })();
-  function savedIsNewer(){ return !!(SAVED.updatedAt && (!changedAt || SAVED.updatedAt > changedAt)); }
-  if (SAVED.printedIds && SAVED.printedIds.length) {
-    if (savedIsNewer()) SAVED.printedIds.forEach(function(k){ printed[k]=true; });
-    else if (load(LS_PRINT) === null) SAVED.printedIds.forEach(function(k){ printed[k]=true; });
+  function lsGetKey() {
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (raw == null) return "";
+      try {
+        var parsed = JSON.parse(raw);
+        return typeof parsed === "string" ? parsed : String(parsed || "");
+      } catch (e) {
+        return raw;
+      }
+    } catch (e) { return ""; }
   }
-  if (SAVED.manualFileMap && (savedIsNewer() || load(LS_ASSIGN) === null)) Object.keys(SAVED.manualFileMap).forEach(function(f){ assign[f]=SAVED.manualFileMap[f]; });
-  // rows already ticked Refunded also count as Printed (rule: Refunded ⇒ Printed)
-  rows.forEach(function(r){ if (done[r.orderId + '|' + r.key]) printed[r.orderId + '|' + r.key]=true; });
-  var blobUrls = {};     // filename -> blob: URL (only after Sync Folder in this tab)
-  var filter = 'all', sortKey = 'date', sortDir = -1;
-
-  function key(r){ return r.orderId + '|' + r.key; }
-  function touch(){ changedAt = new Date().toISOString(); try { localStorage.setItem(LS_CHANGED, changedAt); } catch(e){} }
-  function save(){ scheduleWrite(); try { localStorage.setItem(LS_REF, JSON.stringify(done)); localStorage.setItem(LS, JSON.stringify(done)); localStorage.setItem(LS_PRINT, JSON.stringify(printed)); localStorage.setItem(LS_ASSIGN, JSON.stringify(assign)); } catch(e){} }
-  function money(n){ return n==null ? '—' : '$' + n.toFixed(2); }
-  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  function isDone(r){ return !!done[key(r)]; }
-  function isPrinted(r){ return !!printed[key(r)]; }
-  function toast(m, ms){ var t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('show');}, ms||2200); }
-  function extOf(n){ var m=/\.([A-Za-z0-9]+)$/.exec(n); return m ? m[1].toLowerCase() : ''; }
-  function kindOf(n){ var e=extOf(n); if(['jpg','jpeg','png','webp','gif','bmp'].indexOf(e)>=0) return 'image'; if(e==='pdf') return 'pdf'; if(e==='html'||e==='htm') return 'html'; return 'other'; }
-
-  // ---- local auth/QR files in D:\AI_Output\amazon_returns -------------------------------------
-  function currentFiles(){
-    var f = GEN_FILES;
-    if (sync && sync.files && sync.at && sync.at > GENERATED_AT) f = sync.files;   // a later Sync Folder wins over the generated list
-    return f.filter(function(n){ var l=n.toLowerCase(); return l!=='amazon-returns.html' && l!=='completed-returns.json'; });
+  function lsSetKey(k) {
+    try {
+      if (k) localStorage.setItem(LS_KEY, JSON.stringify(k));
+      else localStorage.removeItem(LS_KEY);
+    } catch (e) {}
   }
-  var hasAuth = function(r){ return r.auth && r.auth.kind !== 'none' && r.auth.url; };
-  function computeOwners(){
-    var files = currentFiles(), owner = {}, local = {};
-    var perOrder = {}; rows.forEach(function(r){ if (hasAuth(r)) perOrder[r.orderId]=(perOrder[r.orderId]||0)+1; });
-    files.forEach(function(n){
-      var low = n.toLowerCase(), o = null;
-      rows.forEach(function(r){ if(!o && r.auth && r.auth.file===n) o=key(r); });                       // 1 verified at generation time
-      if (!o && assign[n] && rows.some(function(r){return key(r)===assign[n];})) o = assign[n];         // 2 manual assignment
-      if (!o) rows.forEach(function(r){ if(o||!r.auth) return;                                          // 3 Amazon return number / RMA in the filename
-        if ((r.auth.rmaCard && low.indexOf(String(r.auth.rmaCard))>=0) || (r.auth.rma && low.indexOf(r.auth.rma.toLowerCase())>=0)) o=key(r); });
-      if (!o) rows.forEach(function(r){ if(o||!hasAuth(r)||low.indexOf(r.orderId)<0) return;            // 4 order id in the filename
-        if (perOrder[r.orderId]===1 || low.indexOf(r.key.toLowerCase())>=0) o=key(r); });
-      owner[n]=o;
-      if (o && !local[o]) local[o]=n;
+
+  function extractKeyFromInput(val) {
+    var s = String(val || "").trim();
+    var m = /[#&?]k=([^&#\s]+)/.exec(s);
+    if (m) return decodeURIComponent(m[1]);
+    return s;
+  }
+
+  var state = {
+    key: lsGetKey(),
+    returns: [],
+    excluded: [],
+    updatedAt: "",
+    lastFetched: "",
+    filter: "all",
+    query: "",
+    hideDone: true,
+    sort: { col: "date", dir: -1 },
+    loading: false,
+    uploadTargetKey: null,
+    activeQr: null // { returnKey, fileId, fileName, dataUrl, item }
+  };
+
+  // Capture #k=... from URL hash, save to shared localStorage key, and strip from visible URL
+  (function () {
+    var m = /[#&]k=([^&]+)/.exec(location.hash || "");
+    if (m) {
+      state.key = decodeURIComponent(m[1]);
+      lsSetKey(state.key);
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { location.hash = ""; }
+    }
+  })();
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
-    return {files:files, owner:owner, local:local};
   }
-  var OWN = computeOwners();
-  function localFile(r){ return OWN.local[key(r)] || null; }
-  function fileHref(n){ return blobUrls[n] || ('./' + encodeURIComponent(n)); }
-
-  function kpi(){
-    var c=rows.filter(isDone).length;
-    document.getElementById('k-total').textContent = rows.length;
-    document.getElementById('k-open').textContent = rows.length - c;
-    document.getElementById('k-ref').textContent = rows.filter(function(r){return r.refunded;}).length;
-    document.getElementById('k-amt').textContent = money(rows.filter(function(r){return r.refunded;}).reduce(function(a,r){return a+(r.amount||0);},0));
-    document.getElementById('k-done').textContent = c;
-    var openAuth = rows.filter(function(r){ return !r.refunded && hasAuth(r); });
-    var saved = openAuth.filter(function(r){ return !!localFile(r); }).length;
-    var needAuth = rows.filter(function(r){ return !r.refunded && hasAuth(r) && !localFile(r); }).length;
-    var counts={all:rows.length, needs:rows.filter(function(r){return !r.refunded;}).length, noauth:needAuth, refunded:rows.filter(function(r){return r.refunded;}).length, completed:c};
-    Array.prototype.forEach.call(document.querySelectorAll('.pill'), function(p){ var n=p.querySelector('.n'); if(!n){n=document.createElement('span');n.className='n';p.appendChild(n);} n.textContent=counts[p.dataset.f]; });
-    var all = rows.filter(function(r){return !!localFile(r);}).length;
-    var s = '<b>Auth / QR saved:</b> ' + saved + ' of ' + openAuth.length + ' open returns · ' + all + ' file' + (all===1?'':'s') + ' matched in total · <b>' + OWN.files.length + '</b> file' + (OWN.files.length===1?'':'s') + ' in folder' + (sync && sync.at && sync.at > GENERATED_AT ? ' (synced ' + esc(new Date(sync.at).toLocaleString()) + ')' : ' (as of generation ' + esc(GENERATED_AT.replace('T',' ')) + ')');
-    document.getElementById('strip').innerHTML = s;
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+  function setSyncStatus(cls, text) {
+    var el = $("syncStatus");
+    el.className = "syncstat" + (cls ? " " + cls : "");
+    el.textContent = text;
+  }
+  function parseAmount(str) {
+    var m = /(-?\d+(?:\.\d+)?)/.exec(String(str || "").replace(/,/g, ""));
+    return m ? parseFloat(m[1]) : 0;
+  }
+  function isEstimated(str) {
+    return /est/i.test(String(str || ""));
+  }
+  function money(n) {
+    return "$" + (Number(n) || 0).toFixed(2);
+  }
+  function isAmazonRefunded(r) {
+    return /refunded/i.test(String(r.status || "")) && !/not refunded/i.test(String(r.status || ""));
+  }
+  function formatShortDate(iso) {
+    if (!iso) return "—";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  }
+  function formatSyncTime(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    return d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  }
+  function showBackendBanner(msg) {
+    $("backendBannerMsg").textContent = msg;
+    $("backendBanner").hidden = false;
+  }
+  function hideBackendBanner() {
+    $("backendBanner").hidden = true;
   }
 
-  var STATUS_ORDER = {'Return Started / Needs Drop-Off':0,'Dropped Off / In Transit':1,'Return Received / Refund Pending':2,'Replacement Sent':3,'Refunded':4};
-  function authRank(r){ if (localFile(r)) return 2; if (hasAuth(r)) return 1; return 0; }
+  // ---- Family Key Modal ----
+  function openKeyModal() {
+    $("keyInput").value = "";
+    $("keyModal").hidden = false;
+    setTimeout(function () { $("keyInput").focus(); }, 30);
+  }
+  function closeKeyModal() {
+    $("keyModal").hidden = true;
+  }
+  $("keyForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var k = extractKeyFromInput($("keyInput").value);
+    if (!k) return;
+    state.key = k;
+    lsSetKey(k);
+    closeKeyModal();
+    loadReturns(true);
+  });
+  $("keyModalClose").addEventListener("click", closeKeyModal);
+  $("keyCancelBtn").addEventListener("click", closeKeyModal);
+  $("changeKeyBtn").addEventListener("click", openKeyModal);
+  $("keyModal").addEventListener("click", function (e) { if (e.target === $("keyModal")) closeKeyModal(); });
 
-  // ---- printing -----------------------------------------------------------------------------
-  function printImage(src, label){
-    var layer = document.getElementById('printLayer');
-    layer.innerHTML = '';
-    var img = new Image();
-    img.alt = label || 'Return authorization';
-    var finished = false;
-    function cleanup(){ if (finished) return; finished = true; document.body.classList.remove('printing'); layer.innerHTML=''; window.removeEventListener('afterprint', cleanup); }
-    img.onload = function(){
-      document.body.classList.add('printing');
-      window.addEventListener('afterprint', cleanup);
-      setTimeout(function(){ window.print(); setTimeout(cleanup, 1500); }, 60);
+  // ---- API Helpers ----
+  function apiGet(params) {
+    var qs = Object.keys(params).map(function (k) {
+      return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]);
+    }).join("&");
+    return fetch(API_URL + "?" + qs, { redirect: "follow" }).then(function (res) {
+      return res.text().then(function (txt) {
+        try { return JSON.parse(txt); }
+        catch (err) { throw new Error("Unexpected response from Apps Script"); }
+      });
+    });
+  }
+  function apiPost(payload) {
+    return fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+      redirect: "follow"
+    }).then(function (res) {
+      return res.text().then(function (txt) {
+        try { return JSON.parse(txt); }
+        catch (err) { throw new Error("Unexpected response from Apps Script"); }
+      });
+    });
+  }
+
+  function handleAuthOrLegacy(data) {
+    if (!data || typeof data !== "object") {
+      showBackendBanner("Received an unexpected response from the backend. Please retry or check the Apps Script deployment.");
+      return true;
+    }
+    if (!data.ok) {
+      var err = String(data.error || "Unknown error");
+      if (/unauthorized/i.test(err)) {
+        state.key = "";
+        lsSetKey("");
+        setSyncStatus("err", "Family key needed");
+        openKeyModal();
+        toast("Please enter the family key");
+        return true;
+      }
+      if (/unknown action/i.test(err)) {
+        setSyncStatus("warn", "Backend update needed");
+        showBackendBanner("The Apps Script backend does not yet recognize the new returns actions. Deploy the updated Code.gs as a new Web App version to enable live returns and QR uploads.");
+        return true;
+      }
+      throw new Error(err);
+    }
+    // Detect old Apps Script doGet that ignores action=returns and returns Walmart catalog/list instead
+    if (!Array.isArray(data.returns) && (Array.isArray(data.catalog) || Array.isArray(data.list))) {
+      setSyncStatus("warn", "Backend update needed");
+      showBackendBanner("The Apps Script web app is still running the previous version (Walmart List only). Deploy the updated Code.gs as a new Web App version, then click Retry.");
+      return true;
+    }
+    return false;
+  }
+
+  // ---- Load live returns ----
+  function loadReturns(manual) {
+    if (!state.key) {
+      setSyncStatus("warn", "Family key needed");
+      $("stripSummary").textContent = "Enter the family key to load shared returns.";
+      openKeyModal();
+      return Promise.resolve();
+    }
+    state.loading = true;
+    $("refreshBtn").disabled = true;
+    setSyncStatus("", "Syncing…");
+
+    return apiGet({ action: "returns", key: state.key }).then(function (data) {
+      if (handleAuthOrLegacy(data)) return;
+      hideBackendBanner();
+      state.returns = Array.isArray(data.returns) ? data.returns : [];
+      state.excluded = Array.isArray(data.excluded) ? data.excluded : [];
+      state.updatedAt = data.updatedAt || "";
+      state.lastFetched = new Date().toISOString();
+      setSyncStatus("ok", "Last synced " + formatSyncTime(state.lastFetched));
+      renderExcluded();
+      render();
+      if (manual) toast("Synced " + state.returns.length + " returns");
+    }).catch(function (err) {
+      setSyncStatus("err", "Sync failed");
+      toast("Could not load returns: " + (err && err.message ? err.message : err));
+    }).finally(function () {
+      state.loading = false;
+      $("refreshBtn").disabled = false;
+    });
+  }
+
+  // ---- Update checkboxes (Printed / Refunded) ----
+  function updateReturnFlag(returnKey, patch) {
+    var row = state.returns.find(function (r) { return r.key === returnKey; });
+    if (!row) return;
+    var prev = {
+      printed: !!row.printed,
+      refunded: !!row.refunded,
+      qrFileId: row.qrFileId,
+      qrFileName: row.qrFileName
     };
-    img.onerror = function(){ cleanup(); toast('Could not load the file to print. Open it from the filename link and print from there.', 4000); };
+    if (typeof patch.printed !== "undefined") row.printed = !!patch.printed;
+    if (typeof patch.refunded !== "undefined") row.refunded = !!patch.refunded;
+    render();
+    setSyncStatus("", "Saving…");
+
+    apiPost({
+      key: state.key,
+      action: "updateReturn",
+      returnKey: returnKey,
+      printed: row.printed,
+      refunded: row.refunded
+    }).then(function (data) {
+      if (handleAuthOrLegacy(data)) {
+        Object.assign(row, prev);
+        render();
+        return;
+      }
+      if (data.return) Object.assign(row, data.return);
+      state.updatedAt = data.updatedAt || state.updatedAt;
+      state.lastFetched = new Date().toISOString();
+      setSyncStatus("ok", "Last synced " + formatSyncTime(state.lastFetched));
+      render();
+      if (data.qrDeleted) {
+        toast("Marked Refunded — saved QR image deleted from Drive");
+      } else if (typeof patch.refunded !== "undefined") {
+        toast(row.refunded ? "Marked Refunded (Complete)" : "Reopened return");
+      } else {
+        toast(row.printed ? "Marked Printed" : "Unmarked Printed");
+      }
+    }).catch(function (err) {
+      Object.assign(row, prev);
+      render();
+      setSyncStatus("err", "Save failed");
+      toast("Save failed: " + (err && err.message ? err.message : err));
+    });
+  }
+
+  // ---- Client-side image compression for fast Apps Script upload ----
+  function prepareImageForUpload(file) {
+    return new Promise(function (resolve, reject) {
+      if (!file) return reject(new Error("No file selected"));
+      var reader = new FileReader();
+      reader.onerror = function () { reject(new Error("Could not read file")); };
+      reader.onload = function () {
+        var dataUrl = String(reader.result || "");
+        var comma = dataUrl.indexOf(",");
+        var rawB64 = comma >= 0 ? dataUrl.slice(comma + 1) : dataUrl;
+        var approxBytes = Math.floor(rawB64.length * 0.75);
+        if (approxBytes <= MAX_UPLOAD_BYTES && /^image\/(jpeg|jpg|png|webp)$/i.test(file.type || "")) {
+          return resolve({
+            fileName: file.name || "return-qr.jpg",
+            mimeType: file.type || "image/jpeg",
+            base64: rawB64
+          });
+        }
+        // Resize / JPEG-compress via canvas
+        var img = new Image();
+        img.onerror = function () {
+          // Fallback to original if browser cannot decode image
+          resolve({ fileName: file.name || "return-qr.jpg", mimeType: file.type || "image/jpeg", base64: rawB64 });
+        };
+        img.onload = function () {
+          var maxDim = 1800;
+          var w = img.naturalWidth || img.width;
+          var h = img.naturalHeight || img.height;
+          if (w > maxDim || h > maxDim) {
+            var scale = maxDim / Math.max(w, h);
+            w = Math.round(w * scale);
+            h = Math.round(h * scale);
+          }
+          var canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          var outUrl = canvas.toDataURL("image/jpeg", 0.85);
+          var outB64 = outUrl.slice(outUrl.indexOf(",") + 1);
+          var baseName = (file.name || "return-qr").replace(/\.[^.]+$/, "") + ".jpg";
+          resolve({ fileName: baseName, mimeType: "image/jpeg", base64: outB64 });
+        };
+        img.src = dataUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function triggerQrUpload(returnKey) {
+    state.uploadTargetKey = returnKey;
+    var inp = $("qrFileInput");
+    inp.value = "";
+    inp.click();
+  }
+
+  $("qrFileInput").addEventListener("change", function () {
+    var file = this.files && this.files[0];
+    var returnKey = state.uploadTargetKey;
+    state.uploadTargetKey = null;
+    if (!file || !returnKey) return;
+
+    setSyncStatus("", "Uploading QR…");
+    toast("Uploading QR image…");
+
+    prepareImageForUpload(file).then(function (prepared) {
+      return apiPost({
+        key: state.key,
+        action: "uploadReturnQr",
+        returnKey: returnKey,
+        fileName: prepared.fileName,
+        mimeType: prepared.mimeType,
+        base64: prepared.base64
+      });
+    }).then(function (data) {
+      if (handleAuthOrLegacy(data)) return;
+      var row = state.returns.find(function (r) { return r.key === returnKey; });
+      if (row) {
+        row.qrFileId = data.qrFileId || "";
+        row.qrFileName = data.qrFileName || "";
+      }
+      state.updatedAt = data.updatedAt || state.updatedAt;
+      state.lastFetched = new Date().toISOString();
+      setSyncStatus("ok", "Last synced " + formatSyncTime(state.lastFetched));
+      render();
+      toast("QR image saved privately to Drive");
+      if (!$("qrModal").hidden && state.activeQr && state.activeQr.returnKey === returnKey) {
+        openQrModal(returnKey);
+      }
+    }).catch(function (err) {
+      setSyncStatus("err", "Upload failed");
+      toast("QR upload failed: " + (err && err.message ? err.message : err));
+    });
+  });
+
+  // ---- QR Preview / Print / Replace / Delete Modal ----
+  function openQrModal(returnKey) {
+    var row = state.returns.find(function (r) { return r.key === returnKey; });
+    if (!row || !row.qrFileId) return;
+    state.activeQr = { returnKey: returnKey, fileId: row.qrFileId, fileName: row.qrFileName || "Return QR", dataUrl: "", item: row.item };
+    $("qrModalTitle").textContent = row.item || "Return QR Code";
+    $("qrModalSub").textContent = "Order " + (row.orderId || "—") + (row.qrFileName ? " · " + row.qrFileName : "");
+    $("qrPreviewBox").innerHTML = "Loading QR image from Drive…";
+    $("qrPrintBtn").disabled = true;
+    $("qrModal").hidden = false;
+
+    apiGet({ action: "returnQr", key: state.key, fileId: row.qrFileId }).then(function (data) {
+      if (handleAuthOrLegacy(data)) { closeQrModal(); return; }
+      if (!state.activeQr || state.activeQr.fileId !== row.qrFileId) return;
+      state.activeQr.dataUrl = data.dataUrl || "";
+      state.activeQr.fileName = data.fileName || state.activeQr.fileName;
+      $("qrPreviewBox").innerHTML = "";
+      var img = document.createElement("img");
+      img.alt = "Return QR code for " + (row.item || row.orderId);
+      img.src = state.activeQr.dataUrl;
+      $("qrPreviewBox").appendChild(img);
+      $("qrPrintBtn").disabled = false;
+    }).catch(function (err) {
+      $("qrPreviewBox").textContent = "Could not load QR image: " + (err && err.message ? err.message : err);
+    });
+  }
+
+  function closeQrModal() {
+    $("qrModal").hidden = true;
+    state.activeQr = null;
+  }
+  $("qrModalClose").addEventListener("click", closeQrModal);
+  $("qrDoneBtn").addEventListener("click", closeQrModal);
+  $("qrModal").addEventListener("click", function (e) { if (e.target === $("qrModal")) closeQrModal(); });
+
+  $("qrReplaceBtn").addEventListener("click", function () {
+    if (!state.activeQr) return;
+    triggerQrUpload(state.activeQr.returnKey);
+  });
+
+  $("qrDeleteBtn").addEventListener("click", function () {
+    if (!state.activeQr) return;
+    var rk = state.activeQr.returnKey;
+    setSyncStatus("", "Deleting QR…");
+    apiPost({ key: state.key, action: "deleteReturnQr", returnKey: rk }).then(function (data) {
+      if (handleAuthOrLegacy(data)) return;
+      var row = state.returns.find(function (r) { return r.key === rk; });
+      if (row) { row.qrFileId = ""; row.qrFileName = ""; }
+      closeQrModal();
+      state.lastFetched = new Date().toISOString();
+      setSyncStatus("ok", "Last synced " + formatSyncTime(state.lastFetched));
+      render();
+      toast("QR image moved to Drive Trash");
+    }).catch(function (err) {
+      setSyncStatus("err", "Delete failed");
+      toast("Could not delete QR: " + (err && err.message ? err.message : err));
+    });
+  });
+
+  $("qrPrintBtn").addEventListener("click", function () {
+    if (!state.activeQr || !state.activeQr.dataUrl) return;
+    var layer = $("printLayer");
+    layer.innerHTML = "";
+    var img = document.createElement("img");
+    img.src = state.activeQr.dataUrl;
+    img.alt = "Return QR code";
     layer.appendChild(img);
-    img.src = src;
-  }
-  function printAuth(r){
-    var n = localFile(r); if (!n) { toast('Save the auth/QR file into the folder first, then click Sync Folder.'); return; }
-    var src = fileHref(n), k = kindOf(n);
-    if (k === 'image') { printImage(src, r.item); return; }
-    if (k === 'html') {
-      var fr = document.createElement('iframe'); fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
-      fr.onload = function(){ try { fr.contentWindow.focus(); fr.contentWindow.print(); setTimeout(function(){ fr.remove(); }, 2000); } catch(e){ fr.remove(); window.open(src,'_blank'); toast('Opened the file — press Ctrl+P to print it.', 3500); } };
-      fr.src = src; document.body.appendChild(fr); return;
-    }
-    window.open(src, '_blank');   // PDF / other: the browser's viewer owns printing (scripted print is blocked for PDFs)
-    toast('Opened ' + n + ' — use the viewer’s print button (Ctrl+P).', 3500);
+    document.body.classList.add("printing");
+    var cleanup = function () {
+      document.body.classList.remove("printing");
+      layer.innerHTML = "";
+      window.removeEventListener("afterprint", cleanup);
+    };
+    window.addEventListener("afterprint", cleanup);
+    setTimeout(function () { window.print(); }, 80);
+  });
+
+  // ---- KPIs, Filters & Rendering ----
+  function updateKpis() {
+    var rows = state.returns;
+    var doneCount = rows.filter(function (r) { return !!r.refunded; }).length;
+    var openRows = rows.filter(function (r) { return !r.refunded; });
+    var amzRef = rows.filter(isAmazonRefunded);
+    var refAmt = amzRef.reduce(function (sum, r) { return sum + parseAmount(r.refund); }, 0);
+
+    $("k-total").textContent = rows.length;
+    $("k-open").textContent = openRows.length;
+    $("k-ref").textContent = amzRef.length;
+    $("k-amt").textContent = money(refAmt);
+    $("k-done").textContent = doneCount;
+
+    var openWithQr = openRows.filter(function (r) { return !!r.qrFileId; }).length;
+    var needQr = openRows.filter(function (r) { return !r.qrFileId; }).length;
+
+    var counts = {
+      all: rows.length,
+      needs: openRows.length,
+      noauth: needQr,
+      refunded: amzRef.length,
+      completed: doneCount
+    };
+    Array.prototype.forEach.call(document.querySelectorAll(".pill"), function (p) {
+      var n = p.querySelector(".n");
+      if (!n) { n = document.createElement("span"); n.className = "n"; p.appendChild(n); }
+      n.textContent = counts[p.dataset.f] != null ? counts[p.dataset.f] : 0;
+    });
+
+    $("stripSummary").innerHTML =
+      "<b>QR uploaded:</b> " + openWithQr + " of " + openRows.length + " open return" + (openRows.length === 1 ? "" : "s") +
+      " · <b>" + doneCount + "</b> completed hidden by default";
   }
 
-  // ---- download auth/QR ---------------------------------------------------------------------
-  function copyText(t){
-    function fb(){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); }
-    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(fb); else fb(); } catch(e){ fb(); }
-  }
-  function downloadAuth(r){
-    var a = r.auth;
-    if (a.dataUri) {            // direct downloadable asset (none exist today, kept for future data)
-      var l = document.createElement('a'); l.href = a.dataUri; l.download = a.suggestedName; document.body.appendChild(l); l.click(); l.remove();
-      toast('Downloading ' + a.suggestedName + ' — move it into D:\\AI_Output\\amazon_returns, then click Sync Folder.', 5000); return;
+  function renderExcluded() {
+    var ul = $("excl");
+    if (!state.excluded.length) {
+      ul.innerHTML = "<li>None recorded.</li>";
+      return;
     }
-    copyText(a.suggestedName);
-    window.open(a.url, '_blank', 'noopener');
-    toast('Opened Amazon’s page. Save the file into D:\\AI_Output\\amazon_returns (suggested name copied: ' + a.suggestedName + '), then click Sync Folder.', 7000);
+    ul.innerHTML = state.excluded.map(function (x) {
+      return "<li>" + esc(x.what) + " — " + esc(x.why) + "</li>";
+    }).join("");
   }
 
-  // ---- render -------------------------------------------------------------------------------
-  function render(){
-    OWN = computeOwners();
-    var q = document.getElementById('q').value.trim().toLowerCase();
-    var hide = document.getElementById('hideDone').checked;
-    var list = rows.filter(function(r){
-      if (filter==='needs' && r.refunded) return false;
-      if (filter==='noauth' && !(!r.refunded && hasAuth(r) && !localFile(r))) return false;
-      if (filter==='refunded' && !r.refunded) return false;
-      if (filter==='completed' && !isDone(r)) return false;
-      if (hide && filter!=='completed' && isDone(r)) return false;
-      if (q){ var hay=[r.item,r.orderId,r.status,r.method,r.notes,r.reason,r.deadline,localFile(r)||''].join(' ').toLowerCase(); if (hay.indexOf(q)<0) return false; }
+  function getVisibleRows() {
+    var q = state.query.trim().toLowerCase();
+    var list = state.returns.filter(function (r) {
+      if (state.hideDone && r.refunded && state.filter !== "completed" && state.filter !== "refunded") return false;
+      if (state.filter === "needs" && r.refunded) return false;
+      if (state.filter === "noauth" && (r.refunded || !!r.qrFileId)) return false;
+      if (state.filter === "refunded" && !isAmazonRefunded(r)) return false;
+      if (state.filter === "completed" && !r.refunded) return false;
+      if (q) {
+        var hay = [r.item, r.orderId, r.status, r.refund, r.refundTo, r.returnBy, r.dropoff, r.qrFileName].join(" ").toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
       return true;
     });
-    list.sort(function(a,b){
-      var x,y;
-      if (sortKey==='amount'){ x=a.amount||0; y=b.amount||0; }
-      else if (sortKey==='status'){ x=STATUS_ORDER[a.status]; y=STATUS_ORDER[b.status]; if(x===y){x=a.latest;y=b.latest;} }
-      else if (sortKey==='auth'){ x=authRank(a); y=authRank(b); if(x===y){x=a.latest;y=b.latest;} }
-      else { x=a.latest; y=b.latest; }
-      return (x<y?-1:x>y?1:0)*sortDir;
-    });
-    var tb=document.getElementById('tb'); tb.innerHTML='';
-    list.forEach(function(r){
-      var tr=document.createElement('tr'); tr.className = (isDone(r)?'done ':'') + (isPrinted(r)?'printed':'');
-      var dl = r.deadline ? esc(r.deadlineNote)+' <b>'+esc(r.deadline)+'</b>' : (r.deadlineNote ? esc(r.deadlineNote) : 'No deadline stated');
-      var lf = localFile(r), a = r.auth || {kind:'none'};
-      var authHtml;
-      if (lf) {
-        authHtml = '<span class="badge b-ref">✓ Auth Saved</span><div class="fname"><a href="'+esc(fileHref(lf))+'" target="_blank" rel="noopener" title="Open the saved file">'+esc(lf)+'</a></div>'
-          + '<div class="row"><button class="btn sm primary act-print">Print Auth</button>' + (hasAuth(r) ? '<a class="lnk" style="margin:0;align-self:center" href="'+esc(a.url)+'" target="_blank" rel="noopener" title="Re-open Amazon\'s page">Amazon page ↗</a>' : '') + '</div>';
-      } else if (hasAuth(r)) {
-        authHtml = '<span class="badge b-need">Not saved yet</span><div class="sub">'+esc(a.method||'')+'</div>'
-          + '<div class="row"><button class="btn sm blue act-dl" title="Opens Amazon\'s page for this return; save the file into D:\\AI_Output\\amazon_returns">Download Auth / QR</button>'
-          + '<button class="btn sm act-print" disabled title="Save auth/QR file to folder first">Print Auth</button></div>';
+
+    var col = state.sort.col;
+    var dir = state.sort.dir;
+    list.sort(function (a, b) {
+      // Open returns always sort above completed unless viewing completed
+      if (!!a.refunded !== !!b.refunded) return a.refunded ? 1 : -1;
+      var va, vb;
+      if (col === "amount") {
+        va = parseAmount(a.refund); vb = parseAmount(b.refund);
+      } else if (col === "status") {
+        va = String(a.status || ""); vb = String(b.status || "");
+      } else if (col === "auth") {
+        va = a.qrFileId ? 1 : 0; vb = b.qrFileId ? 1 : 0;
       } else {
-        authHtml = '<span class="badge b-none">No auth/QR</span><div class="sub">'+esc(a.note||'No QR code or label link in the Amazon email.')+'</div>'
-          + '<div class="row"><button class="btn sm act-print" disabled title="No authorization for this return">Print Auth</button></div>';
+        va = String(a.startedAt || a.updatedAt || ""); vb = String(b.startedAt || b.updatedAt || "");
       }
-      tr.innerHTML =
-        '<td class="ck ck-print" data-l="Printed"><input type="checkbox" class="cb cb-print" aria-label="Printed" title="Authorization printed" '+(isPrinted(r)?'checked':'')+'></td>'+
-        '<td class="ck ck-ref" data-l="Refunded (= Done)"><input type="checkbox" class="cb cb-ref" aria-label="Refunded (marks done)" title="Refunded — marks this return done" '+(isDone(r)?'checked':'')+'></td>'+
-        '<td><div class="item">'+esc(r.item)+(r.qty>1?' <span class="sub">(qty '+r.qty+')</span>':'')+'</div>'+
-          '<div class="sub">Order <a href="'+esc(r.orderUrl)+'" target="_blank" rel="noopener">'+esc(r.orderId)+'</a> · '+esc(r.reason)+'</div></td>'+
-        '<td class="date" data-l="Dates"><div>Returned '+esc(r.initiatedLabel)+'</div><div class="sub">Latest: '+esc(r.latestLabel)+'</div></td>'+
-        '<td data-l="Status"><span class="badge '+(r.refunded?'b-ref':'b-need')+'">'+esc(r.status)+'</span>'+(r.johnMarkedDone?'<div class="sub">Marked Done on dashboard Dec 10</div>':'')+'</td>'+
-        '<td data-l="Refund"><div class="amt">'+money(r.amount)+(r.estimated?' <span class="est">est.</span>':'')+'</div><div class="sub">'+esc(r.method)+(r.estimated?' (not yet issued)':'')+'</div></td>'+
-        '<td class="auth" data-l="Auth / QR">'+authHtml+'</td>'+
-        '<td data-l="Deadline"><div>'+dl+'</div><div class="sub">'+esc(r.notes)+'</div></td>'+
-        '<td><a class="lnk" href="'+esc(r.gmailUrl)+'" target="_blank" rel="noopener">Gmail email ↗</a>'+(a.requestGmailUrl && a.requestGmailUrl!==r.gmailUrl ? '<a class="lnk" href="'+esc(a.requestGmailUrl)+'" target="_blank" rel="noopener">Return request email ↗</a>':'')+'<a class="lnk" href="'+esc(r.orderUrl)+'" target="_blank" rel="noopener">Amazon order ↗</a></td>';
-      tr.querySelector('.cb-print').addEventListener('change', function(e){
-        if (e.target.checked) printed[key(r)]=true; else delete printed[key(r)];
-        touch(); save(); render();
-      });
-      tr.querySelector('.cb-ref').addEventListener('change', function(e){
-        if (e.target.checked) { done[key(r)]=true; printed[key(r)]=true; } else delete done[key(r)];   // Refunded ⇒ Printed (unticking Refunded leaves Printed alone)
-        touch(); save(); kpi(); render();
-      });
-      var dlb = tr.querySelector('.act-dl'); if (dlb) dlb.addEventListener('click', function(){ downloadAuth(r); });
-      var pb = tr.querySelector('.act-print'); if (pb && !pb.disabled) pb.addEventListener('click', function(){ printAuth(r); });
-      tb.appendChild(tr);
+      if (va < vb) return -1 * dir;
+      if (va > vb) return 1 * dir;
+      return 0;
     });
-    document.getElementById('empty').hidden = list.length>0;
-    Array.prototype.forEach.call(document.querySelectorAll('th.sortable'), function(th){ th.querySelector('.arr').textContent = th.dataset.s===sortKey ? (sortDir<0?'▼':'▲') : ''; });
-    renderUnassigned(); kpi();
+    return list;
   }
 
-  function renderUnassigned(){
-    var box = document.getElementById('unassigned');
-    var un = OWN.files.filter(function(n){ return !OWN.owner[n] && kindOf(n)!=='other'; });
-    if (!un.length) { box.hidden = true; box.innerHTML=''; return; }
-    var cands = rows.filter(function(r){ return hasAuth(r) && !localFile(r); });
-    box.hidden = false;
-    box.innerHTML = '<b>' + un.length + ' file' + (un.length===1?'':'s') + ' in the folder not matched to a return yet.</b> Pick the return each one belongs to:' +
-      un.map(function(n,i){ return '<div class="u"><a href="'+esc(fileHref(n))+'" target="_blank" rel="noopener">'+esc(n)+'</a><select data-f="'+esc(n)+'"><option value="">Assign to…</option>' +
-        cands.map(function(r){ return '<option value="'+esc(key(r))+'">'+esc(r.item.slice(0,48))+' — '+esc(r.orderId)+(r.refunded?' (refunded)':'')+'</option>'; }).join('') + '</select></div>'; }).join('');
-    Array.prototype.forEach.call(box.querySelectorAll('select'), function(s){ s.addEventListener('change', function(){ if(!s.value) return; assign[s.dataset.f]=s.value; touch(); save(); render(); toast('Assigned ' + s.dataset.f); }); });
+  function render() {
+    updateKpis();
+    Array.prototype.forEach.call(document.querySelectorAll("th.sortable"), function (th) {
+      var arr = th.querySelector(".arr");
+      if (!arr) return;
+      arr.textContent = th.dataset.s === state.sort.col ? (state.sort.dir === 1 ? "▲" : "▼") : "";
+    });
+
+    var list = getVisibleRows();
+    var tb = $("tb");
+    if (!list.length) {
+      tb.innerHTML = "";
+      $("empty").hidden = false;
+      return;
+    }
+    $("empty").hidden = true;
+
+    tb.innerHTML = list.map(function (r) {
+      var rowCls = (r.refunded ? "done" : "") + (r.printed ? " printed" : "");
+      var badgeCls = isAmazonRefunded(r) || r.refunded ? "b-ref" : "b-need";
+      var orderUrl = r.orderId ? ("https://www.amazon.com/gp/your-account/order-details?orderID=" + encodeURIComponent(r.orderId)) : "";
+      var hasQr = !!r.qrFileId;
+
+      var authHtml = "";
+      if (hasQr) {
+        authHtml += '<span class="badge b-ref">QR Saved</span>';
+        authHtml += '<div class="row">';
+        authHtml += '<button type="button" class="btn blue sm act-view-qr" data-k="' + esc(r.key) + '">View / Print QR</button>';
+        authHtml += '<button type="button" class="btn sm act-upload-qr" data-k="' + esc(r.key) + '">Replace</button>';
+        authHtml += '</div>';
+        if (r.qrFileName) authHtml += '<div class="fname">' + esc(r.qrFileName) + '</div>';
+      } else if (r.refunded) {
+        authHtml += '<span class="badge b-none">Cleared on refund</span>';
+      } else {
+        authHtml += '<span class="badge b-need">No QR uploaded</span>';
+        authHtml += '<div class="row">';
+        authHtml += '<button type="button" class="btn primary sm act-upload-qr" data-k="' + esc(r.key) + '">Upload QR</button>';
+        if (r.amazonReturnUrl) {
+          authHtml += '<a class="btn sm" href="' + esc(r.amazonReturnUrl) + '" target="_blank" rel="noopener noreferrer">Download Auth / QR</a>';
+        }
+        authHtml += '</div>';
+      }
+
+      var linksHtml = "";
+      if (orderUrl) linksHtml += '<a class="lnk" href="' + esc(orderUrl) + '" target="_blank" rel="noopener noreferrer">Amazon Order</a>';
+      if (r.amazonReturnUrl && r.amazonReturnUrl !== orderUrl) {
+        linksHtml += '<a class="lnk" href="' + esc(r.amazonReturnUrl) + '" target="_blank" rel="noopener noreferrer">Amazon Return Page</a>';
+      }
+
+      return '<tr class="' + rowCls.trim() + '">' +
+        '<td class="ck ck-print" data-l="Printed"><input type="checkbox" class="cb cb-print act-printed" data-k="' + esc(r.key) + '"' + (r.printed ? " checked" : "") + ' aria-label="Printed"></td>' +
+        '<td class="ck" data-l="Refunded"><input type="checkbox" class="cb act-refunded" data-k="' + esc(r.key) + '"' + (r.refunded ? " checked" : "") + ' aria-label="Refunded"></td>' +
+        '<td data-l="Item"><div class="item">' + esc(r.item || r.key) + '</div><div class="sub">Order ' + esc(r.orderId || "—") + '</div></td>' +
+        '<td class="date" data-l="Date"><div>' + esc(formatShortDate(r.startedAt)) + '</div>' + (r.refundedAt ? '<div class="sub">Refunded ' + esc(formatShortDate(r.refundedAt)) + '</div>' : '') + '</td>' +
+        '<td data-l="Status"><span class="badge ' + badgeCls + '">' + esc(r.status || (r.refunded ? "Refunded" : "Open")) + '</span></td>' +
+        '<td data-l="Refund"><div class="amt">' + esc(r.refund || "—") + '</div>' + (r.refundTo ? '<div class="sub">' + esc(r.refundTo) + '</div>' : '') + (isEstimated(r.refund) ? '<div class="est">Estimated</div>' : '') + '</td>' +
+        '<td class="auth" data-l="Auth / QR">' + authHtml + '</td>' +
+        '<td data-l="Drop-Off">' + (r.returnBy ? '<div><b>Drop off by ' + esc(r.returnBy) + '</b></div>' : '') + (r.dropoff ? '<div class="sub">' + esc(r.dropoff) + '</div>' : '') + '</td>' +
+        '<td data-l="Links">' + (linksHtml || "—") + '</td>' +
+      '</tr>';
+    }).join("");
   }
 
-  // ---- Sync Folder --------------------------------------------------------------------------
-  function applySync(names, urls){
-    names = names.filter(function(n){ var l=n.toLowerCase(); return l!=='amazon-returns.html' && l!=='completed-returns.json'; });
-    sync = {at: new Date().toISOString(), files: names.slice().sort()};
-    try { localStorage.setItem(LS_SYNC, JSON.stringify(sync)); } catch(e){}
-    Object.keys(urls||{}).forEach(function(n){ blobUrls[n]=urls[n]; });
-    var before = Object.keys(OWN.local).length;
+  // ---- Event Delegation ----
+  $("tb").addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.classList.contains("act-printed")) {
+      updateReturnFlag(t.dataset.k, { printed: t.checked });
+    } else if (t.classList.contains("act-refunded")) {
+      updateReturnFlag(t.dataset.k, { refunded: t.checked });
+    }
+  });
+
+  $("tb").addEventListener("click", function (e) {
+    var btn = e.target.closest("button");
+    if (!btn) return;
+    if (btn.classList.contains("act-view-qr")) {
+      openQrModal(btn.dataset.k);
+    } else if (btn.classList.contains("act-upload-qr")) {
+      triggerQrUpload(btn.dataset.k);
+    }
+  });
+
+  $("pills").addEventListener("click", function (e) {
+    var p = e.target.closest(".pill");
+    if (!p) return;
+    Array.prototype.forEach.call(document.querySelectorAll(".pill"), function (x) { x.classList.remove("active"); });
+    p.classList.add("active");
+    state.filter = p.dataset.f;
     render();
-    var after = Object.keys(OWN.local).length;
-    toast('Synced ' + names.length + ' file' + (names.length===1?'':'s') + ' · ' + after + ' return' + (after===1?'':'s') + ' have auth saved' + (after>before ? ' (+' + (after-before) + ' new)' : ''), 4000);
-  }
-  function syncFromFileList(fl){
-    var names=[], urls={};
-    Array.prototype.forEach.call(fl, function(f){
-      var rel = f.webkitRelativePath || f.name, parts = rel.split('/');
-      if (parts.length > 2) return;            // top level of the chosen folder only
-      names.push(f.name); try { urls[f.name]=URL.createObjectURL(f); } catch(e){}
-    });
-    applySync(names, urls);
-  }
-  document.getElementById('folderInput').addEventListener('change', function(e){
-    if (e.target.files && e.target.files.length) {
-      var fl = e.target.files, sf = null;
-      Array.prototype.forEach.call(fl, function(f){ var parts=(f.webkitRelativePath||f.name).split('/'); if (parts.length<=2 && f.name.toLowerCase()===STATE_FILE) sf=f; });
-      syncFromFileList(fl);
-      var done1 = sf ? sf.text().then(function(t){ try { mergeFileState(JSON.parse(t)); } catch(x){} }) : Promise.resolve();
-      done1.then(function(){ setSaveMode('readonly', 'Folder picked read-only — use “Save state file” and put it in D:\\AI_Output\\amazon_returns'); });
-    } else toast('No files found in that folder.');
-    e.target.value='';
   });
 
-  // ---- completed-returns.json: build / write / download ---------------------------------------
-  var STATE_FILE = 'completed-returns.json';
-  var dirHandle = null, saveMode = 'none', writeTimer = null, writing = Promise.resolve(), lastWriteAt = null;
-  function stateSnapshot(){
-    var ref = {}, pri = {}, refList = [], priList = [], items = [];
-    (SAVED.refunded || []).forEach(function(x){ if (!ref[x.id]) { ref[x.id]=1; refList.push(x.id); items.push(x); } });
-    (SAVED.refundedIds || []).forEach(function(id){ if (!ref[id]) { ref[id]=1; refList.push(id); } });
-    (SAVED.printedIds || []).forEach(function(id){ if (!pri[id] && (SAVED.refundedIds||[]).indexOf(id)>=0) { pri[id]=1; priList.push(id); } });   // printed of earlier excluded returns
-    rows.forEach(function(r){
-      var k = key(r);
-      if (isDone(r) && !ref[k]) { ref[k]=1; refList.push(k); items.push({id:k, orderId:r.orderId, key:r.key, item:r.item}); }
-      if ((isPrinted(r) || isDone(r)) && !pri[k]) { pri[k]=1; priList.push(k); }
-    });
-    var map = {}; Object.keys(SAVED.manualFileMap||{}).forEach(function(f){ map[f]=SAVED.manualFileMap[f]; });
-    Object.keys(assign).forEach(function(f){ map[f]=assign[f]; });
-    return {updatedAt: new Date().toISOString(), refundedIds: refList.sort(), printedIds: priList.sort(), manualFileMap: map,
-            refunded: items, note: 'Written by amazon-returns.html. Returns listed in refundedIds are left off the next generated page.'};
-  }
-  function setSaveMode(mode, msg){
-    saveMode = mode;
-    var el = document.getElementById('saveStat'); if (!el) return;
-    el.className = 'savestat' + (mode==='rw' ? ' ok' : (mode==='err' ? ' warn' : ''));
-    if (mode==='rw') el.textContent = '● Auto-saving to folder' + (lastWriteAt ? ' · saved ' + new Date(lastWriteAt).toLocaleTimeString() : '');
-    else if (mode==='readonly') el.textContent = msg || 'Folder is read-only — use “Save state file”';
-    else if (mode==='err') el.textContent = msg || 'Could not write completed-returns.json — use “Save state file”';
-    else el.textContent = msg || 'Not auto-saving — click Sync Folder (allow editing) or use “Save state file”';
-  }
-  function writeState(){
-    if (!dirHandle || saveMode!=='rw') return Promise.resolve(false);
-    writing = writing.then(function(){
-      return dirHandle.getFileHandle(STATE_FILE, {create:true}).then(function(fh){ return fh.createWritable(); })
-        .then(function(w){ return w.write(JSON.stringify(stateSnapshot(), null, 2) + '\n').then(function(){ return w.close(); }); })
-        .then(function(){ lastWriteAt = new Date().toISOString(); setSaveMode('rw'); return true; })
-        .catch(function(err){ setSaveMode('err', 'Could not write completed-returns.json (' + (err && err.name || 'error') + ') — use “Save state file”'); return false; });
-    });
-    return writing;
-  }
-  function scheduleWrite(){ if (saveMode!=='rw') return; clearTimeout(writeTimer); writeTimer = setTimeout(writeState, 250); }
-  function mergeFileState(st){
-    // state file found in the folder during Sync: adopt it if it is newer than this browser's last change
-    if (!st || typeof st!=='object') return;
-    var newer = st.updatedAt && (!changedAt || st.updatedAt > changedAt);
-    if (!newer) return;
-    (st.printedIds||[]).forEach(function(k){ printed[k]=true; });
-    Object.keys(st.manualFileMap||{}).forEach(function(f){ assign[f]=st.manualFileMap[f]; });
-    var ids = st.refundedIds||[];
-    rows.forEach(function(r){ if (ids.indexOf(key(r))>=0) { done[key(r)]=true; printed[key(r)]=true; } });
-    if (st.refunded && st.refunded.length) SAVED.refunded = st.refunded;
-    var here = {}; rows.forEach(function(r){ here[key(r)]=1; });
-    SAVED.refundedIds = ids.filter(function(id){ return !here[id]; });   // ids not on this page = excluded earlier
-    SAVED.printedIds = st.printedIds || SAVED.printedIds;
-    try { localStorage.setItem(LS_REF, JSON.stringify(done)); localStorage.setItem(LS, JSON.stringify(done)); localStorage.setItem(LS_PRINT, JSON.stringify(printed)); localStorage.setItem(LS_ASSIGN, JSON.stringify(assign)); } catch(e){}
+  $("q").addEventListener("input", function () {
+    state.query = this.value;
     render();
-  }
-  function readStateFile(dir){
-    return dir.getFileHandle(STATE_FILE).then(function(fh){ return fh.getFile(); }).then(function(f){ return f.text(); })
-      .then(function(t){ try { mergeFileState(JSON.parse(t)); } catch(x){} }).catch(function(){});
-  }
-  function ensureRW(dir){
-    if (!dir.queryPermission) return Promise.resolve(true);
-    return dir.queryPermission({mode:'readwrite'}).then(function(p){
-      if (p==='granted') return true;
-      return dir.requestPermission({mode:'readwrite'}).then(function(q){ return q==='granted'; });
-    }).catch(function(){ return false; });
-  }
-  function listDir(dir){
-    var names=[], urls={}, jobs=[];
-    var it = dir.values();
-    function next(){ return it.next().then(function(res){ if (res.done) return; var h=res.value;
-      if (h.kind==='file') { names.push(h.name);
-        jobs.push(h.getFile().then(function(f){ urls[h.name]=URL.createObjectURL(f); }).catch(function(){})); }
-      return next(); }); }
-    return next().then(function(){ return Promise.all(jobs); }).then(function(){ return {names:names, urls:urls}; });
-  }
-  function afterPicked(dir, rw){
-    return listDir(dir).then(function(res){
-      applySync(res.names, res.urls);
-      return readStateFile(dir).then(function(){
-        if (rw) { dirHandle = dir; saveMode='rw'; idbSet(dir); return writeState().then(function(ok){ if (ok) toast('Auto-saving checkboxes to ' + STATE_FILE + ' in this folder', 3500); }); }
-        setSaveMode('readonly', 'Folder opened read-only — use “Save state file” and put it in D:\\AI_Output\\amazon_returns');
-      });
-    });
-  }
-  document.getElementById('sync').addEventListener('click', function(){
-    if (window.showDirectoryPicker) {
-      var fallbackRead = function(){
-        return window.showDirectoryPicker({id:'amazon_returns', mode:'read'}).then(function(dir){ return afterPicked(dir, false); })
-          .catch(function(e2){ if (!(e2 && e2.name==='AbortError')) document.getElementById('folderInput').click(); });
-      };
-      window.showDirectoryPicker({id:'amazon_returns', mode:'readwrite'}).then(function(dir){
-        return ensureRW(dir).then(function(rw){ return afterPicked(dir, rw); });
-      }).catch(function(err){
-        if (err && err.name === 'AbortError') return;
-        if (err && (err.name === 'NotAllowedError' || err.name === 'SecurityError' || err.name === 'TypeError')) return fallbackRead();
-        document.getElementById('folderInput').click();   // picker blocked here → classic folder input
-      });
-    } else document.getElementById('folderInput').click();
-  });
-  document.getElementById('saveState').addEventListener('click', function(){
-    if (saveMode==='rw') { writeState().then(function(ok){ if (ok) toast('Saved ' + STATE_FILE + ' to the folder'); }); return; }
-    var blob = new Blob([JSON.stringify(stateSnapshot(), null, 2) + '\n'], {type:'application/json'});
-    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = STATE_FILE; document.body.appendChild(a); a.click();
-    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-    toast('Downloaded ' + STATE_FILE + ' — move it into D:\\AI_Output\\amazon_returns so the next run leaves out Refunded-ticked returns.', 6000);
   });
 
-  // remember the folder handle (IndexedDB) so auto-save reconnects on reload when permission is still granted
-  function idb(){ return new Promise(function(res, rej){ try { var q=indexedDB.open('amazonReturnsFolder',1); q.onupgradeneeded=function(){ q.result.createObjectStore('h'); }; q.onsuccess=function(){ res(q.result); }; q.onerror=function(){ rej(q.error); }; } catch(e){ rej(e); } }); }
-  function idbSet(h){ idb().then(function(db){ db.transaction('h','readwrite').objectStore('h').put(h, 'dir'); }).catch(function(){}); }
-  function idbGet(){ return idb().then(function(db){ return new Promise(function(res){ var r=db.transaction('h').objectStore('h').get('dir'); r.onsuccess=function(){ res(r.result||null); }; r.onerror=function(){ res(null); }; }); }).catch(function(){ return null; }); }
-  function reconnect(){
-    setSaveMode('none');
-    if (!window.showDirectoryPicker) return;
-    idbGet().then(function(h){
-      if (!h || !h.queryPermission) return;
-      h.queryPermission({mode:'readwrite'}).then(function(p){
-        if (p!=='granted') { if (p==='prompt') setSaveMode('none', 'Click Sync Folder to reconnect auto-save to the folder'); return; }
-        dirHandle = h; saveMode='rw';
-        return listDir(h).then(function(res){ applySync(res.names, res.urls); return readStateFile(h); }).then(function(){ setSaveMode('rw'); scheduleWrite(); });
-      }).catch(function(){});
-    });
-  }
-
-  // ---- wiring -------------------------------------------------------------------------------
-  Array.prototype.forEach.call(document.querySelectorAll('.pill'), function(p){ p.addEventListener('click', function(){
-    filter=p.dataset.f; Array.prototype.forEach.call(document.querySelectorAll('.pill'), function(x){x.classList.toggle('active',x===p);}); render(); }); });
-  Array.prototype.forEach.call(document.querySelectorAll('th.sortable'), function(th){ th.addEventListener('click', function(){
-    if (sortKey===th.dataset.s) sortDir=-sortDir; else { sortKey=th.dataset.s; sortDir = (sortKey==='status'||sortKey==='auth') ? 1 : -1; } render(); }); });
-  document.getElementById('q').addEventListener('input', render);
-  document.getElementById('hideDone').addEventListener('change', render);
-  document.getElementById('checkRef').addEventListener('click', function(){ var n=0; rows.forEach(function(r){ if(r.refunded && !isDone(r)){ done[key(r)]=true; printed[key(r)]=true; n++; } else if (r.refunded && isDone(r) && !isPrinted(r)) { printed[key(r)]=true; n++; } }); touch(); save(); kpi(); render(); toast(n+' refunded return'+(n===1?'':'s')+' marked done (Refunded + Printed ticked)'); });
-  document.getElementById('reset').addEventListener('click', function(){ if(!confirm('Clear all Printed and Refunded checkboxes and manual file assignments?')) return; done={}; printed={}; assign={}; touch(); save(); kpi(); render(); });
-  document.getElementById('copyDone').addEventListener('click', function(){
-    var list=rows.filter(isDone);
-    var notDone=rows.filter(function(r){ return !isDone(r); });
-    var text='Completed Amazon returns — Refunded ticked ('+list.length+'):\n'+list.map(function(r){ return '- '+r.item+' | Order '+r.orderId+' | Email status: '+r.status+' | '+money(r.amount)+(isPrinted(r)?' | Printed':'')+(localFile(r)?' | Auth saved: '+localFile(r):''); }).join('\n')
-      + '\n\nNot yet complete ('+notDone.length+'):\n'+notDone.map(function(r){ return '- '+r.item+' | Order '+r.orderId+' | Email status: '+r.status+' | '+(isPrinted(r)?'Printed':'Not printed')+' | '+(localFile(r)?'Auth saved: '+localFile(r):(hasAuth(r)?'Auth not saved':'No auth/QR')); }).join('\n');
-    function ok(){ toast('Copied '+list.length+' completed return'+(list.length===1?'':'s')); }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
-    function fallback(){ var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); ok();}catch(e){ prompt('Copy:', text);} document.body.removeChild(ta); }
+  $("hideDone").addEventListener("change", function () {
+    state.hideDone = this.checked;
+    render();
   });
-  (function(){ var ex = SAVED.excludedCount||0, el=document.getElementById('completedNote');
-    el.innerHTML = '<b>Excluded ' + ex + ' previously marked Refunded</b>' + (ex && SAVED.refunded && SAVED.refunded.length ? ' — ' + SAVED.refunded.map(function(x){ return esc(x.item) + ' (' + esc(x.orderId) + ')'; }).join('; ') : '') + '.'; })();
-  document.getElementById('excl').innerHTML = (DATA.excluded||[]).map(function(x){ return '<li>'+esc(x.what)+' — '+esc(x.why)+'</li>'; }).join('');
-  window.__returnsApp = {applySync:applySync, rows:rows, localFile:localFile, printAuth:printAuth, owners:function(){return OWN;}, stateSnapshot:stateSnapshot, writeState:writeState, saveMode:function(){return saveMode;}};
-  kpi(); render();
-  reconnect();
+
+  Array.prototype.forEach.call(document.querySelectorAll("th.sortable"), function (th) {
+    th.addEventListener("click", function () {
+      var col = th.dataset.s;
+      if (state.sort.col === col) state.sort.dir *= -1;
+      else state.sort = { col: col, dir: -1 };
+      render();
+    });
+  });
+
+  $("refreshBtn").addEventListener("click", function () { loadReturns(true); });
+  $("retryBackendBtn").addEventListener("click", function () { loadReturns(true); });
+
+  $("copySummaryBtn").addEventListener("click", function () {
+    var open = state.returns.filter(function (r) { return !r.refunded; });
+    var done = state.returns.filter(function (r) { return !!r.refunded; });
+    var text = "Open Amazon Returns (" + open.length + "):\n" +
+      open.map(function (r) {
+        return "- " + r.item + " | Order " + r.orderId + " | " + (r.refund || "") + " | Drop off by " + (r.returnBy || "—") +
+          " | " + (r.printed ? "Printed" : "Not printed") + " | " + (r.qrFileId ? "QR saved" : "No QR");
+      }).join("\n") +
+      "\n\nCompleted / Refunded (" + done.length + ")";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast("Copied summary (" + open.length + " open)"); });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); toast("Copied summary"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  });
+
+  // Keyboard Escape closes modals
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      if (!$("qrModal").hidden) closeQrModal();
+      if (!$("keyModal").hidden) closeKeyModal();
+    }
+  });
+
+  // Expose lightweight debug handle for testing
+  window.__returnsCentralApp = {
+    state: state,
+    loadReturns: loadReturns,
+    render: render
+  };
+
+  loadReturns(false);
 })();
 </script>
 </body>
