@@ -85,6 +85,8 @@ progress::-moz-progress-bar{background:var(--cp-accent)}
 section{margin:20px 0;background:var(--cp-surface);border:1px solid var(--cp-border);border-radius:16px;overflow:hidden}
 h2{margin:0;padding:15px 18px;line-height:1.25;font-size:1.29rem;letter-spacing:-.02em}
 h2 small{display:block;margin-bottom:3px}
+.equipment{margin-top:12px;padding:12px 14px;border:1px solid var(--cp-border);background:var(--cp-accent-soft);border-radius:10px}
+.equipment p{color:var(--cp-text);margin-top:6px}
 label{counter-increment:step;display:grid;grid-template-columns:30px 1fr;gap:12px;padding:16px 18px;border-top:1px solid var(--cp-border);cursor:pointer;scroll-margin-top:88px}
 input{width:28px;height:28px;accent-color:var(--cp-accent);margin:1px 0;cursor:pointer}
 input:focus-visible,button:focus-visible{outline:3px solid var(--cp-accent);outline-offset:3px}
@@ -115,6 +117,12 @@ footer{font-size:.85rem;padding:0 4px 30px}
   <div class="eyebrow">2022 Model Y Performance &nbsp; / &nbsp; Left front</div>
   <h1>Driver-side front links</h1>
   <p>Compliance link first, then lateral link. Tap a step when it’s done.</p>
+  <div class="equipment">
+    <b>One floor jack and two stands? Pause before loosening the lugs.</b>
+    <p>Tesla lists a floor-jack method for wheel service, not for this full repair. Raising the hub to ride height while the car is on stands can lift the body off a stand. Don’t move a stand or use the jack under the arm to reach 461 mm.</p>
+    <p><b>Car still assembled:</b> Arrange a staffed DIY bay or shop with a two-post lift, hub jack adapter 1459409-00-A and an adjustable underhoist stand. Confirm the equipment before starting.</p>
+    <p><b>Already apart:</b> Stay out from under the car, leave the supports in place and don’t drive. Call a mobile suspension technician to assess the setup on site. Tell them which joints are loose and that the horizontal fork bolt needs final torque at ride height.</p>
+  </div>
 </header>
 <aside aria-label="Checklist progress">
   <div class="meter">
@@ -126,9 +134,9 @@ footer{font-size:.85rem;padding:0 4px 30px}
 </aside>
 <main>
 <section>
-  <h2><small>Access</small>Lift the car and remove the wheel</h2>
+  <h2><small>Equipped bay only</small>Lift the car and remove the wheel</h2>
   <label><input type="checkbox" id="setup" data-min="5"><span><strong>Set up at the two-post lift</strong>Unplug the car. Inspect the lift, swing the arms out and center the car with the steering wheel in line with the posts. Select Park. Close doors, hood and liftgate. Put on eye protection and gloves.</span></label>
-  <label><input type="checkbox" id="kit" data-min="4"><span><strong>Lay out the parts and tools before lifting</strong>Left compliance link <b>2188354-10-B</b>, lateral link <b>1188341-00-C</b>, two new wheel-end nuts <b>1109263-00-B</b> and two new inner bolts <b>1109912-00-B</b>. Have the hub jack adapter <b>1459409-00-A</b>, underhoist stand, metric tape, orange paint pen and Loctite 222 ready.<br><br>Use torque tools covering <b>5–8 Nm</b> and <b>106–180 Nm</b>, 10, 15, 21 and 22 mm sockets, 21 and 22 mm wrenches, T45 Torx and a 22 mm crowfoot rated for 180 Nm. This procedure requires a locked lift, not a floor jack alone.</span></label>
+  <label><input type="checkbox" id="kit" data-min="4"><span><strong>Lay out the parts and tools before lifting</strong>Left compliance link <b>2188354-10-B</b>, lateral link <b>1188341-00-C</b>, two new wheel-end nuts <b>1109263-00-B</b> and two new inner bolts <b>1109912-00-B</b>. Have the hub jack adapter <b>1459409-00-A</b>, underhoist stand, metric tape, orange paint pen and Loctite 222 ready.<br><br>Use torque tools covering <b>5–8 Nm</b> and <b>106–180 Nm</b>, 10, 15, 21 and 22 mm sockets, 21 and 22 mm wrenches, T45 Torx and a 22 mm crowfoot rated for 180 Nm.</span></label>
   <label><input type="checkbox" id="break" data-min="3"><span><strong>Loosen all five lug nuts on the ground</strong>Remove the cap or nut covers if fitted. Use a <b>21 mm six-point wheel socket</b> and hand breaker bar. Break each nut loose without removing it.</span></label>
   <label><input type="checkbox" id="pads" data-min="4"><span><strong>Place the four lift pads</strong>Have a trained operator center each pad on its designated reinforced lift point near the rocker, just behind each front wheel and ahead of each rear wheel. Adjust pad height. Keep off the battery tray and trim. Check overhead clearance.</span></label>
   <label><input type="checkbox" id="lock" data-min="3"><span><strong>Raise slightly, check, then lock the lift</strong>Check all four pad contacts, vehicle balance and arm restraints. All four arms must lock against rotation. Raise to working height and lower onto the mechanical safety locks before working underneath.</span></label>
