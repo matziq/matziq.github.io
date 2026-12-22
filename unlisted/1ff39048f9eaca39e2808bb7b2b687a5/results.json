@@ -13156,7 +13156,7 @@
     "401873126": {
       "awayScore": 28,
       "awayTeamId": "3",
-      "checkedAt": "2026-12-21T05:54:41Z",
+      "checkedAt": "2026-12-22T09:40:54Z",
       "error": null,
       "eventId": "401873126",
       "explanationPhase": "pregame",
@@ -13193,7 +13193,7 @@
       "hasStarted": true,
       "homeScore": 34,
       "homeTeamId": "2",
-      "lastAttemptAt": "2026-12-21T05:54:41Z",
+      "lastAttemptAt": "2026-12-22T09:40:54Z",
       "pickAssessmentId": "assessment-666c12d8e7144f8522c3edab",
       "pickCutoffAt": "2026-12-20T01:20:00Z",
       "pickEffectiveAt": "2026-10-18T21:10:18Z",
@@ -14077,27 +14077,53 @@
       "winnerTeamId": "8"
     },
     "401873139": {
-      "awayScore": null,
+      "awayScore": 23,
       "awayTeamId": "17",
-      "checkedAt": "2026-12-22T02:54:55Z",
+      "checkedAt": "2026-12-22T09:40:54Z",
       "error": null,
       "eventId": "401873139",
-      "explanationPhase": "pregame",
+      "explanationPhase": "awaiting-review",
       "explanationRevisionId": null,
       "explanationUpdatedAt": null,
-      "fantasyLeaders": null,
-      "firstFinalAt": null,
+      "fantasyLeaders": {
+        "players": [
+          {
+            "athleteId": "4567048",
+            "name": "Kenneth Walker III",
+            "points": 24.8,
+            "statLine": "113 rush yds, 2 rush TD, 1 rec, 5 rec yds",
+            "teamId": "12"
+          },
+          {
+            "athleteId": "4831959",
+            "name": "Eli Raridon",
+            "points": 16.5,
+            "statLine": "3 rec, 75 rec yds, 1 rec TD",
+            "teamId": "17"
+          },
+          {
+            "athleteId": "4569173",
+            "name": "Rhamondre Stevenson",
+            "points": 16.4,
+            "statLine": "81 rush yds, 4 rec, 43 rec yds",
+            "teamId": "17"
+          }
+        ],
+        "scoring": "PPR",
+        "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873139"
+      },
+      "firstFinalAt": "2026-12-22T09:40:54Z",
       "hasStarted": true,
-      "homeScore": null,
+      "homeScore": 20,
       "homeTeamId": "12",
-      "lastAttemptAt": "2026-12-22T02:54:55Z",
+      "lastAttemptAt": "2026-12-22T09:40:54Z",
       "pickAssessmentId": "assessment-85fd1a383d837d96283dad50",
       "pickCutoffAt": "2026-12-22T01:15:00Z",
       "pickEffectiveAt": "2026-10-16T18:48:56Z",
       "pickExplanation": "I expect the Kansas City Chiefs to beat the New England Patriots because Mahomes' execution and the home setting should provide a modest advantage. Maye's recent scoring improvement makes the earlier limited-Patriots-offense premise obsolete and gives New England a credible response. Future receiving and line availability for both teams could still change this provisional forecast.",
       "pickLockedAt": "2026-12-22T02:54:55Z",
       "pickReason": "I expect the Kansas City Chiefs to beat the New England Patriots because Mahomes' execution and the home setting should provide a modest advantage. Maye's recent scoring improvement makes the earlier limited-Patriots-offense premise obsolete and gives New England a credible response. Future receiving and line availability for both teams could still change this provisional forecast.",
-      "pickResult": "pending",
+      "pickResult": "incorrect",
       "pickRevisionId": "assessment-85fd1a383d837d96283dad50:401873139",
       "pregameExplanation": "I expect the Kansas City Chiefs to beat the New England Patriots because Mahomes' execution and the home setting should provide a modest advantage. Maye's recent scoring improvement makes the earlier limited-Patriots-offense premise obsolete and gives New England a credible response. Future receiving and line availability for both teams could still change this provisional forecast.",
       "projectedScore": {
@@ -14112,14 +14138,14 @@
       },
       "projectedScoreLockedAt": "2026-12-22T02:54:55Z",
       "projectedScoreStatus": "available",
-      "resultUpdatedAt": null,
+      "resultUpdatedAt": "2026-12-22T09:40:54Z",
       "scheduledAt": "2026-12-22T01:15:00Z",
       "scoredPickTeamId": "12",
       "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261221",
-      "status": "in_progress",
-      "statusDetail": "In progress - awaiting final",
+      "status": "final",
+      "statusDetail": "Final",
       "timeConfirmed": true,
-      "winnerTeamId": null
+      "winnerTeamId": "17"
     },
     "401873140": {
       "awayScore": null,
@@ -16318,14 +16344,14 @@
       "winnerTeamId": null
     }
   },
-  "lastAttemptAt": "2026-12-22T02:54:55Z",
-  "lastResultAt": "2026-12-21T05:54:41Z",
-  "lastSuccessfulCheckAt": "2026-12-22T02:54:55Z",
+  "lastAttemptAt": "2026-12-22T09:40:54Z",
+  "lastResultAt": "2026-12-22T09:40:54Z",
+  "lastSuccessfulCheckAt": "2026-12-22T09:40:54Z",
   "monitoringComplete": false,
-  "nextCheckAt": "2026-12-22T02:59:55Z",
+  "nextCheckAt": "2026-12-22T10:40:54Z",
   "picksSha256": "5addb302dba2ccf1fc31f6df595fac62b32b002a860c9dcc8841dd4d193fafd2",
-  "publishedAt": "2026-12-22T02:54:55Z",
-  "revision": "915cbb2a247260aa4469add460368cc510cc6b1a6da947224e7304dabd1b5cce",
+  "publishedAt": "2026-12-22T09:40:54Z",
+  "revision": "9265c25e15af5c3e6d8aec53292e07ea77a5ab41ec545aa3f1a24fc345e0ae01",
   "schemaVersion": 1,
   "scorePolicy": "pregame-only",
   "source": {
