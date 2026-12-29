@@ -15215,7 +15215,7 @@
     "401873155": {
       "awayScore": 10,
       "awayTeamId": "19",
-      "checkedAt": "2026-12-29T08:19:59Z",
+      "checkedAt": "2026-12-29T16:37:56Z",
       "error": null,
       "eventId": "401873155",
       "explanationPhase": "pregame",
@@ -15252,7 +15252,7 @@
       "hasStarted": true,
       "homeScore": 17,
       "homeTeamId": "8",
-      "lastAttemptAt": "2026-12-29T08:19:59Z",
+      "lastAttemptAt": "2026-12-29T16:37:56Z",
       "pickAssessmentId": "assessment-9361153b16a65cc2713c7d4f",
       "pickCutoffAt": "2026-12-29T01:15:00Z",
       "pickEffectiveAt": "2026-10-02T19:54:57Z",
@@ -16760,14 +16760,14 @@
       "winnerTeamId": null
     }
   },
-  "lastAttemptAt": "2026-12-29T08:19:59Z",
+  "lastAttemptAt": "2026-12-29T16:37:56Z",
   "lastResultAt": "2026-12-29T08:19:59Z",
-  "lastSuccessfulCheckAt": "2026-12-29T08:19:59Z",
+  "lastSuccessfulCheckAt": "2026-12-29T16:37:56Z",
   "monitoringComplete": false,
-  "nextCheckAt": "2026-12-29T09:19:59Z",
+  "nextCheckAt": "2026-12-29T17:30:35Z",
   "picksSha256": "5addb302dba2ccf1fc31f6df595fac62b32b002a860c9dcc8841dd4d193fafd2",
-  "publishedAt": "2026-12-29T08:19:59Z",
-  "revision": "641885e4fa85bfc9021ebd8f38e6d755dfe0b34386bfff2c01f61e50baf85e2d",
+  "publishedAt": "2026-12-29T16:37:56Z",
+  "revision": "afff8ea60d8aaf2f64f0f42ffb29017001bf96629c45e04b1aa864c3355736cd",
   "schemaVersion": 1,
   "scorePolicy": "pregame-only",
   "source": {
