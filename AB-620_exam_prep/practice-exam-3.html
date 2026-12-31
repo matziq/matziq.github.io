@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-US" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice Exam 3 | AB-620 Exam Prep</title>
+<meta name="description" content="Practice staying within the timer, then review misses before you taper.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="topbar"></header>
+<main id="main"><div class="wrap">
+<p class="eyebrow">Dress rehearsal</p><h1>Practice Exam 3</h1>
+<p class="lede">Practice staying within the timer, then review misses before you taper.</p><p id="whenLine" class="muted"></p><div id="app"></div>
+</div></main>
+<footer id="footer"></footer>
+<script src="assets/data/exam3.js"></script>
+<script src="assets/test-engine.js"></script>
+<script>
+    const day = AB6.examSchedule().exam3;
+    document.getElementById("whenLine").textContent = day
+        ? "Plan day " + day + " · " + AB6.fmtDate(AB6.dateForDay(day))
+        : "Available on demand; not scheduled in the current plan.";
+    AB6.Test.mount({
+        el: document.getElementById("app"), testId: "exam3", title: "Dress rehearsal",
+        blurb: "60 questions in 120 minutes. Answers save in this browser for review or resuming.",
+        sections: ["exam3"]
+    });
+</script>
+</body>
+</html>

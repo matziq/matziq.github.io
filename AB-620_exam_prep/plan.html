@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Study Plan &mdash; AB-620 Exam Prep</title>
+<meta name="description" content="A day-by-day Microsoft AB-620 study plan generated from your chosen exam date.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="topbar"></header>
+<main id="main"><div class="wrap">
+<h1 id="planTitle">Your Study Plan</h1>
+<p class="lede" id="planLede">Loading&hellip;</p>
+<div id="dateBanner"></div>
+<div class="card" style="margin:1.5rem 0">
+    <div class="meter-row" style="margin-bottom:1rem"><span class="mlabel"><strong>Overall progress</strong></span><span class="meter"><i class="good" id="progMeter" data-pct="0"></i></span><span class="mval" id="progTxt">0 / 0</span></div>
+    <div class="btn-row"><button class="btn" id="todayBtn">Jump to today</button><button class="btn secondary" id="printBtn">Print the plan</button><a class="btn secondary" href="index.html#examdate">Change my exam date</a><button class="btn ghost" id="resetBtn">Clear all checkboxes</button></div>
+</div>
+<div class="callout tip"><span class="callout-title">How to use this</span><p style="margin-bottom:0">Do the day you are on, check boxes as you go, and stop when you are done. If you miss a day, do not double up the next day. Drop the lowest-value task and keep moving.</p></div>
+
+<div class="callout warn"><span class="callout-title">Know what practice measures</span><p>Use your raw practice results to choose objectives to review. Microsoft's scaled 700 is not 70% correct.</p></div>
+<div id="planRoot"></div>
+<div class="card" style="margin-top:2rem;border-color:var(--good)"><h2 style="margin-top:0" id="examDayHead">Exam Day</h2><p id="examDayBody">Confirm your AB-620 booking, ID, check-in rules, and appointment time. Avoid a last-minute full practice exam.</p><p style="margin-bottom:0"><a href="index.html#exam-day">Review the exam-day checklist &rarr;</a></p></div>
+</div></main>
+<footer id="footer"></footer>
+<script>
+(function () {
+    var TAGS = { exam: "Exam", review: "Review", study: "Read", drill: "Drill", cards: "Cards", lab: "Lab", logistics: "Logistics" };
+    var TAGCLS = { exam: "tag-math", review: "tag-writing", study: "tag-english", drill: "tag-reading", cards: "tag-science", lab: "tag-lab", logistics: "tag-test" };
+    function phasesFor(plan, sched) {
+        var n = plan.length; if (n <= 3) return [{ from: 1, to: n, title: "Focused triage", goal: "Prioritize core decisions and keep the last day light." }];
+        var b1 = Math.max(2, Math.min(sched.exam2 || Math.ceil(n / 3), n)), b2 = Math.max(b1 + 1, Math.min(sched.exam3 || Math.ceil(n * 2 / 3), n));
+        var out = [
+            { from: 1, to: b1 - 1, title: "Phase 1 &mdash; Find the gaps, then close the biggest ones", goal: "A cold baseline exam, an honest review, and the first pass through the concepts." },
+            { from: b1, to: b2 - 1, title: "Phase 2 &mdash; Checkpoint, then the largest domain", goal: "A second exam at the midpoint, then practice integrations, evaluation, and ALM." },
+            { from: b2, to: n, title: "Phase 3 &mdash; Rehearse, repair, taper", goal: "Dress rehearsal, one last targeted repair, then deliberately back off." }
+        ];
+        var kept = [];
+        for (var i = 0; i < out.length; i++) if (out[i].to >= out[i].from) kept.push(out[i]);
+        return kept.length ? kept : [{ from: 1, to: n, title: "Your plan", goal: "Everything, in order." }];
+    }
+    function render() {
+        var plan = AB6.plan(), sched = AB6.examSchedule(), today = AB6.currentPlanDay(), root = document.getElementById("planRoot"), phases = phasesFor(plan, sched), html = "";
+        for (var w = 0; w < phases.length; w++) {
+            var ph = phases[w];
+            html += '<div class="week-head"><h2>' + ph.title + '</h2><span class="wgoal">' + ph.goal + '</span></div>';
+            for (var i = 0; i < plan.length; i++) {
+                var day = plan[i]; if (day.d < ph.from || day.d > ph.to) continue;
+                var date = AB6.dateForDay(day.d), cls = "day-card" + (day.d === today ? " is-today" : (day.d < today ? " is-past" : ""));
+                var hrs = day.min >= 120 ? (Math.floor(day.min / 60) + " hr " + (day.min % 60 ? (day.min % 60) + " min" : "")) : day.min + " min";
+                var extra = ""; if (day.isExam) extra += ' <span class="badge amber">Full exam</span>'; if (day.isReview) extra += ' <span class="badge teal">Repair day</span>'; if (day.isRest) extra += ' <span class="badge good">Taper</span>'; if (day.isExtra) extra += ' <span class="badge">Reinforcement</span>'; if (day.merged) extra += ' <span class="badge bad">Combined day</span>';
+                html += '<div class="' + cls + '" id="day-' + day.d + '"><div class="day-head"><span class="day-chip">Day ' + day.d + '</span><span class="day-date">' + AB6.fmtDate(date) + '</span><span class="day-focus">' + day.focus + extra + '</span><span class="day-time">' + hrs + '</span></div>';
+                for (var t = 0; t < day.tasks.length; t++) {
+                    var task = day.tasks[t], id = "d" + day.d + "-" + t, key = AB6.escapeHtml(AB6.taskKey(day, task));
+                    var label = '<span class="tag ' + (TAGCLS[task.tag] || "tag-test") + '">' + (TAGS[task.tag] || "Task") + '</span>' + task.text;
+                    if (task.href) label += ' <a href="' + task.href + '" style="font-size:.85em">open &rarr;</a>';
+                    html += '<div class="task"><input type="checkbox" id="' + id + '" data-key="' + key + '"><label for="' + id + '">' + label + '</label></div>';
+                }
+                html += '</div>';
+            }
+        }
+        root.innerHTML = html; AB6.onCheckChange = updateProgress; AB6.bindPersistentChecks("plan", root); updateProgress();
+    }
+    function markCompleteDays() {
+        var plan = AB6.plan(), state = AB6.store.get("plan", {});
+        for (var i = 0; i < plan.length; i++) { var day = plan[i], all = true; for (var t = 0; t < day.tasks.length; t++) if (!state[AB6.taskKey(day, day.tasks[t])]) { all = false; break; } var node = document.getElementById("day-" + day.d); if (node) node.classList.toggle("all-done", all); }
+    }
+    function updateProgress() {
+        var total = AB6.planTaskCount(), done = AB6.completedPlanTasks();
+        AB6.fillMeter(document.getElementById("progMeter"), Math.round(done / Math.max(1, total) * 100)); document.getElementById("progTxt").textContent = done + " / " + total; markCompleteDays();
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+        AB6.renderDateBanner(document.getElementById("dateBanner"));
+        var plan = AB6.plan(), start = AB6.planStart(), end = plan.length && AB6.dateForDay(plan.length), exam = AB6.examDate(), runway = AB6.runwayDays();
+        document.getElementById("planTitle").textContent = plan.length ? "Your " + plan.length + "-Day Plan" : "Exam-day checklist";
+        var shape = plan.length <= 3 ? "There is very little time, so this is a triage plan." : (plan.length < AB6.BLOCK_COUNT ? "The window is tight, so some study blocks are combined and optional work is dropped." : "There is room for the full plan, with reinforcement days built in.");
+        document.getElementById("planLede").innerHTML = !plan.length ? "No study days remain for this date. Use the checklist below or choose a new date." : "<strong>" + AB6.fmtDate(start) + "</strong> through <strong>" + AB6.fmtDate(end) + "</strong>, ending the day before your exam on <strong>" + AB6.fmtLong(exam) + "</strong>. " + shape + (runway > 0 ? " Your exam is far enough out that the plan starts in " + runway + " day" + (runway === 1 ? "" : "s") + "." : "");
+        document.getElementById("examDayHead").textContent = AB6.fmtLong(exam) + " — Exam Day";
+        render();
+        document.getElementById("todayBtn").onclick = function () { var d = Math.min(AB6.plan().length, Math.max(1, AB6.currentPlanDay())), node = document.getElementById("day-" + d); if (node) node.scrollIntoView({ behavior: "smooth", block: "center" }); else AB6.toast("The plan window has passed."); };
+        document.getElementById("printBtn").onclick = function () { window.print(); };
+        document.getElementById("resetBtn").onclick = function () { if (window.confirm("Uncheck every task in the whole plan?")) { AB6.store.set("plan", {}); render(); AB6.toast("Plan reset."); } };
+        var d0 = AB6.currentPlanDay(); if (d0 >= 1 && d0 <= AB6.plan().length) { var node = document.getElementById("day-" + d0); if (node) window.setTimeout(function () { node.scrollIntoView({ behavior: "smooth", block: "center" }); }, 350); }
+    });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Tools &mdash; AB-620 Exam Prep</title>
+<meta name="description" content="AB-620 study tools: practice score calculator, exam timer, flashcards, reference, readiness check, and error log.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="topbar"></header>
+<main id="main"><div class="wrap">
+<h1>Study Tools</h1>
+<p class="lede">Calculate a practice percentage, time a session, review recall cards, search key terms, check readiness, or record something to fix.</p>
+<div class="btn-row" style="margin:1.25rem 0 2rem"><a class="btn secondary sm" href="#calc">Score estimator</a><a class="btn secondary sm" href="#timer">Exam timer</a><a class="btn secondary sm" href="#flashcards">Flashcards</a><a class="btn secondary sm" href="#services">AB-620 reference</a><a class="btn secondary sm" href="#readiness">Readiness check</a><a class="btn secondary sm" href="#errorlog">Error log</a></div>
+<section id="calc"><h2>Practice score calculator</h2>
+<p>Enter the number right and the total, or load your last saved form. This is a practice percentage, not a Microsoft score prediction.</p>
+<div class="grid grid-2"><div class="card"><div class="grid grid-2">
+<div class="field"><label for="cRight">Questions correct</label><input type="number" id="cRight" value="0" min="0" max="60" step="1"></div>
+<div class="field"><label for="cTotal">Questions total</label><input type="number" id="cTotal" value="60" min="1" step="1"></div></div>
+<button class="btn secondary sm" id="loadLast">Load my last practice exam</button></div>
+<div class="card center"><output id="scoreOut" for="cRight cTotal" style="display:block;font-size:3rem;font-weight:800" aria-live="polite">0%</output>
+<p id="scoreNote">Microsoft's 700 passing score is scaled; no raw conversion is published.</p></div></div></section>
+<section id="timer"><h2>Exam timer</h2><p>Microsoft lists 120 minutes of exam time. The timer continues if you leave the page while it is running. Use this for full practice exams, shorter drills, and marked-question sweeps.</p><div class="card center"><div class="big-timer" id="bigClock">120:00</div><div class="btn-row" style="justify-content:center;margin-bottom:.8rem"><button class="btn lg" id="tStart">Start</button><button class="btn secondary" id="tPause">Pause</button><button class="btn ghost" id="tReset">Reset</button></div><div class="btn-row" style="justify-content:center" id="tPresets"></div><div id="checkpoints" style="margin-top:1.4rem;text-align:left"></div></div></section>
+<section id="flashcards"><h2>Flashcards</h2><p>Use one of the three objective decks or select All decks for mixed recall, or show only cards you have missed.</p><div class="card"><div class="grid grid-2"><div class="field"><label for="deckSel">Deck</label><select id="deckSel"></select></div><div class="field"><label for="modeSel">Show</label><select id="modeSel"><option value="all">All cards in this deck</option><option value="missed">Only cards I have missed</option></select></div></div><div class="flashcard" id="card" role="button" tabindex="0" aria-label="Flashcard, click to flip"><span class="fc-side" id="fcSide">Front</span><span class="fc-deck" id="fcDeck"></span><div id="fcBody" class="fc-front">Loading&hellip;</div><span class="fc-hint">Click, or press Space, to flip</span></div><div class="btn-row" style="justify-content:center;margin-top:1rem"><button class="btn secondary" id="fcPrev">&larr; Back</button><button class="btn" id="fcGot" style="background:var(--good)">I knew it</button><button class="btn danger" id="fcMiss">I missed it</button><button class="btn secondary" id="fcNext">Next &rarr;</button></div><div class="btn-row" style="justify-content:center;margin-top:.6rem"><button class="btn ghost sm" id="fcShuffle">Shuffle</button><button class="btn ghost sm" id="fcClear">Clear my missed list</button></div><div class="meter-row" style="margin-top:1.2rem"><span class="mlabel" id="fcPos">Card 1 of 1</span><span class="meter"><i class="good" id="fcMeter" data-pct="0"></i></span><span class="mval" id="fcStats">0 missed</span></div></div></section>
+<section id="services"><h2>AB-620 reference</h2><p>Fast lookup for the facts that are easy to confuse: workflow, integration, evaluation, deployment, and exam logistics.</p><div class="card"><div class="field"><label for="svcFilter">Filter</label><input type="text" id="svcFilter" placeholder="Try identity, MCP, environment, or 700"></div><div class="table-scroll"><table class="data-table"><thead><tr><th style="width:13rem">Term</th><th style="width:10rem">Category</th><th>What it is, and when it is the answer</th></tr></thead><tbody id="svcBody"></tbody></table></div><p class="muted" id="svcCount" style="margin-bottom:0"></p></div></section>
+<section id="readiness"><h2>Readiness check</h2><p>Everything this site knows about you: practice exams, drill scores, and study-plan progress.</p><div id="readyBox"><p class="muted">Loading&hellip;</p></div></section>
+<section id="errorlog"><h2>Error log</h2><p>The highest-value habit in the plan. Every missed question becomes a rule you can repair.</p><div class="callout key"><span class="callout-title">Tag the cause</span><p style="margin-bottom:0"><strong>Never knew it</strong> means learn the fact. <strong>Knew it and read past it</strong> is a pacing problem. <strong>Misread the question</strong> means you missed a BEST, FIRST, MOST, or NOT.</p></div><div class="card"><div class="grid grid-4"><div class="field"><label for="elDomain">Objective</label><select id="elDomain"></select></div><div class="field"><label for="elTopic">Topic or rule</label><input type="text" id="elTopic" placeholder="e.g. 700 is scaled"></div><div class="field"><label for="elCause">Cause</label><select id="elCause"><option value="never">Never knew the fact</option><option value="rushed">Knew it and read past it</option><option value="misread">Misread the question</option></select></div><div class="field"><label for="elAdd">&nbsp;</label><button class="btn" id="elAdd" style="width:100%">Add entry</button></div></div><div class="field"><label for="elNote">The fix, in your own words</label><textarea id="elNote" placeholder="Write the rule, not the mistake."></textarea></div><div id="elSummary" style="margin-top:1.2rem"></div><div id="elTable" style="margin-top:1rem"></div><div class="btn-row" style="margin-top:1rem"><button class="btn secondary sm" id="elCopy">Copy the whole log</button><button class="btn ghost sm" id="elClear">Clear the log</button></div></div></section>
+</div></main>
+<footer id="footer"></footer>
+<script src="assets/data/flashcards.js"></script>
+<script src="assets/data/drills.js"></script>
+<script>
+var SERVICES = [
+  [
+    "Exam time",
+    "Logistics",
+    "120 minutes as listed on the credential page. Confirm appointment time separately."
+  ],
+  [
+    "Passing score",
+    "Logistics",
+    "700 on Microsoft's scaled range. It is not 70% correct."
+  ],
+  [
+    "Identity and delegated access",
+    "Plan",
+    "Start with three distinct identities: who can open the agent, whose permissions are used for retrieval, and whose connection executes a tool. Test as an ordinary user, not only as an owner."
+  ],
+  [
+    "Channels and audiences",
+    "Plan",
+    "Choose the audience and channel together. Validate authentication, tool availability, rendering, and handoffs on the actual target channel with the least privileged pilot user."
+  ],
+  [
+    "Governance and responsible AI",
+    "Plan",
+    "Policies and permissions establish the enforceable boundary. Instructions communicate behavior, sources ground answers, and human review handles consequential or ambiguous decisions."
+  ],
+  [
+    "Workflow contracts and connector actions",
+    "Plan",
+    "Use a workflow when the path must execute explicit steps. Define inputs, outputs, dependencies, and observable outcomes; use the environment&#x27;s approved connections."
+  ],
+  [
+    "Human approvals and error paths",
+    "Plan",
+    "Place the approval before the consequential action and branch on a real approval result. Separate retryable faults from permanent or ambiguous outcomes; preserve a run ID for support."
+  ],
+  [
+    "Create and upload reusable skills",
+    "Plan",
+    "A skill packages a repeatable method and its activation intent. Pick the supported harness, provide clear scope and Markdown instructions, inspect uploads, then test matching and near-miss requests."
+  ],
+  [
+    "Instructions, safety, and access",
+    "Plan",
+    "Agent instructions set scope, behavior, and capability cues. Use tool contracts and policies for enforceable restrictions; do not rely on prompt wording as an access control."
+  ],
+  [
+    "Memory and model selection",
+    "Plan",
+    "Memory is for appropriate user-specific context, not shared knowledge or credentials. Select models using representative quality, latency, and cost evidence; model changes do not alter source permissions."
+  ],
+  [
+    "Enterprise integration and reusable design",
+    "Plan",
+    "Decide whether a request needs retrieval, an action, an ordered process, or a specialist. Map the boundary, data owner, alternate path, and success signal before wiring up components."
+  ],
+  [
+    "Copilot connectors and action connectors",
+    "Integrate",
+    "A Copilot connector can expose supported indexed enterprise content for grounding. A connector action calls the live service; a workflow coordinates multiple ordered operations."
+  ],
+  [
+    "Model Context Protocol tools",
+    "Integrate",
+    "MCP describes how an agent can discover and invoke available tools. It does not replace connection authentication, scopes, input validation, or an approval gate for consequential actions."
+  ],
+  [
+    "Foundry IQ and Fabric IQ",
+    "Integrate",
+    "Foundry IQ reuses tuned enterprise knowledge bases for retrieval; Fabric IQ connects agents to business data and semantics managed in Fabric. Both require supported connections and access."
+  ],
+  [
+    "Connected agents and collaboration",
+    "Integrate",
+    "Delegate to a specialist when it has a clearly separate knowledge boundary, owner, or workflow. Show when to hand off, provide only necessary context, and design a bounded fallback."
+  ],
+  [
+    "Build representative evaluation test sets",
+    "Manage",
+    "Build reusable test sets from representative intents and realistic failures. Include ambiguous requests, restricted data, missing evidence, and expected tools or outputs."
+  ],
+  [
+    "Choose suitable evaluation methods",
+    "Manage",
+    "Select metrics for the failure you care about: meaning, required literal output, capability use, grounded evidence, or an explicit policy rubric. One score rarely covers all of these."
+  ],
+  [
+    "Interpret results and compare models",
+    "Manage",
+    "Read failures by objective and inspect traces before changing the design. Keep the test conditions fixed for model comparisons; decide using quality, reliability, latency, and cost together."
+  ],
+  [
+    "Solutions and environment-specific configuration",
+    "Manage",
+    "Use solutions to package transportable agent components and dependencies. Environment variables hold varying configuration; connection references bind to appropriate target connections."
+  ],
+  [
+    "Deployment pipelines and release gates",
+    "Manage",
+    "Promote through governed environments with repeatable validation. Use pipeline extensions for supported gates, then smoke-test the published version with target identity, connections, and channels."
+  ]
+];
+(function () {
+    function latestRun() {
+        var history = AB6.store.get("history", {});
+        return Object.values(history).sort(function (a, b) { return b.at - a.at; })[0];
+    }
+    function bindCalc() {
+        var right = document.getElementById("cRight"), total = document.getElementById("cTotal");
+        var out = document.getElementById("scoreOut");
+        var prev = AB6.store.get("calculator", { right: 0, total: AB6.PRACTICE_QUESTIONS });
+        right.value = prev.right; total.value = prev.total;
+        function calc() {
+            right.max = total.value;
+            if (!total.checkValidity() || !right.checkValidity() || !total.value || !right.value) {
+                out.textContent = "Enter valid counts";
+                return;
+            }
+            var pct = AB6.rawPercent(right.valueAsNumber, total.valueAsNumber);
+            out.textContent = Number(pct.toFixed(1)) + "%";
+            AB6.store.set("calculator", { right: right.valueAsNumber, total: total.valueAsNumber });
+        }
+        [right, total].forEach(function (el) { el.addEventListener("input", calc); });
+        document.getElementById("loadLast").onclick = function () {
+            var last = latestRun();
+            if (!last) { AB6.toast("No practice exam recorded yet."); return; }
+            right.value = last.right; total.value = last.total; calc();
+        };
+        calc();
+    }
+    function bindTimer() {
+        var duration = AB6.EXAM_MINUTES * 60;
+        var state = AB6.store.get("studyTimer", { total: duration, left: duration, end: null });
+        var clock = document.getElementById("bigClock");
+        var start = document.getElementById("tStart"), pause = document.getElementById("tPause");
+        function left() { return state.end ? Math.max(0, Math.ceil((state.end - Date.now()) / 1000)) : state.left; }
+        function save() { AB6.store.set("studyTimer", state); }
+        function draw() {
+            var seconds = left();
+            if (state.end && seconds === 0) {
+                state.end = null; state.left = 0; save(); AB6.toast("Time is up.");
+            }
+            clock.textContent = AB6.fmtClock(seconds);
+            clock.className = "big-timer" + (seconds <= 60 ? " danger" : seconds <= 300 ? " warn" : "");
+            start.disabled = !!state.end || !seconds;
+            pause.disabled = !state.end;
+        }
+        [AB6.EXAM_MINUTES, 60, 10, 5].forEach(function (m) {
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "btn sm secondary"; b.textContent = m + " min";
+            b.onclick = function () { state = { total: m * 60, left: m * 60, end: null }; save(); draw(); };
+            document.getElementById("tPresets").appendChild(b);
+        });
+        start.onclick = function () { state.end = Date.now() + state.left * 1000; save(); draw(); };
+        pause.onclick = function () { state.left = left(); state.end = null; save(); draw(); };
+        document.getElementById("tReset").onclick = function () { state.left = state.total; state.end = null; save(); draw(); };
+        draw();
+        window.setInterval(draw, 250);
+    }
+    var cards = [], order = [], pos = 0, flipped = false; function allCards() { return (window.AB6_DATA && window.AB6_DATA.flashcards) || []; } function missedSet() { return AB6.store.get("fcMissed", {}); }
+    function buildOrder() { var deck = document.getElementById("deckSel").value, mode = document.getElementById("modeSel").value; AB6.store.set("flashFilter", { deck: deck, mode: mode }); var missed = missedSet(), all = allCards(); cards = []; for (var i = 0; i < all.length; i++) { if (deck !== "__all" && all[i].deck !== deck) continue; if (mode === "missed" && !missed[all[i].id]) continue; cards.push(all[i]); } order = cards.map(function (_, i) { return i; }); pos = 0; flipped = false; paintCard(); }
+    function paintCard() { var body = document.getElementById("fcBody"), missed = missedSet(), missedCount = Object.keys(missed).length; if (!cards.length) { document.getElementById("fcSide").textContent = ""; document.getElementById("fcDeck").textContent = ""; body.className = "fc-back"; body.innerHTML = "<p>No cards match this filter.</p>"; document.getElementById("fcPos").textContent = "0 cards"; document.getElementById("fcStats").textContent = missedCount + " missed"; return; } var c = cards[order[pos]]; document.getElementById("fcSide").textContent = flipped ? "Back" : "Front"; document.getElementById("fcDeck").textContent = c.deck; body.className = flipped ? "fc-back" : "fc-front"; body.innerHTML = flipped ? c.back : AB6.escapeHtml(c.front); document.getElementById("fcPos").textContent = "Card " + (pos + 1) + " of " + cards.length; document.getElementById("fcStats").textContent = missedCount + " missed"; AB6.fillMeter(document.getElementById("fcMeter"), Math.round((pos + 1) / cards.length * 100)); }
+    function step(n) { if (!cards.length) return; pos = (pos + n + cards.length) % cards.length; flipped = false; paintCard(); }
+    function bindFlashcards() { var seen = {}, decks = []; allCards().forEach(function (c) { if (!seen[c.deck]) { seen[c.deck] = 1; decks.push(c.deck); } }); document.getElementById("deckSel").innerHTML = '<option value="__all">All decks</option>' + decks.map(function (d) { return '<option value="' + AB6.escapeHtml(d) + '">' + AB6.escapeHtml(d) + '</option>'; }).join(""); var pref = AB6.store.get("flashFilter", { deck: "__all", mode: "all" });
+        document.getElementById("deckSel").value = seen[pref.deck] ? pref.deck : "__all";
+        document.getElementById("modeSel").value = pref.mode === "missed" ? "missed" : "all";
+        document.getElementById("deckSel").onchange = buildOrder; document.getElementById("modeSel").onchange = buildOrder; var card = document.getElementById("card"); card.onclick = function () { flipped = !flipped; paintCard(); }; card.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.click(); } }; document.getElementById("fcNext").onclick = function () { step(1); }; document.getElementById("fcPrev").onclick = function () { step(-1); }; document.getElementById("fcGot").onclick = function () { if (!cards.length) return; var m = missedSet(); delete m[cards[order[pos]].id]; AB6.store.set("fcMissed", m); step(1); }; document.getElementById("fcMiss").onclick = function () { if (!cards.length) return; var m = missedSet(); m[cards[order[pos]].id] = 1; AB6.store.set("fcMissed", m); step(1); }; document.getElementById("fcShuffle").onclick = function () { order.sort(function () { return Math.random() - .5; }); pos = 0; flipped = false; paintCard(); }; document.getElementById("fcClear").onclick = function () { AB6.store.set("fcMissed", {}); buildOrder(); }; buildOrder(); }
+    function bindServices() { var inp = document.getElementById("svcFilter"); function paint() { var f = inp.value.toLowerCase(), html = "", shown = 0; SERVICES.forEach(function (r) { if (!f || (r.join(" ").toLowerCase().indexOf(f) >= 0)) { shown++; html += "<tr><td><strong>" + r[0] + "</strong></td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>"; } }); document.getElementById("svcBody").innerHTML = html || '<tr><td colspan="3" class="muted">Nothing matches that.</td></tr>'; document.getElementById("svcCount").textContent = shown + " of " + SERVICES.length + " rows shown."; } inp.value = AB6.store.get("referenceQuery", ""); inp.addEventListener("input", function () { AB6.store.set("referenceQuery", inp.value); paint(); }); paint(); }
+    function bindReadiness() {
+        var last = latestRun(), runs = Object.keys(AB6.store.get("history", {})).length;
+        var drills = Object.keys(AB6.store.get("drillScores", {})).length;
+        var drillTotal = (window.AB6_DATA.drills || []).length;
+        var cards = [[last ? last.pct + "%" : "—", "Latest practice result"],
+            [runs + "/3", "Exams completed"], [drills + "/" + drillTotal, "Drills attempted"],
+            [AB6.completedPlanTasks() + "/" + AB6.planTaskCount(), "Current plan tasks"]];
+        var msg = 'Take <a href="practice-exam-1.html">Practice Exam 1</a> for a baseline.';
+        if (last) {
+            var scores = last.domains || {};
+            var weakest = Object.keys(scores).sort(function (a, b) { return scores[a] - scores[b]; })[0];
+            msg = weakest ? "Review " + AB6.escapeHtml(weakest) + " (" + scores[weakest] +
+                "%). Start with a short drill before your next practice exam." : "Review the explanations before taking the next form.";
+        }
+        document.getElementById("readyBox").innerHTML = '<div class="grid grid-4">' + cards.map(function (item) {
+            return '<div class="card center"><h3>' + item[0] + '</h3><p>' + item[1] + '</p></div>';
+        }).join("") + '</div><div class="callout tip"><span class="callout-title">Next action</span><p>' + msg + '</p></div>';
+    }
+    var CAUSES = { never: "Never knew the fact", rushed: "Knew it, read past it", misread: "Misread the question" }; function logGet(){return AB6.store.get("errorLog", []);} function logSet(v){AB6.store.set("errorLog", v);} function paintLog(){ var rows=logGet(), html=""; if(rows.length){ html='<div class="table-scroll"><table class="data-table"><thead><tr><th>Objective</th><th>Topic or rule</th><th>Cause</th><th>The fix</th><th></th></tr></thead><tbody>'; rows.slice().reverse().forEach(function(r,idx){ var real=rows.length-1-idx; html+='<tr><td>'+AB6.escapeHtml(r.domain)+'</td><td><strong>'+AB6.escapeHtml(r.topic)+'</strong></td><td>'+CAUSES[r.cause]+'</td><td>'+AB6.escapeHtml(r.note||'')+'</td><td><button class="btn ghost sm" data-del="'+real+'">Remove</button></td></tr>'; }); html+='</tbody></table></div>'; } document.getElementById("elSummary").innerHTML = rows.length ? '<p><strong>'+rows.length+'</strong> entries logged.</p>' : '<p class="muted">Nothing logged yet.</p>'; document.getElementById("elTable").innerHTML=html; document.querySelectorAll("button[data-del]").forEach(function(b){ b.onclick=function(){ var rows=logGet(); rows.splice(parseInt(b.getAttribute("data-del"),10),1); logSet(rows); paintLog(); };}); }
+    function bindLog(){ var opts=""; AB6.TOPICS.forEach(function(t){ opts += "<option>" + t.obj[0] + " " + t.name + "</option>"; }); document.getElementById("elDomain").innerHTML=opts; document.getElementById("elAdd").onclick=function(){ var topic=document.getElementById("elTopic").value.trim(); if(!topic){AB6.toast("Give the entry a topic first.");return;} var rows=logGet(); rows.push({domain:document.getElementById("elDomain").value,topic:topic,cause:document.getElementById("elCause").value,note:document.getElementById("elNote").value.trim(),at:Date.now()}); logSet(rows); document.getElementById("elTopic").value=""; document.getElementById("elNote").value=""; paintLog();}; document.getElementById("elCopy").onclick=function(){ window.prompt("Copy your log:", JSON.stringify(logGet(), null, 2));}; document.getElementById("elClear").onclick=function(){ if(window.confirm("Delete every entry in the error log?")){logSet([]); paintLog();}}; paintLog(); }
+    document.addEventListener("DOMContentLoaded", function () { bindCalc(); bindTimer(); bindFlashcards(); bindServices(); bindReadiness(); bindLog(); });
+})();
+</script>
+</body>
+</html>
